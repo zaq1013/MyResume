@@ -1,0 +1,21 @@
+# handoff notes (not for the public repo)
+個人履歷全面更新規劃 2026.md
+PROMPT.md
+docs/CONTEXT.md
+
+node_modules/
+dist/
+.astro/
+public/resume-*.pdf
+test-results/
+playwright-report/
+.lighthouseci/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+public/og-*.png
+docs/REPOSITION.md
+docs/BRIEF.md

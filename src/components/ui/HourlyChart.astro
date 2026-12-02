@@ -1,0 +1,57 @@
+---
+import { formatNumber } from '~/lib/format';
+import { HTML_LANG, t, type Locale } from '~/lib/i18n';
+import type { Traffic } from '~/lib/schema';
+
+interface Props {
+  hourly: Traffic['hourly'];
+  locale: Locale;
+}
+const { hourly, locale } = Astro.props;
+const ui = t(locale).traffic;
+const v = hourly.visits;
+const W = 720;
+const H = 180;
+const max = Math.max(...v);
+const peak = v.indexOf(max);
+const x = (i: number) => (i / (v.length - 1)) * W;
+const y = (n: number) => H - (n / max) * (H - 26);
+const line = v.map((n, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join('');
+// Times are shown in the analytics time zone (UTC+8).
+const time = (i: number, opts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(HTML_LANG[locale], { timeZone: 'Asia/Taipei', ...opts }).format(
+    new Date(new Date(hourly.start).getTime() + i * 3600_000),
+  );
+const days = v
+  .map((_, i) => i)
+  .filter((i) => time(i, { hour: '2-digit', hourCycle: 'h23' }).replace(/\D/g, '') === '00');
+const peakTime = time(peak, {
+  month: 'numeric',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+const peakText = ui.peak(formatNumber(max, locale), peakTime);
+---
+
+<figure class="m-0">
+  <h4 class="text-lg">{ui.hourly}</h4>
+  <svg viewBox={`0 0 ${W} ${H}`} class="mt-4 block h-auto w-full" role="img" aria-label={peakText}>
+    {days.map((i) => (
+      <line x1={x(i)} x2={x(i)} y1="0" y2={H} stroke="var(--c-line)" stroke-dasharray="2 4" />
+    ))}
+    <path d={`${line}L${W} ${H}L0 ${H}Z`} fill="var(--c-signal)" opacity="0.14" />
+    <path d={line} fill="none" stroke="var(--c-signal)" stroke-width="2" stroke-linejoin="round" />
+    <line x1="0" x2={W} y1={H - 0.5} y2={H - 0.5} stroke="var(--c-line)" />
+    <rect x={x(peak) - 4} y={y(max) - 4} width="8" height="8" fill="var(--c-gold)" />
+  </svg>
+  <div class="relative h-5 font-mono text-xs text-muted" aria-hidden="true">
+    {days.map((i) => (
+      <span class="absolute -translate-x-1/2" style={`left:${(i / (v.length - 1)) * 100}%`}>
+        {time(i, { month: 'numeric', day: 'numeric' })}
+      </span>
+    ))}
+  </div>
+  <figcaption class="mt-2 text-sm text-muted">{peakText}</figcaption>
+</figure>

@@ -1,0 +1,30 @@
+---
+/** A work highlight; a link's `anchor` text inside it becomes the link. */
+import Ph from '~/components/ui/Ph.astro';
+import type { Locale } from '~/lib/i18n';
+import type { Work } from '~/lib/schema';
+
+interface Props {
+  text: string;
+  links: Work['links'];
+  locale: Locale;
+}
+const { text, links = [], locale } = Astro.props;
+const link = links.find((l) => l.anchor && text.includes(l.anchor));
+const [before, after] = link?.anchor
+  ? [text.slice(0, text.indexOf(link.anchor)), text.slice(text.indexOf(link.anchor) + link.anchor.length)]
+  : [text, ''];
+---
+
+{link ? (
+  <>
+    <Ph text={before} locale={locale} />
+    <a class="link text-text" href={link.url} target="_blank" rel="noopener">
+      {link.anchor}
+      <span aria-hidden="true">↗</span>
+    </a>
+    <Ph text={after} locale={locale} />
+  </>
+) : (
+  <Ph text={text} locale={locale} />
+)}

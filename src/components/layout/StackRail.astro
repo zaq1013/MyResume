@@ -1,0 +1,40 @@
+---
+import { SECTIONS } from '~/lib/sections';
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+---
+
+<!-- Section navigation drawn as a layer palette. -->
+<nav aria-label={ui.nav} class="stack-rail fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 lg:block">
+  <ol class="flex flex-col gap-1">
+    {SECTIONS.map((s) => (
+      <li>
+        <a
+          href={`#${s.id}`}
+          data-rail={s.id}
+          data-label={ui.sections[s.id]}
+          class="group flex items-center gap-2.5 rounded-xs py-1 pr-2 text-xs text-muted transition-colors hover:text-text aria-[current=true]:text-text"
+        >
+          <span class="rail-bar relative flex h-2.5 w-7 items-center overflow-hidden opacity-45 transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100">
+            <svg class="h-full w-full" viewBox="0 0 28 10" preserveAspectRatio="none" aria-hidden="true">
+              <rect
+                x="0.5"
+                y="0.5"
+                width="27"
+                height="9"
+                fill={`url(#pat-${s.pattern}-${s.tone})`}
+                style={`stroke:var(--c-${s.tone})`}
+              />
+            </svg>
+          </span>
+          <span class="max-w-24">{ui.sections[s.id]}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

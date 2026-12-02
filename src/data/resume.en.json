@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "lang": "en",
+    "updated": "2026-11-25",
+    "note": "Single source of truth. Strings containing [ ] are unfilled metrics: render them visibly as placeholders in dev; scripts/check-todo fails the production build while any remain."
+  },
+  "basics": {
+    "name": "Jimmy Hsieh",
+    "title": "Software Engineer · Systems & automation",
+    "headline": "I turn tedious work into tools people use.",
+    "shortHeadline": "Software Engineer, CAD team @ Silicon Motion · Systems, automation, full-stack web",
+    "location": "Keelung / Taipei, Taiwan",
+    "email": "zaq6128@gmail.com",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yuan-chin-hsieh-861239274/"
+      },
+      {
+        "network": "GitHub",
+        "url": "https://github.com/zaq1013"
+      }
+    ],
+    "photo": "/images/profile-portrait.png"
+  },
+  "summary": "I turn tedious processes into web apps and automation. I learn how people actually work first, then use automation to make that work faster.",
+  "pillars": [
+    {
+      "id": "build",
+      "title": "From request to working system",
+      "body": "An issue platform, a project list, data dashboards: each started from a real problem users had."
+    },
+    {
+      "id": "automate",
+      "title": "Automating repetitive work",
+      "body": "Assignment, version checks, reports, email: if code can do it, people shouldn't have to."
+    },
+    {
+      "id": "ship",
+      "title": "Shipping faster with AI tools",
+      "body": "I use Claude Code and Cursor daily to turn complex requests into working systems quickly."
+    }
+  ],
+  "stats": [
+    {
+      "value": "50+",
+      "label": "internal users"
+    },
+    {
+      "value": "hours → minutes",
+      "label": "for an IP version check"
+    },
+    {
+      "value": "3",
+      "label": "working languages: Mandarin, English, Japanese"
+    }
+  ],
+  "work": [
+    {
+      "company": "Silicon Motion",
+      "position": "Software Engineer, CAD team",
+      "location": "New Taipei City, Taiwan",
+      "start": "2024-10",
+      "end": null,
+      "groups": [
+        {
+          "title": "Systems",
+          "highlights": [
+            "Built and keep extending CAD Web, the department platform with 50+ internal users (Python/Flask, JavaScript, MySQL, JIRA REST API): users submit a form, the system assigns the right owner by category and project, and the process, solution and attributes are all recorded.",
+            "Added vendor account management (replacing a spreadsheet, shared with IT) and a project list (replacing a weekly file; maintained by the department managers and read by PMs and admins in other departments).",
+            "Built two design-closure dashboards used by several teams of 10–20: instead of opening text reports, users browse, search, filter, tag and see trends on the web.",
+            "Built a documentation tool on the Confluence API that gathers scattered pages and exports them in a required format."
+          ]
+        },
+        {
+          "title": "Automation",
+          "highlights": [
+            "Automated IP version checks across projects, replacing manual comparison and cutting hours to minutes.",
+            "Built an asset tracker in Google Apps Script, automated Outlook mail handling with VBA + a Python watchdog, and generate bulk-mail recipient lists from the database with SQL."
+          ]
+        },
+        {
+          "title": "Design environment & IP management",
+          "highlights": [
+            "Manage data and third-party IP for the design environment (versioning, releases to design teams, license paperwork and compliance), working with tool and IP vendors; 20+ IPs handled.",
+            "Rebuilt the cell library directories with scripts: deliveries from many batches now sit in one four-level tree with completeness checks and rollback, so designers find the latest version in one place.",
+            "Help evaluate IP quality-check and version-comparison tools such as Siemens Solido, and report issues back to the vendor."
+          ]
+        },
+        {
+          "title": "AI tool adoption",
+          "highlights": [
+            "Help the department adopt Claude Code and Cursor, with shared usage conventions and permission settings."
+          ]
+        }
+      ],
+      "tags": ["Python", "Flask", "JavaScript", "MySQL", "REST API", "Automation", "Claude Code"]
+    },
+    {
+      "company": "Pai Lung Machinery",
+      "position": "Software Engineer",
+      "location": "New Taipei City, Taiwan",
+      "start": "2023-06",
+      "end": "2024-09",
+      "groups": [
+        {
+          "title": null,
+          "highlights": [
+            "Built a parts quotation & lookup system, cutting quote turnaround by 50%+.",
+            "Rebuilt the corporate website full-stack (+20% click-through on redesigned sections), added a CMS for other departments, and used Google Analytics to improve product reach.",
+            "Developed machinery management software: equipment monitoring, reporting and image recognition.",
+            "Managed machine and parts databases and analyzed large datasets to inform management decisions."
+          ]
+        }
+      ],
+      "tags": ["Python", "C#", "JavaScript", "MS SQL", "Flask", "ASP.NET MVC", "RESTful API"],
+      "links": [
+        {
+          "name": "Corporate website",
+          "url": "https://www.pailung.com.tw/",
+          "anchor": "corporate website"
+        }
+      ]
+    },
+    {
+      "company": "EBSCO Information Services",
+      "position": "Summer Intern",
+      "location": "Taipei, Taiwan",
+      "start": "2022-07",
+      "end": "2022-08",
+      "hideOnSite": true,
+      "groups": [
+        {
+          "title": null,
+          "highlights": [
+            "Supported database service operations analysis and co-designed a product promotion campaign."
+          ]
+        }
+      ],
+      "tags": ["SQL", "Database"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Song ranking sites",
+      "featured": true,
+      "items": [
+        {
+          "name": "学マス曲16選",
+          "url": "https://gakumas-songrank.pages.dev/"
+        },
+        {
+          "name": "シャニマス曲16選",
+          "url": "https://shiny-songs-ranking.pages.dev/"
+        }
+      ],
+      "description": "A personal project made in my own time: pick your favorite songs and get an image to share. I did the development, the launch and the Japanese social promotion myself.",
+      "tags": ["Web App", "Cloudflare Pages", "Share image generation", "Japanese UX", "Growth"],
+      "traffic": {
+        "source": "Cloudflare Web Analytics, bots excluded",
+        "period": {
+          "start": "2026-11-09",
+          "end": "2026-11-12",
+          "label_en": "first 72 hours",
+          "label_zh": "上線後 72 小時"
+        },
+        "totalVisits": 25070,
+        "countries": 23,
+        "byCountry": [
+          ["JP", 23130],
+          ["KR", 600],
+          ["TW", 320],
+          ["US", 270],
+          ["HK", 250],
+          ["ID", 130]
+        ],
+        "bySource": [
+          ["X (Twitter)", 15580],
+          ["Direct", 8300],
+          ["Google", 630],
+          ["Threads", 220]
+        ],
+        "byDevice": [
+          ["Mobile", 23360],
+          ["Desktop", 1640],
+          ["Tablet", 70]
+        ],
+        "hashtag": "#学マス曲16選",
+        "hashtagUrl": "https://x.com/hashtag/%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8",
+        "searchNote": "Indexed by Google, with an AI Overview describing the site",
+        "hourly": {
+          "start": "2026-11-09T19:00:00+08:00",
+          "visits": [
+            70, 30, 40, 30, 40, 50, 80, 70, 70, 80, 100, 190, 190, 230, 440, 370, 510, 470, 620, 590, 700,
+            630, 670, 900, 1300, 1140, 1440, 1520, 1140, 640, 300, 190, 100, 100, 210, 310, 400, 190, 310,
+            330, 580, 390, 360, 490, 460, 430, 430, 490, 700, 480, 620, 270, 250, 140, 60, 50, 60, 100, 50,
+            40, 160, 80, 170, 140, 280, 170, 140, 170, 140, 130, 170
+          ]
+        },
+        "publicStats": {
+          "url": "https://gakumas-songrank.pages.dev/stats",
+          "submissions": 26726,
+          "asOf": "2026-11-25"
+        }
+      }
+    },
+    {
+      "name": "This website",
+      "featured": true,
+      "url": "https://zaq1013.github.io/MyResume/",
+      "description": "Astro + TypeScript, custom WebGL shader, scroll-driven storytelling, three languages, CI with Playwright and Lighthouse.",
+      "tags": ["Astro", "OGL", "GSAP", "CI"]
+    },
+    {
+      "name": "Stock analyzer",
+      "featured": false,
+      "early": true,
+      "description": "Early project: stock data analysis and visualization in Python.",
+      "tags": ["Python", "pandas"]
+    },
+    {
+      "name": "Baseball player database",
+      "featured": false,
+      "early": true,
+      "description": "Early project: player statistics database with a web front end.",
+      "tags": ["SQL", "Web"]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Backend & data",
+      "items": [
+        "Python (Flask, pandas)",
+        "SQL (MySQL, MS SQL)",
+        "REST API",
+        "C# (ASP.NET MVC)",
+        "Linux / Shell"
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": ["TypeScript", "JavaScript", "HTML / CSS", "Astro", "WebGL (OGL)", "GSAP"]
+    },
+    {
+      "category": "Automation & integration",
+      "items": ["JIRA & Confluence API", "Google Apps Script", "VBA", "Git", "Cloudflare Pages"]
+    },
+    {
+      "category": "AI-assisted development",
+      "items": ["Claude Code", "Cursor"]
+    },
+    {
+      "category": "Domain",
+      "items": ["Data and IP management for chip design environments"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "National Taiwan University",
+      "area": "B.A., Library and Information Science",
+      "start": "2019-09",
+      "end": "2023-06",
+      "highlights": [
+        "Dean's List, Spring 2023 (GPA 4.3)",
+        "Coursework: programming, information retrieval, data science",
+        "A+ in multiple courses"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Mandarin",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Full professional — TOEIC 885 (Gold, 2023)"
+    },
+    {
+      "language": "Japanese",
+      "fluency": "Professional — JLPT N1 (2023)"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "TOEIC Gold Certificate — 885",
+      "date": "2023-03"
+    },
+    {
+      "name": "JLPT N1",
+      "date": "2023-12"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "request",
+        "label": "Request",
+        "desc": "A user or manager brings a problem: repetitive data work, slow reports, spreadsheets everywhere."
+      },
+      {
+        "id": "clarify",
+        "label": "Clarify",
+        "desc": "Map the workflow, the data sources and the result they actually need."
+      },
+      {
+        "id": "build",
+        "label": "Build",
+        "desc": "Python, SQL and web tech, sped up with Claude Code and Cursor."
+      },
+      {
+        "id": "deliver",
+        "label": "Deliver",
+        "desc": "Ship it as a web app or tool people can run themselves."
+      },
+      {
+        "id": "iterate",
+        "label": "Iterate",
+        "desc": "Keep adjusting from real use until it is genuinely handy."
+      }
+    ],
+    "edges": [
+      ["request", "clarify"],
+      ["clarify", "build"],
+      ["build", "deliver"],
+      ["deliver", "iterate"]
+    ],
+    "feedback": [["iterate", "clarify"]]
+  },
+  "cases": [
+    {
+      "id": "cadweb",
+      "title": "CAD Web issue platform",
+      "summary": "The CAD department's internal site, with 50+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure. It is my main piece of work so far.",
+      "points": [
+        "The form shows different fields for each type of problem and fills in category and project on submit",
+        "Mapping rules on category, subcategory and project assign the owner, so nobody has to ask who handles what",
+        "Each issue page holds comments, attachments, status and internal notes, synced with JIRA",
+        "Email goes out automatically on creation, assignment, update and closure",
+        "Advanced search, Excel export and statistics charts",
+        "Every issue has the same fields, so the records can be analyzed later or used as reference material for AI",
+        "Later added vendor account management and the project list to the same platform"
+      ],
+      "before": "People messaged whoever they knew, often the wrong person, and the one who helped had to log it afterwards",
+      "after": "One form goes straight to the right owner, with the process and solution on record",
+      "nodes": [
+        {
+          "id": "form",
+          "label": "Request form",
+          "desc": "Fields change with the type of problem, so category, project and other attributes are set from the start."
+        },
+        {
+          "id": "assign",
+          "label": "Auto-assign",
+          "desc": "Rules by category, sub-category and project find the owner, so nobody has to ask who to contact."
+        },
+        {
+          "id": "issue",
+          "label": "Issue page",
+          "desc": "Comments, attachments, status and internal notes on one page, in sync with JIRA."
+        },
+        {
+          "id": "notify",
+          "label": "Notifications",
+          "desc": "The people involved get an email on creation, update, assignment and closing."
+        },
+        {
+          "id": "search",
+          "label": "Search & stats",
+          "desc": "Advanced search, Excel export and charts."
+        },
+        {
+          "id": "data",
+          "label": "Structured records",
+          "desc": "Every issue has consistent fields, which makes later analysis, including by AI, easier."
+        }
+      ],
+      "edges": [
+        ["form", "assign"],
+        ["assign", "issue"],
+        ["issue", "notify"],
+        ["issue", "search"],
+        ["issue", "data"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "dashboard",
+      "title": "Design-closure dashboards",
+      "summary": "Design teams need to track how a design is converging, but the numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of 10–20.",
+      "points": [
+        "Scripts read the reports and documents into consistent fields",
+        "Browse, search and filter on the web, and tag items that need follow-up",
+        "Trend charts show whether the numbers are converging or getting worse",
+        "Nobody has to open the raw files one at a time"
+      ],
+      "before": "Opening report after report in a text editor to hunt for numbers",
+      "after": "Browse, search, filter, tag and see trends on a web page",
+      "nodes": [
+        {
+          "id": "docs",
+          "label": "Raw documents",
+          "desc": "The data sits in many documents, and you have to find the right revision yourself."
+        },
+        {
+          "id": "reports",
+          "label": "Text reports",
+          "desc": "Plain-text report files to read through for the numbers you need."
+        },
+        {
+          "id": "collect",
+          "label": "Consolidate",
+          "desc": "Scattered values become consistent data that can be compared."
+        },
+        {
+          "id": "site",
+          "label": "Dashboard site",
+          "desc": "Users open a web page instead of the original files."
+        },
+        {
+          "id": "metric",
+          "label": "Search, filter, tag",
+          "desc": "Find the items that matter and mark what needs follow-up."
+        },
+        {
+          "id": "trend",
+          "label": "Trend charts",
+          "desc": "See whether the numbers are converging or getting worse."
+        }
+      ],
+      "edges": [
+        ["docs", "collect"],
+        ["reports", "collect"],
+        ["collect", "site"],
+        ["site", "metric"],
+        ["site", "trend"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "projects",
+      "title": "Project list platform",
+      "summary": "The department's project information used to be a new file every week, with versions told apart by dated file names. I moved it to a page on CAD Web: 8 to 10 managers maintain it in one place, and PMs and admins in other departments can read it directly.",
+      "points": [
+        "Each project's schedule, progress, specs and owners on one page",
+        "Managers update it on the web instead of passing files around",
+        "Everyone sees the same, current data"
+      ],
+      "before": "A file every week, with versions told apart by dated file names",
+      "after": "8 to 10 managers maintain one web page that other departments can read",
+      "nodes": [
+        {
+          "id": "excel",
+          "label": "Excel & text files",
+          "desc": "Project information lived in files held by each manager."
+        },
+        {
+          "id": "names",
+          "label": "Dated file names",
+          "desc": "Only the file name told versions apart, so the latest one was hard to be sure of."
+        },
+        {
+          "id": "server",
+          "label": "Central web service",
+          "desc": "One web system on a server manages it all."
+        },
+        {
+          "id": "schedule",
+          "label": "Schedule & progress",
+          "desc": "The timeline and current state of each project."
+        },
+        {
+          "id": "detail",
+          "label": "Specs & owners",
+          "desc": "Project details and who is responsible, in one place."
+        }
+      ],
+      "edges": [
+        ["excel", "server"],
+        ["names", "server"],
+        ["server", "schedule"],
+        ["server", "detail"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "library",
+      "title": "Cell library clean-up",
+      "summary": "My main work in my first months. Each vendor delivery arrived as a new folder, versions of the same cell were spread over many batches, and names were inconsistent, so finding the latest version meant digging through every batch. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one tree: design stage → data view → cell → version, with checks and rollback.",
+      "points": [
+        "Four levels: the latest version is visible in one folder, older ones stay reachable",
+        "Inconsistent names (case, plurals, aliases, long and short forms) are mapped back to the same cell",
+        "Original deliveries are never moved or copied, only linked, so they stay auditable and take no extra space",
+        "Every run logs the source and target of each link, can be rolled back as a batch, and is safe to rerun",
+        "Completeness checks find missing versions or documents and report only the exceptions",
+        "Small tools merge and look up versions across batches and produce a latest snapshot",
+        "10 scripts in total; up to several hundred links per batch with zero errors"
+      ],
+      "before": "Every delivery added another folder; one cell was spread over many batches under inconsistent names, so finding the latest meant digging through each batch",
+      "after": "All batches in one four-level tree, the latest version visible at a glance, with checks and rollback",
+      "nodes": [
+        {
+          "id": "batches",
+          "label": "Deliveries",
+          "desc": "Each delivery is a new folder; versions of one cell are spread over many batches."
+        },
+        {
+          "id": "parse",
+          "label": "Parse & normalize",
+          "desc": "Read the delivery list and map different spellings back to the same cell."
+        },
+        {
+          "id": "link",
+          "label": "Create links",
+          "desc": "Link everything into the four-level tree; the original data is never moved or copied."
+        },
+        {
+          "id": "check",
+          "label": "Check & log",
+          "desc": "Completeness checks and a per-link log, with batch rollback when needed."
+        },
+        {
+          "id": "find",
+          "label": "Latest in one place",
+          "desc": "Designers see the latest version in a single folder."
+        }
+      ],
+      "edges": [
+        ["batches", "parse"],
+        ["parse", "link"],
+        ["link", "find"],
+        ["link", "check"]
+      ],
+      "feedback": []
+    }
+  ]
+}

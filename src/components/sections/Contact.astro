@@ -1,0 +1,58 @@
+---
+import SectionHeader from '~/components/ui/SectionHeader.astro';
+import { t, type Locale } from '~/lib/i18n';
+import PdfMenu from '~/components/ui/PdfMenu.astro';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const { email, profiles } = resume.basics;
+---
+
+<section id="contact" aria-labelledby="contact-title" class="shell py-24 md:py-32">
+  <SectionHeader id="contact" locale={locale} />
+  <p class="prose-measure mb-8 text-lg">{ui.contact.body}</p>
+  <a class="link font-cond text-xl font-medium break-all md:text-3xl" href={`mailto:${email}`}>
+    {email}
+  </a>
+  <div class="mt-10 flex flex-wrap gap-3">
+    <button
+      class="btn btn-primary"
+      type="button"
+      data-copy={email}
+      data-copied={ui.contact.copied}
+      data-magnetic
+    >
+      {ui.contact.copyEmail}
+    </button>
+    <PdfMenu locale={locale} />
+    {profiles.map((p) => (
+      <a class="btn" href={p.url} target="_blank" rel="noopener me" data-magnetic>
+        {p.network}
+      </a>
+    ))}
+  </div>
+  <p class="sr-only" role="status" data-copy-status></p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+      } catch {
+        location.href = `mailto:${b.dataset.copy}`;
+        return;
+      }
+      b.textContent = b.dataset.copied ?? '';
+      const status = document.querySelector('[data-copy-status]');
+      if (status) status.textContent = b.dataset.copied ?? '';
+      setTimeout(() => (b.textContent = label), 2000);
+    });
+  });
+</script>

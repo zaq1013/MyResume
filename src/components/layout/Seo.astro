@@ -1,0 +1,49 @@
+---
+import { HTML_LANG, LOCALES, localePath, type Locale } from '~/lib/i18n';
+import { absoluteUrl } from '~/lib/url';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+  title: string;
+  description: string;
+}
+const { locale, resume, title, description } = Astro.props;
+const { basics } = resume;
+const url = absoluteUrl(localePath(locale), Astro.site);
+const image = absoluteUrl(`og-${locale}.png`, Astro.site);
+const og = (l: Locale) => ({ en: 'en_US', zh: 'zh_TW', ja: 'ja_JP' })[l];
+const current = resume.work.find((w) => w.end === null);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: basics.name,
+  jobTitle: basics.title,
+  description: resume.summary,
+  url,
+  image,
+  email: `mailto:${basics.email}`,
+  sameAs: basics.profiles.map((p) => p.url),
+  knowsAbout: resume.skills.flatMap((s) => s.items),
+  knowsLanguage: LOCALES.map((l) => HTML_LANG[l]),
+  alumniOf: resume.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+  ...(current && { worksFor: { '@type': 'Organization', name: current.company } }),
+};
+---
+
+<meta property="og:type" content="profile" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:locale" content={og(locale)} />
+{LOCALES.filter((l) => l !== locale).map((l) => (
+  <meta property="og:locale:alternate" content={og(l)} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="sitemap" href={absoluteUrl('sitemap-index.xml', Astro.site)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />

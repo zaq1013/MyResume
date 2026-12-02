@@ -1,0 +1,50 @@
+---
+import { LOCALES, LOCALE_LABEL, LOCALE_SHORT, HTML_LANG, localePath, t, type Locale } from '~/lib/i18n';
+import { withBase } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+---
+
+<nav aria-label={ui.language} class="lang-switch flex items-center gap-0.5 font-mono text-xs">
+  {LOCALES.map((l) => (
+    <a
+      href={withBase(localePath(l))}
+      hreflang={HTML_LANG[l]}
+      lang={HTML_LANG[l]}
+      data-lang-link
+      aria-current={l === locale ? 'true' : undefined}
+      title={LOCALE_LABEL[l]}
+      class:list={[
+        'grid min-h-9 min-w-8 place-items-center rounded px-1.5 sm:min-w-9 sm:px-2 transition-colors',
+        l === locale ? 'bg-raised text-copper' : 'text-muted hover:text-text',
+      ]}
+    >
+      <span aria-hidden="true">{LOCALE_SHORT[l]}</span>
+      <span class="sr-only">{LOCALE_LABEL[l]}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  // Keep the reader's current section when switching language.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]');
+  const setHash = (hash: string) => {
+    for (const a of links) {
+      const url = new URL(a.href);
+      url.hash = hash;
+      a.href = url.href;
+    }
+  };
+  if (location.hash) setHash(location.hash);
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) setHash(e.target.id === 'hero' ? '' : e.target.id);
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  document.querySelectorAll('main > section[id]').forEach((s) => io.observe(s));
+</script>

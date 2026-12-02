@@ -1,0 +1,24 @@
+---
+import '~/styles/global.css';
+import { HTML_LANG, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  theme?: 'light' | 'dark';
+}
+const { locale, title, theme = 'light' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]} data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

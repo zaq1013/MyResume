@@ -1,0 +1,29 @@
+---
+import type { Pattern, Tone } from '~/lib/sections';
+
+interface Props {
+  pattern: Pattern;
+  tone: Tone;
+  size?: number;
+  class?: string;
+}
+const { pattern, tone, size = 14, class: className } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 14 14"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['shrink-0', className]}
+>
+  <rect
+    x="0.5"
+    y="0.5"
+    width="13"
+    height="13"
+    fill={`url(#pat-${pattern}-${tone})`}
+    style={`stroke:var(--c-${tone})`}
+  />
+</svg>

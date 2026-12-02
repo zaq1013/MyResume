@@ -1,0 +1,22 @@
+---
+import LayerSwatch from './LayerSwatch.astro';
+import { section, type SectionId } from '~/lib/sections';
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  id: SectionId;
+  locale: Locale;
+  note?: string;
+}
+const { id, locale, note } = Astro.props;
+const s = section(id);
+const ui = t(locale);
+---
+
+<div class="mb-10 flex items-baseline justify-between gap-4 border-b border-line pb-4 lg:mb-14">
+  <LayerSwatch pattern={s.pattern} tone={s.tone} size={14} class="order-2" />
+  <h2 id={`${id}-title`} class="text-2xl" data-scramble>
+    {ui.sections[id]}
+  </h2>
+  {note && <span class="order-1 mr-auto text-sm text-muted">{note}</span>}
+</div>

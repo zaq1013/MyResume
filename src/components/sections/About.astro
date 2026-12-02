@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import SectionHeader from '~/components/ui/SectionHeader.astro';
+import Ph from '~/components/ui/Ph.astro';
+import { t, type Locale } from '~/lib/i18n';
+import { parseStat } from '~/lib/format';
+import { hasPlaceholder } from '~/lib/placeholder';
+import { resolvePhoto } from '~/lib/photo';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const photo = resolvePhoto(resume.basics.photo);
+---
+
+<section id="about" aria-labelledby="about-title" class="shell py-24 md:py-32">
+  <SectionHeader id="about" locale={locale} />
+
+  <div class="grid gap-10 md:grid-cols-[8.5rem_1fr] md:gap-12">
+    <div class="portrait size-34 rounded-xl border border-line p-1">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+        widths={[136, 272]}
+        sizes="128px"
+        alt={ui.about.photoAlt}
+        class="h-full w-full rounded-lg object-cover"
+        loading="lazy"
+      />
+    </div>
+    <div>
+      <p class="max-w-[38em] text-lg">{resume.summary}</p>
+
+      <h3 class="sr-only">{ui.about.pillars}</h3>
+      <dl class="mt-8 space-y-5">
+        {resume.pillars.map((p) => (
+          <div class="grid gap-x-8 gap-y-1 md:grid-cols-[14rem_1fr]">
+            <dt class="font-medium">{p.title}</dt>
+            <dd class="text-muted">{p.body}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 class="sr-only">{ui.about.stats}</h3>
+      <dl class="mt-10 flex flex-wrap gap-x-14 gap-y-6 border-t border-line pt-6">
+        {resume.stats.map((s) => {
+          const n = hasPlaceholder(s.value) ? null : parseStat(s.value);
+          return (
+            <div class="flex flex-col-reverse">
+              <dt class="text-sm text-muted">
+                <Ph text={s.label} locale={locale} />
+              </dt>
+              <dd
+                class="font-cond text-xl font-semibold whitespace-nowrap tabular-nums"
+                data-count={n ? n.number : undefined}
+                data-prefix={n?.prefix}
+                data-suffix={n?.suffix}
+              >
+                <Ph text={s.value} locale={locale} />
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portrait :global(img) {
+    background: #cfd5da;
+  }
+</style>

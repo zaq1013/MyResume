@@ -1,0 +1,31 @@
+---
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={t(locale).theme.toggle}
+  class="grid size-9 place-items-center rounded-xs text-muted transition-colors hover:text-text"
+>
+  <!-- half light, half dark -->
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
+    <path d="M8 1.5h6.5v13H8z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  import { toggleTheme } from '~/scripts/theme';
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const r = b.getBoundingClientRect();
+      toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    }),
+  );
+</script>

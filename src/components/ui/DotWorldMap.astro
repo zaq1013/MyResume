@@ -1,0 +1,57 @@
+---
+import map from '~/assets/world-dots.generated.json';
+import { countryName, formatNumber } from '~/lib/format';
+import type { Locale } from '~/lib/i18n';
+
+interface Props {
+  byCountry: [string, number][];
+  locale: Locale;
+  caption: string;
+}
+const { byCountry, locale, caption } = Astro.props;
+const points = map.points as unknown as Record<string, [number, number]>;
+const missing = byCountry.filter(([code]) => !points[code]).map(([c]) => c);
+if (missing.length) throw new Error(`no map anchor for ${missing.join(', ')}; run npm run worldmap`);
+const max = Math.max(...byCountry.map(([, n]) => n));
+// Area is proportional to visits. Largest is drawn first so small neighbours stay visible.
+const marks = byCountry.map(([code, n]) => {
+  const [x, y] = points[code]!;
+  return { code, n, x, y, r: Math.max(0.7, 4 * Math.sqrt(n / max)), top: n === max };
+});
+---
+
+<figure class="m-0">
+  <svg
+    viewBox={`0 0 ${map.width} ${map.height}`}
+    class="map block h-auto w-full"
+    role="img"
+    aria-label={caption}
+  >
+    <path d={map.land} fill="var(--c-muted)" opacity="0.4"></path>
+    {marks.map((m) => (
+      <circle
+        cx={m.x}
+        cy={m.y}
+        r={m.r}
+        fill={m.top ? 'var(--c-gold)' : 'var(--c-signal)'}
+        stroke="var(--c-surface)"
+        stroke-width="0.25"
+      >
+        <title>{`${countryName(m.code, locale)}: ${formatNumber(m.n, locale)}`}</title>
+      </circle>
+    ))}
+  </svg>
+  <figcaption class="mt-3 text-sm text-muted">{caption}</figcaption>
+  <ul class="sr-only">
+    {byCountry.map(([c, n]) => (
+      <li>{`${countryName(c, locale)}: ${formatNumber(n, locale)}`}</li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .map {
+    aspect-ratio: 150 / 55;
+    content-visibility: auto;
+  }
+</style>

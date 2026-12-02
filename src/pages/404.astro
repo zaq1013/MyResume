@@ -1,0 +1,16 @@
+---
+import Base from '~/layouts/Base.astro';
+import { withBase } from '~/lib/url';
+---
+
+<Base locale="en" title="404: open circuit" description="Page not found" noindex>
+  <main id="main" class="shell flex min-h-[100svh] flex-col justify-center">
+    <h1 class="text-3xl">Open circuit</h1>
+    <p class="mt-4 text-muted">No trace connects to this address.</p>
+    <p class="mt-8">
+      <a class="btn btn-primary" href={withBase()}>
+        Back to the top metal
+      </a>
+    </p>
+  </main>
+</Base>

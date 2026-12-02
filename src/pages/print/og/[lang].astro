@@ -1,0 +1,81 @@
+---
+/** 1200×630 card, screenshotted into og-{lang}.png by scripts/build-pdf.ts. */
+import Print from '~/layouts/Print.astro';
+import { LOCALES, type Locale } from '~/lib/i18n';
+import { getResume } from '~/lib/resume';
+import { routeField, traceText } from '~/lib/trace-font';
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+const locale = Astro.params.lang as Locale;
+const { basics } = getResume(locale);
+const name = traceText(basics.name);
+---
+
+<Print locale={locale} title={basics.name} theme="dark">
+  <main class="og">
+    <svg class="field" viewBox="0 0 48 25" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path
+        d={routeField(48, 25, 4, 0.7)}
+        fill="none"
+        stroke="var(--c-copper)"
+        stroke-width="0.12"
+        opacity="0.5"
+      ></path>
+    </svg>
+    <svg class="name" viewBox={`-0.6 -0.6 ${name.width + 1.2} 7.2`} role="img" aria-label={basics.name}>
+      <g fill="none" stroke="var(--c-gold)" stroke-width="0.42" stroke-linecap="square">
+        {name.paths.map((d) => (
+          <path d={d} />
+        ))}
+      </g>
+      {name.vias.map(([x, y]) => (
+        <rect
+          x={x - 0.31}
+          y={y - 0.31}
+          width="0.62"
+          height="0.62"
+          fill="var(--c-bg)"
+          stroke="var(--c-gold)"
+          stroke-width="0.14"
+        />
+      ))}
+    </svg>
+    <h1>{basics.title}</h1>
+    <p>{basics.headline}</p>
+  </main>
+</Print>
+
+<style>
+  .og {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 1200px;
+    height: 630px;
+    padding: 0 80px;
+    overflow: hidden;
+    background: var(--c-bg);
+  }
+  .field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(to bottom, #000, transparent 22%, transparent 82%, #000);
+  }
+  .name {
+    width: 820px;
+  }
+  h1 {
+    margin-top: 48px;
+    font-size: 46px;
+  }
+  p {
+    max-width: 860px;
+    margin-top: 16px;
+    color: var(--c-muted);
+    font-size: 28px;
+    line-height: 1.4;
+  }
+</style>

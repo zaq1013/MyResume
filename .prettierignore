@@ -1,0 +1,11 @@
+dist
+.astro
+node_modules
+package-lock.json
+test-results
+playwright-report
+.lighthouseci
+docs/BRIEF.md
+*.md
+public
+src/assets/*.generated.*

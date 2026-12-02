@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans-condensed/latin-500.css';
+@import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* Build-time CJK subsets (npm run fonts). Each page references exactly one. */
+@font-face {
+  font-family: 'Noto Sans TC Subset';
+  src: url('../assets/fonts/noto-tc.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Noto Sans JP Subset';
+  src: url('../assets/fonts/noto-jp.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Noto CJK Common Subset';
+  src: url('../assets/fonts/noto-common.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* See docs/DESIGN.md. Components use these tokens only, never raw hex. */
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-gold: var(--c-gold);
+  --color-copper: var(--c-copper);
+  --color-signal: var(--c-signal);
+  --color-on-accent: var(--c-on-accent);
+
+  --font-sans: 'IBM Plex Sans', var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', var(--font-cjk), ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', var(--font-cjk), ui-monospace, Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.25rem;
+
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --c-bg: #0c0d0e;
+  --c-surface: #141618;
+  --c-raised: #1b1e21;
+  --c-line: #2a2e33;
+  --c-text: #e4e2dc;
+  --c-muted: #9b9d9f;
+  --c-gold: #d6ad55;
+  --c-copper: #c08a6a;
+  --c-signal: #86aecf;
+  --c-on-accent: #0c0d0e;
+  --font-cjk: 'Noto CJK Common Subset';
+}
+:root[lang='zh-TW'] {
+  --font-cjk: 'Noto Sans TC Subset', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC';
+}
+:root[lang='ja'] {
+  --font-cjk: 'Noto Sans JP Subset', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP';
+}
+
+/* Photomask: cool quartz glass with chrome, not paper. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #e6eaec;
+  --c-surface: #dce1e4;
+  --c-raised: #f2f4f5;
+  --c-line: #b9c1c6;
+  --c-text: #121518;
+  --c-muted: #4c545b;
+  --c-gold: #7a5a0c;
+  --c-copper: #8a4f33;
+  --c-signal: #2d5b80;
+  --c-on-accent: #f2f4f5;
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--c-gold);
+    color: var(--c-on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-gold);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  /* Costly on long CJK paragraphs (every character is a break opportunity). */
+  :lang(en) p,
+  :lang(en) li {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@layer components {
+  /* Anchors land with the heading just below the header: cancel the section's own padding. */
+  main > section:not(#hero) {
+    scroll-margin-top: calc(5.5rem - 6rem);
+  }
+  @media (min-width: 768px) {
+    main > section:not(#hero) {
+      scroll-margin-top: calc(5.5rem - 8rem);
+    }
+  }
+  .shell {
+    margin-inline: auto;
+    width: min(100% - 2.5rem, 70rem);
+  }
+  @media (min-width: 1024px) {
+    /* leave room for the stack rail on the left */
+    .shell {
+      width: min(100% - 12rem, 70rem);
+      margin-left: max(9rem, calc((100% - 70rem) / 2));
+    }
+  }
+  .prose-measure {
+    max-width: 68ch;
+  }
+  .link {
+    color: var(--c-signal);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--c-signal) 45%, transparent);
+    transition: text-decoration-color 200ms var(--ease-out);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition:
+      border-color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+  .btn:hover {
+    border-color: var(--c-muted);
+    background: var(--c-raised);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--c-gold);
+    border-color: var(--c-gold);
+    color: var(--c-on-accent);
+  }
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--c-gold) 88%, var(--c-text));
+    border-color: transparent;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--c-muted);
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xs);
+    white-space: nowrap;
+  }
+  /* dev-only highlight for unfilled "[ ]" metrics (Ph.astro) */
+  .ph {
+    outline: 1.5px dashed var(--c-gold);
+    outline-offset: 2px;
+    background: color-mix(in oklab, var(--c-gold) 18%, transparent);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Layout-editor crosshair (desktop only, motion only). */
+.crosshair {
+  position: fixed;
+  top: -12px;
+  left: -12px;
+  z-index: 90;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--c-signal), var(--c-signal)) center / 100% 1px no-repeat,
+    linear-gradient(var(--c-signal), var(--c-signal)) center / 1px 100% no-repeat;
+  transition: opacity 200ms var(--ease-out);
+}
+.crosshair.is-on {
+  opacity: 0.55;
+}
+.crosshair.is-hit {
+  opacity: 1;
+  background: none;
+  border: 1px solid var(--c-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

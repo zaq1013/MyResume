@@ -1,0 +1,140 @@
+---
+import { layoutFlow } from '~/lib/flow-layout';
+import type { Flow } from '~/lib/schema';
+
+interface Props {
+  flow: Flow;
+}
+const { flow } = Astro.props;
+const label = new Map(flow.nodes.map((n) => [n.id, n.label]));
+const first = flow.nodes[0]!;
+const layouts = [
+  { cls: 'hidden md:block', l: layoutFlow(flow, false) },
+  { cls: 'md:hidden', l: layoutFlow(flow, true) },
+];
+const M = 6; // margin inside the viewBox
+const pct = (v: number, total: number) => `${(v / total) * 100}%`;
+---
+
+<div data-flow>
+  {layouts.map(({ cls, l }) => {
+    const vw = l.width + M * 2;
+    const vh = l.height + M * 2;
+    return (
+      <div class:list={['relative', cls]} style={{ maxWidth: `${vw}px` }}>
+        <svg
+          viewBox={`${-M} ${-M} ${vw} ${vh}`}
+          class="block h-auto w-full"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {l.edges.map((e) => (
+            <g class="edge" data-from={e.from} data-to={e.to}>
+              <path
+                d={e.d}
+                fill="none"
+                stroke="var(--c-line)"
+                stroke-width="2"
+                stroke-dasharray={e.feedback ? '5 5' : undefined}
+              />
+              <path
+                d={e.d}
+                fill="none"
+                stroke="var(--c-signal)"
+                stroke-width="2"
+                stroke-dasharray={e.feedback ? '5 5' : undefined}
+                class="edge-hot"
+              />
+              <rect
+                class="packet"
+                width="6"
+                height="6"
+                x="-3"
+                y="-3"
+                fill="var(--c-signal)"
+                style={{ offsetPath: `path("${e.d}")` }}
+              />
+            </g>
+          ))}
+        </svg>
+        {l.boxes.map((b) => (
+          <button
+            type="button"
+            class="absolute flex items-center justify-center rounded-xs border border-line bg-surface px-1.5 text-center text-xs leading-tight transition-colors hover:border-muted aria-pressed:border-signal aria-pressed:text-signal md:text-sm"
+            style={{
+              left: pct(b.x + M, vw),
+              top: pct(b.y + M, vh),
+              width: pct(b.w, vw),
+              height: pct(b.h, vh),
+            }}
+            data-node={b.id}
+            aria-pressed={b.id === first.id ? 'true' : 'false'}
+          >
+            {label.get(b.id)}
+          </button>
+        ))}
+      </div>
+    );
+  })}
+  <div class="mt-8 min-h-24 border-t border-line pt-4" aria-live="polite">
+    <p class="font-cond text-lg font-semibold" data-flow-title>
+      {first.label}
+    </p>
+    <p class="prose-measure mt-1 text-muted" data-flow-desc>
+      {first.desc}
+    </p>
+  </div>
+  <script type="application/json" data-flow-data set:html={JSON.stringify(flow.nodes)} />
+</div>
+
+<script>
+  type Node = { id: string; label: string; desc: string };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-flow]')) {
+    const nodes = JSON.parse(root.querySelector('[data-flow-data]')?.textContent ?? '[]') as Node[];
+    const title = root.querySelector('[data-flow-title]');
+    const desc = root.querySelector('[data-flow-desc]');
+    const select = (id: string) => {
+      const n = nodes.find((x) => x.id === id);
+      if (!n || !title || !desc) return;
+      title.textContent = n.label;
+      desc.textContent = n.desc;
+      root
+        .querySelectorAll<HTMLElement>('[data-node]')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.node === id)));
+      root
+        .querySelectorAll<SVGGElement>('.edge')
+        .forEach((e) => e.classList.toggle('is-hot', e.dataset.from === id || e.dataset.to === id));
+    };
+    root.addEventListener('click', (ev) => {
+      const b = (ev.target as Element).closest<HTMLElement>('[data-node]');
+      if (b?.dataset.node) select(b.dataset.node);
+    });
+    select(nodes[0]?.id ?? '');
+  }
+</script>
+
+<style>
+  .edge-hot {
+    opacity: 0;
+    transition: opacity 250ms var(--ease-out);
+  }
+  .edge.is-hot .edge-hot {
+    opacity: 1;
+  }
+  .packet {
+    opacity: 0;
+    offset-rotate: 0deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Packets travel only along edges that touch the selected node. */
+    .edge.is-hot .packet {
+      opacity: 1;
+      animation: packet 1.6s linear infinite;
+    }
+  }
+  @keyframes packet {
+    to {
+      offset-distance: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import Print from '~/layouts/Print.astro';
+import { LOCALES, t, type Locale } from '~/lib/i18n';
+import { getResume } from '~/lib/resume';
+import { formatRange, formatYearMonth } from '~/lib/format';
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+const locale = Astro.params.lang as Locale;
+const r = getResume(locale);
+const ui = t(locale);
+---
+
+<Print locale={locale} title={`${r.basics.name} - ${r.basics.title}`}>
+  <main class="cv">
+    <h1>{r.basics.name}</h1>
+    <p class="role">{r.basics.title}</p>
+    <p>
+      {r.basics.location}
+      {' | '}
+      <a href={`mailto:${r.basics.email}`}>{r.basics.email}</a>
+      {r.basics.profiles.map((p) => [' | ', <a href={p.url}>{p.network}</a>])}
+    </p>
+    <p>{r.summary}</p>
+    <h2>{ui.sections.experience}</h2>
+    {r.work.map((w) => (
+      <section>
+        <div class="row">
+          <h3>{`${w.position}, ${w.company}`}</h3>
+          <span>{formatRange(w.start, w.end, locale, ui.experience.present)}</span>
+        </div>
+        {w.groups.map((g) => (
+          <div>
+            {g.title && <h4>{g.title}</h4>}
+            <ul>
+              {g.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+    <h2>{ui.sections.projects}</h2>
+    {r.projects
+      .filter((p) => !p.early)
+      .map((p) => (
+        <p>
+          <strong>{p.name}</strong>: {p.description}
+        </p>
+      ))}
+    <h2>{ui.sections.skills}</h2>
+    {r.skills.map((s) => (
+      <p>
+        <strong>{s.category}</strong>: {s.items.join(', ')}
+      </p>
+    ))}
+    <h2>{ui.education}</h2>
+    {r.education.map((e) => (
+      <section>
+        <div class="row">
+          <h3>{`${e.institution}, ${e.area}`}</h3>
+          <span>{formatRange(e.start, e.end, locale, '')}</span>
+        </div>
+        <ul>
+          {e.highlights.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <h2>{ui.languages}</h2>
+    <p>{r.languages.map((l) => `${l.language}: ${l.fluency}`).join(' / ')}</p>
+    <h2>{ui.certificates}</h2>
+    <p>{r.certificates.map((c) => `${c.name} (${formatYearMonth(c.date, locale)})`).join(' / ')}</p>
+  </main>
+</Print>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+  html:has(.cv),
+  html:has(.cv) body {
+    background: #fff;
+    color: #111;
+  }
+  .cv {
+    max-width: 180mm;
+    margin: auto;
+    font-size: 9.8pt;
+    line-height: 1.48;
+  }
+  .cv h1 {
+    font-size: 22pt;
+  }
+  .cv .role {
+    font-weight: 500;
+    font-size: 11pt;
+  }
+  .cv h2 {
+    margin-top: 9pt;
+    border-bottom: 0.75pt solid #111;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+  .cv h3 {
+    font-size: 10.5pt;
+  }
+  .cv h4 {
+    margin-top: 3pt;
+    font-weight: 500;
+    break-after: avoid;
+  }
+  .cv strong {
+    font-weight: 500;
+  }
+  .cv p {
+    margin-top: 2pt;
+  }
+  .cv section {
+    margin-top: 5pt;
+  }
+  .cv .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    break-after: avoid;
+  }
+  .cv .row span {
+    white-space: nowrap;
+  }
+  .cv ul {
+    list-style: disc;
+    padding-left: 13pt;
+  }
+  .cv li {
+    break-inside: avoid;
+  }
+</style>

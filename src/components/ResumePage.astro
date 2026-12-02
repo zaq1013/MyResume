@@ -1,0 +1,48 @@
+---
+import Base from '~/layouts/Base.astro';
+import Seo from '~/components/layout/Seo.astro';
+import Header from '~/components/layout/Header.astro';
+import Overlays from '~/components/layout/Overlays.astro';
+import Footer from '~/components/layout/Footer.astro';
+import StackRail from '~/components/layout/StackRail.astro';
+import PatternDefs from '~/components/ui/PatternDefs.astro';
+import Hero from '~/components/sections/Hero.astro';
+import About from '~/components/sections/About.astro';
+import Experience from '~/components/sections/Experience.astro';
+import Work from '~/components/sections/Work.astro';
+import Projects from '~/components/sections/Projects.astro';
+import Skills from '~/components/sections/Skills.astro';
+import Contact from '~/components/sections/Contact.astro';
+import { getResume } from '~/lib/resume';
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const resume = getResume(locale);
+const title = `${resume.basics.name} — ${resume.basics.title}`;
+const description = t(locale).siteDescription;
+const p = { locale, resume };
+---
+
+<Base locale={locale} title={title} description={description}>
+  <Seo slot="head" {...p} title={title} description={description} />
+  <PatternDefs />
+  <Header {...p} />
+  <StackRail locale={locale} />
+  <main id="main">
+    <Hero {...p} />
+    <About {...p} />
+    <Experience {...p} />
+    <Skills {...p} />
+    <Work {...p} />
+    <Projects {...p} />
+    <Contact {...p} />
+  </main>
+  <Overlays locale={locale} />
+  <Footer locale={locale} updated={resume.meta.updated} />
+  <script>
+    import '~/scripts/boot';
+  </script>
+</Base>

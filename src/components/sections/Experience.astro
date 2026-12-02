@@ -1,0 +1,149 @@
+---
+import SectionHeader from '~/components/ui/SectionHeader.astro';
+import Highlight from '~/components/ui/Highlight.astro';
+import { t, type Locale } from '~/lib/i18n';
+import { duration } from '~/lib/duration';
+import { formatRange } from '~/lib/format';
+import { HTML_LANG } from '~/lib/i18n';
+import { getResume } from '~/lib/resume';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const english = getResume('en').work;
+// Pair each role with its English name (the files share one order; see resume.test.ts).
+const jobs = resume.work.map((w, i) => ({ ...w, en: english[i]! })).filter((w) => !w.hideOnSite);
+---
+
+<section id="experience" aria-labelledby="experience-title" class="shell py-24 md:py-32">
+  <SectionHeader id="experience" locale={locale} />
+
+  <!-- A via stack: one via per role on a vertical copper trace. -->
+  <ol class="relative" data-timeline>
+    <li aria-hidden="true" class="absolute top-2 bottom-2 left-[5px] w-px bg-line md:left-[calc(12rem+5px)]">
+      <span data-conduct class="block h-full w-px origin-top bg-copper" />
+    </li>
+    {jobs.map((job, ji) => (
+      <li class="job relative grid gap-x-10 pb-16 pl-8 last:pb-0 md:grid-cols-[12rem_1fr] md:pl-0" data-job>
+        <div class="mb-4 md:mb-0 md:pt-1 md:pr-6 md:text-right">
+          <p class="font-mono text-xs text-muted">
+            {formatRange(job.start, job.end, locale, ui.experience.present)}
+          </p>
+          <p class="mt-1 font-mono text-xs text-text" data-since={job.end ? undefined : job.start}>
+            {duration(job.start, job.end, HTML_LANG[locale])}
+          </p>
+          <p class="mt-1 font-mono text-xs text-muted">{job.location}</p>
+        </div>
+        <svg
+          aria-hidden="true"
+          class="via absolute top-1.5 left-0 md:left-[12rem]"
+          width="11"
+          height="11"
+          viewBox="0 0 11 11"
+        >
+          <rect
+            x="0.75"
+            y="0.75"
+            width="9.5"
+            height="9.5"
+            fill="var(--c-bg)"
+            stroke="var(--c-copper)"
+            stroke-width="1.5"
+          />
+          <path d="M3 3l5 5M8 3l-5 5" stroke="var(--c-copper)" stroke-width="1.1" />
+        </svg>
+        <div class="md:pl-10">
+          <h3 class="flex flex-wrap items-baseline gap-x-3 text-xl md:text-2xl">
+            {job.position}
+            {job.en.position !== job.position && (
+              <span class="text-base font-medium text-muted" lang="en">
+                {job.en.position}
+              </span>
+            )}
+          </h3>
+          <p class="mt-1 flex flex-wrap items-baseline gap-x-3 text-lg text-gold">
+            {job.company}
+            {job.en.company !== job.company && (
+              <span class="text-sm text-muted" lang="en">
+                {job.en.company}
+              </span>
+            )}
+            {job.links
+              ?.filter((l) => !l.anchor)
+              .map((l) => (
+                <a class="link text-sm" href={l.url} target="_blank" rel="noopener">
+                  {l.name}
+                </a>
+              ))}
+          </p>
+
+          <div class="mt-6 space-y-3">
+            {job.groups.map((g, gi) =>
+              g.title ? (
+                <details class="group/details border-b border-line pb-3" open={ji === 0 && gi === 0}>
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-2 font-medium [&::-webkit-details-marker]:hidden">
+                    {g.title}
+                    <svg
+                      aria-hidden="true"
+                      class="shrink-0 text-muted transition-transform duration-300 group-open/details:rotate-45"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                    >
+                      <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </summary>
+                  <ul class="prose-measure mt-2 space-y-2.5 pb-2 text-muted">
+                    {g.highlights.map((h) => (
+                      <li class="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-copper">
+                        <Highlight text={h} links={job.links} locale={locale} />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <ul class="prose-measure space-y-2.5 text-muted">
+                  {g.highlights.map((h) => (
+                    <li class="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-copper">
+                      <Highlight text={h} links={job.links} locale={locale} />
+                    </li>
+                  ))}
+                </ul>
+              ),
+            )}
+          </div>
+
+          <ul class="mt-6 flex flex-wrap gap-1.5" aria-label={ui.experience.tags}>
+            {job.tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .via rect {
+    transition: fill 300ms var(--ease-out);
+  }
+  .is-on .via rect {
+    fill: var(--c-copper);
+  }
+  .is-on .via path {
+    stroke: var(--c-bg);
+  }
+</style>
+
+<script>
+  import { duration } from '~/lib/duration';
+  // The page is static: keep "how long so far" correct between deployments.
+  document.querySelectorAll<HTMLElement>('[data-since]').forEach((el) => {
+    el.textContent = duration(el.dataset.since ?? '', null, document.documentElement.lang);
+  });
+</script>

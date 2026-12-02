@@ -1,0 +1,102 @@
+---
+import SectionHeader from '~/components/ui/SectionHeader.astro';
+import FlowDiagram from '~/components/ui/FlowDiagram.astro';
+import { t, type Locale } from '~/lib/i18n';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const tabs = [
+  ...resume.cases.map((c) => ({ ...c, flow: c })),
+  {
+    id: 'flow',
+    title: ui.how.process,
+    flow: resume.workflow,
+    summary: '',
+    points: [] as string[],
+    before: '',
+    after: '',
+  },
+];
+---
+
+<section id="work" aria-labelledby="work-title" class="shell py-24 md:py-32">
+  <SectionHeader id="work" locale={locale} />
+  <p class="prose-measure text-muted">{ui.how.intro}</p>
+
+  <div data-tabs class="mt-10">
+    <div role="tablist" aria-label={ui.sections.work} class="flex flex-wrap gap-x-6 border-b border-line">
+      {tabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${tab.id}`}
+          aria-controls={`panel-${tab.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="-mb-px min-h-11 border-b-2 border-transparent py-2 text-muted transition-colors hover:text-text aria-selected:border-gold aria-selected:text-text"
+        >
+          {tab.title}
+        </button>
+      ))}
+    </div>
+    {tabs.map((tab) => (
+      <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabindex="0" class="pt-8">
+        {tab.summary && <p class="prose-measure text-lg">{tab.summary}</p>}
+        {tab.points.length > 0 && (
+          <ul class="prose-measure mt-6 space-y-2.5 text-muted">
+            {tab.points.map((pt) => (
+              <li class="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-copper">
+                {pt}
+              </li>
+            ))}
+          </ul>
+        )}
+        {tab.before && (
+          <dl class="mt-10 mb-10 border-t border-line pt-6 grid gap-x-12 gap-y-4 md:grid-cols-2">
+            <div>
+              <dt class="text-sm text-muted">{ui.how.before}</dt>
+              <dd class="mt-1">{tab.before}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gold">{ui.how.after}</dt>
+              <dd class="mt-1">{tab.after}</dd>
+            </div>
+          </dl>
+        )}
+        <FlowDiagram flow={tab.flow} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role=tab]')];
+    const show = (i: number, focus: boolean) => {
+      tabs.forEach((tab, k) => {
+        const on = k === i;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tabs[i]?.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i, false));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        show((i + step + tabs.length) % tabs.length, true);
+      });
+    });
+    // Without JavaScript every panel stays visible.
+    show(0, false);
+  }
+</script>

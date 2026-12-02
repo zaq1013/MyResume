@@ -1,0 +1,125 @@
+---
+import { traceText, routeField } from '~/lib/trace-font';
+import { t, type Locale } from '~/lib/i18n';
+import PdfMenu from '~/components/ui/PdfMenu.astro';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const { basics } = resume;
+const name = traceText(basics.name);
+const PAD = 0.6; // keep stroke caps and vias inside the viewBox
+const field = routeField(96, 36, 11);
+---
+
+<section
+  id="hero"
+  aria-labelledby="hero-title"
+  class="relative isolate flex min-h-[92svh] items-end overflow-x-clip pt-24 pb-16 md:items-center md:pb-24"
+>
+  <!-- Static routing texture (mobile, reduced motion, and the first paint before WebGL). -->
+  <svg
+    class="hero-field pointer-events-none absolute inset-0 -z-10 h-full w-full"
+    viewBox="0 0 96 36"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={field} fill="none" stroke="var(--c-copper)" stroke-width="0.09" opacity="0.38" />
+  </svg>
+  <div data-hero-canvas class="pointer-events-none absolute inset-0 -z-10"></div>
+
+  <div class="shell">
+    <h1 id="hero-title" class="mb-8">
+      <span class="sr-only">{basics.name}</span>
+      <svg
+        class="traced-name block h-auto w-full max-w-[52rem] overflow-visible"
+        viewBox={`${-PAD} ${-PAD} ${name.width + PAD * 2} ${name.height + PAD * 2}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g
+          fill="none"
+          stroke="var(--c-gold)"
+          stroke-width="0.42"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+        >
+          {name.paths.map((d, i) => (
+            <path d={d} pathLength="1" class="trace" style={`--i:${i}`} />
+          ))}
+        </g>
+        <g class="vias">
+          {name.vias.map(([x, y]) => (
+            <rect
+              x={x - 0.31}
+              y={y - 0.31}
+              width="0.62"
+              height="0.62"
+              fill="var(--c-bg)"
+              stroke="var(--c-gold)"
+              stroke-width="0.14"
+            />
+          ))}
+        </g>
+      </svg>
+    </h1>
+
+    <p class="font-cond text-xl font-medium md:text-2xl">{basics.title}</p>
+    <p class="mt-4 max-w-[54ch] text-muted md:text-lg">{basics.headline}</p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <PdfMenu locale={locale} primary />
+      <a class="btn" href="#contact" data-magnetic>
+        {ui.hero.contact}
+      </a>
+      <span class="ml-1 font-mono text-xs text-muted">{basics.location}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-field {
+    transition: opacity 600ms var(--ease-out);
+  }
+  .hero-field.is-replaced {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The one orchestrated moment: the name routes itself, then vias drop. */
+    .trace {
+      stroke-dasharray: 1;
+      animation: route 900ms var(--ease-out) both;
+      animation-delay: calc(var(--i) * 45ms);
+    }
+    .vias {
+      animation: vias 300ms var(--ease-out) 1000ms both;
+    }
+  }
+  @keyframes route {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes vias {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Routing keep-out around the text block. */
+  .hero-field {
+    mask-image: linear-gradient(to bottom, #000 12%, transparent 30%, transparent 88%, #000);
+  }
+  @media (min-width: 1024px) {
+    .hero-field {
+      mask-image: linear-gradient(to right, transparent 66%, #000 86%);
+    }
+  }
+</style>

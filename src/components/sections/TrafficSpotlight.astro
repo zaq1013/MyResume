@@ -1,0 +1,109 @@
+---
+import { Picture } from 'astro:assets';
+import HourlyChart from '~/components/ui/HourlyChart.astro';
+import { resolvePhoto } from '~/lib/photo';
+import DotWorldMap from '~/components/ui/DotWorldMap.astro';
+import HBarChart from '~/components/ui/HBarChart.astro';
+import Ph from '~/components/ui/Ph.astro';
+import { t, type Locale } from '~/lib/i18n';
+import { countryName, formatNumber, formatPercent } from '~/lib/format';
+import { getTraffic, trafficLabel } from '~/lib/resume';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const { project, traffic } = getTraffic(resume);
+const top = traffic.byCountry.reduce((a, b) => (b[1] > a[1] ? b : a));
+const caption = ui.traffic.worldCaption(
+  traffic.countries,
+  formatPercent(top[1], traffic.totalVisits, locale),
+  countryName(top[0], locale),
+);
+const period = trafficLabel(traffic.period, locale);
+---
+
+<article class="rounded-sm border border-line bg-surface p-5 md:p-10" aria-labelledby="traffic-title">
+  <div class="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
+    <div class="min-w-0">
+      <h3 id="traffic-title" class="text-xl">
+        {project.name}
+      </h3>
+      <p class="mt-6 font-cond text-3xl leading-none font-semibold text-gold">
+        <span class="tabular-nums" data-count={traffic.totalVisits}>
+          {formatNumber(traffic.totalVisits, locale)}
+        </span>
+        <span class="ml-1 text-xl text-text">{ui.traffic.visits}</span>
+      </p>
+      <p class="mt-2 text-lg">
+        {[project.items?.[0]?.name, ui.traffic.in, period].filter(Boolean).join(' ')}
+      </p>
+      <p class="mt-1 font-mono text-xs text-muted">{traffic.source}</p>
+      <p class="mt-6 text-sm text-muted">
+        <Ph text={project.description} locale={locale} />
+      </p>
+      <p class="mt-4 text-sm">{traffic.searchNote}</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1">
+        {(project.items ?? []).map((i) => (
+          <li>
+            <a class="link inline-block py-2" href={i.url} target="_blank" rel="noopener" lang="ja">
+              {i.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            class="link inline-block py-2"
+            href={traffic.hashtagUrl}
+            target="_blank"
+            rel="noopener"
+            lang="ja"
+          >
+            {traffic.hashtag}
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <DotWorldMap byCountry={traffic.byCountry} locale={locale} caption={caption} />
+      <div class="mt-10">
+        <HBarChart
+          title={ui.traffic.bySource}
+          rows={traffic.bySource}
+          total={traffic.totalVisits}
+          locale={locale}
+        />
+      </div>
+    </div>
+  </div>
+  <div class="mt-12 grid gap-10 border-t border-line pt-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
+    <div class="flex items-end gap-4">
+      {['site-gakumas.png', 'site-shiny.png'].map((f, i) => (
+        <Picture
+          src={resolvePhoto(f)}
+          formats={['avif', 'webp']}
+          widths={[180, 360]}
+          sizes="180px"
+          alt={ui.traffic.screenshot(project.items?.[i]?.name ?? project.name)}
+          loading="lazy"
+          class="w-full max-w-45 rounded-sm border border-line"
+          pictureAttributes={{ class: 'min-w-0 flex-1' }}
+        />
+      ))}
+    </div>
+    <div class="min-w-0">
+      <HourlyChart hourly={traffic.hourly} locale={locale} />
+      <p class="mt-8">
+        <a class="link" href={traffic.publicStats.url} target="_blank" rel="noopener">
+          {ui.traffic.submissions(formatNumber(traffic.publicStats.submissions, locale))}
+        </a>
+        <span class="mt-1 block text-sm text-muted">
+          {ui.traffic.submissionsNote(traffic.publicStats.asOf)}
+        </span>
+      </p>
+    </div>
+  </div>
+</article>

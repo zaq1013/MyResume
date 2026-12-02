@@ -1,0 +1,65 @@
+---
+import '~/styles/global.css';
+import notoTc from '~/assets/fonts/noto-tc.woff2?url';
+import notoJp from '~/assets/fonts/noto-jp.woff2?url';
+import { HTML_LANG, LOCALES, localePath, t, type Locale } from '~/lib/i18n';
+import { absoluteUrl, withBase } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path under the locale root, e.g. "" for home. */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, path = '', noindex = false } = Astro.props;
+const site = Astro.site;
+const canonical = absoluteUrl(localePath(locale, path), site);
+const ui = t(locale);
+const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!noindex &&
+      LOCALES.map((l) => (
+        <link rel="alternate" hreflang={HTML_LANG[l]} href={absoluteUrl(localePath(l, path), site)} />
+      ))}
+    {!noindex && (
+      <link rel="alternate" hreflang="x-default" href={absoluteUrl(localePath('en', path), site)} />
+    )}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="color-scheme" content="dark light" />
+    {cjkFont && <link rel="preload" href={cjkFont} as="font" type="font/woff2" crossorigin />}
+    <slot name="head" />
+    <script is:inline>
+      // Apply saved theme before first paint (no flash).
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const t = saved === 'light' ? 'light' : 'dark'; // dark-first by design
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <a
+      href="#main"
+      class="sr-only z-[100] rounded bg-signal px-4 py-2 font-mono text-sm text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      {ui.skipToContent}
+    </a>
+    <slot />
+  </body>
+</html>

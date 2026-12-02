@@ -1,0 +1,214 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const PAGES = [
+  { path: '', lang: 'en' },
+  { path: 'zh/', lang: 'zh-TW' },
+  { path: 'ja/', lang: 'ja' },
+];
+
+for (const { path, lang } of PAGES) {
+  test.describe(lang, () => {
+    test('loads cleanly without horizontal overflow', async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('response', (r) => {
+        if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
+      });
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jimmy Hsieh');
+      await expect(page.locator('main > section')).toHaveCount(7);
+      const overflow = await page.evaluate(() =>
+        [...document.querySelectorAll('main *')]
+          .filter((e) => !e.closest('svg,.sr-only') && e.getBoundingClientRect().right > innerWidth + 1)
+          .map((e) => e.outerHTML.slice(0, 80)),
+      );
+      expect(overflow).toEqual([]);
+      expect(errors).toEqual([]);
+    });
+
+    for (const theme of ['dark', 'light']) {
+      test(`has no axe violations (${theme})`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+        await page.goto(path);
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+      });
+    }
+
+    test('every internal link and asset resolves under the base path', async ({ page, request, baseURL }) => {
+      await page.goto(path);
+      const urls = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('a[href],link[href],img[src],source[srcset],script[src]')]
+          .flatMap((e) => {
+            const raw =
+              e.getAttribute('href') ??
+              e.getAttribute('src') ??
+              e.getAttribute('srcset')?.split(',')[0]?.trim().split(' ')[0] ??
+              '';
+            return new URL(raw, location.href).href.split('#')[0]!;
+          })
+          .filter((u) => u.startsWith(location.origin)),
+      );
+      for (const url of new Set(urls)) {
+        expect(url, 'outside base').toContain(baseURL!);
+        // PDFs only exist after build:prod (CI); skip them in plain preview builds.
+        if (url.endsWith('.pdf') && !process.env.EXPECT_PDF) continue;
+        expect((await request.get(url)).status(), url).toBe(200);
+      }
+    });
+  });
+}
+
+test('language switch keeps the current section', async ({ page }) => {
+  await page.goto('#skills');
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+  const zh = page.locator('[data-lang-link][hreflang="zh-TW"]');
+  await expect(zh).toHaveAttribute('href', /zh\/#skills$/);
+  await zh.click();
+  await expect(page).toHaveURL(/zh\/#skills$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+});
+
+test('theme switch persists across reloads', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('workflow diagram and case tabs', async ({ page }) => {
+  await page.goto('#work');
+  const cad = page.locator('#panel-cadweb');
+  await cad.locator('[data-node="assign"]:visible').click();
+  await expect(cad.locator('[data-flow-title]')).toHaveText('Auto-assign');
+  await page.getByRole('tab').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(cad).toBeHidden();
+  const dash = page.locator('#panel-dashboard');
+  await dash.locator('[data-node="trend"]:visible').click();
+  await expect(dash.locator('[data-flow-title]')).toHaveText('Trend charts');
+});
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`anchors land on the section heading (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    for (const id of ['about', 'experience', 'skills', 'work', 'projects']) {
+      await page.goto('');
+      await page.locator(`[data-rail="${id}"]`).evaluate((a: HTMLElement) => a.click());
+      await expect(async () => {
+        const top = await page.locator(`#${id}-title`).evaluate((h) => h.getBoundingClientRect().top);
+        expect(top).toBeGreaterThan(64);
+        expect(top).toBeLessThan(120);
+      }).toPass({ timeout: 6000 });
+      // It must stay there once everything has loaded.
+      await page.waitForTimeout(700);
+      const top = await page.locator(`#${id}-title`).evaluate((h) => h.getBoundingClientRect().top);
+      expect(top, id).toBeGreaterThan(64);
+      expect(top, id).toBeLessThan(120);
+    }
+  });
+}
+
+test('PDF menu offers every language in a new tab', async ({ page }) => {
+  await page.goto('zh/');
+  const menu = page.locator('#hero [data-pdf-menu]');
+  await menu.locator('summary').click();
+  const links = menu.locator('a');
+  await expect(links).toHaveCount(3);
+  await expect(links.first()).toHaveAttribute('href', /resume-zh\.pdf$/);
+  for (const a of await links.all()) {
+    await expect(a).toBeVisible();
+    await expect(a).toHaveAttribute('target', '_blank');
+    expect(await a.getAttribute('download')).toBeNull();
+  }
+  await page.keyboard.press('Escape');
+  await expect(links.first()).toBeHidden();
+});
+
+test.describe('command palette', () => {
+  test('opens, filters, jumps to a section and closes', async ({ page }) => {
+    await page.goto('');
+    await page.keyboard.press('Control+k');
+    const input = page.getByRole('combobox');
+    await expect(input).toBeFocused();
+    await input.fill('skills');
+    await expect(page.locator('#palette [role=option]:visible')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#palette')).toBeHidden();
+    await expect(page.locator('#skills-title')).toBeInViewport();
+  });
+  test('switches language and theme', async ({ page }) => {
+    await page.goto('');
+    await page.keyboard.press('Control+k');
+    await page.getByRole('combobox').fill('theme');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.keyboard.press('Control+k');
+    await page.getByRole('combobox').fill('日本');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  });
+  test('Escape closes and empty state shows', async ({ page }) => {
+    await page.goto('');
+    await page.keyboard.press('Control+k');
+    await page.getByRole('combobox').fill('zzzz');
+    await expect(page.locator('#palette [data-empty]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#palette')).toBeHidden();
+  });
+});
+
+test.describe('terminal', () => {
+  test('help, whoami, ls, cat, unknown, exit', async ({ page }) => {
+    await page.goto('');
+    await page.keyboard.press('Backquote');
+    const out = page.locator('#terminal [data-out]');
+    const run = async (cmd: string) => {
+      await page.locator('#terminal input').fill(cmd);
+      await page.keyboard.press('Enter');
+    };
+    await run('help');
+    await expect(out).toContainText('open <project>');
+    await run('whoami');
+    await expect(out).toContainText('Jimmy Hsieh');
+    await run('ls projects');
+    await expect(out).toContainText('学マス曲16選');
+    await run('cat resume.json');
+    await expect(out).toContainText('"totalVisits": 25070');
+    await run('sudo');
+    await expect(out).toContainText('command not found');
+    await run('exit');
+    await expect(page.locator('#terminal')).toBeHidden();
+  });
+  test('open launches a project', async ({ page, context }) => {
+    await context.route(/pages\.dev/, (r) => r.fulfill({ body: 'ok' }));
+    await page.goto('');
+    await page.keyboard.press('Backquote');
+    await page.locator('#terminal input').fill('open 学マス');
+    const popup = context.waitForEvent('page');
+    await page.keyboard.press('Enter');
+    expect((await popup).url()).toContain('gakumas-songrank');
+  });
+});
+
+test('reduced motion loads no motion code', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const js: string[] = [];
+  page.on('request', (r) => js.push(r.url()));
+  await page.goto('', { waitUntil: 'networkidle' });
+  expect(js.filter((u) => /motion|hero-canvas/.test(u))).toEqual([]);
+  await expect(page.locator('canvas')).toHaveCount(0);
+});
+
+test('pages never expose internal meta or unfilled placeholders', async ({ page }) => {
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/\[ \]|TODO_/);
+  }
+});

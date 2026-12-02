@@ -1,0 +1,66 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { t, type Locale } from '~/lib/i18n';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors">
+  <div class="mx-auto flex h-14 w-[min(100%-1.5rem,84rem)] items-center gap-2">
+    <a
+      href="#hero"
+      class="mr-auto flex shrink-0 items-center gap-2.5 whitespace-nowrap py-2 font-mono text-xs sm:text-sm"
+    >
+      <!-- a via: square cut with a cross -->
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <rect x="1" y="1" width="12" height="12" fill="none" stroke="var(--c-gold)" stroke-width="1.6"></rect>
+        <path d="M4 4l6 6M10 4l-6 6" stroke="var(--c-gold)" stroke-width="1.2"></path>
+      </svg>
+      <span>{resume.basics.name}</span>
+    </a>
+    <button
+      type="button"
+      data-open-palette
+      class="min-h-9 rounded-xs border border-line whitespace-nowrap px-2 text-xs text-muted lg:hidden"
+    >
+      <span class="sr-only">{t(locale).nav}</span>
+      <span data-layer-now aria-hidden="true">
+        {t(locale).sections.hero}
+      </span>
+    </button>
+    <button
+      type="button"
+      data-open-palette
+      class="hidden min-h-9 items-center gap-2 rounded-xs border border-line px-2.5 font-mono text-xs text-muted transition-colors hover:text-text lg:flex"
+    >
+      <span class="sr-only">{t(locale).palette.title}</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <ThemeToggle locale={locale} />
+    <LanguageSwitcher locale={locale} />
+  </div>
+</header>
+
+<script>
+  // Header gets a surface only after leaving the hero, so the hero stays clean.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const hero = document.getElementById('hero');
+  if (header && hero) {
+    new IntersectionObserver(([e]) => header.classList.toggle('is-stuck', !e?.isIntersecting), {
+      rootMargin: '-56px 0px 0px 0px',
+    }).observe(hero);
+  }
+</script>
+
+<style>
+  .site-header.is-stuck {
+    background: var(--c-bg);
+    border-bottom-color: var(--c-line);
+  }
+</style>

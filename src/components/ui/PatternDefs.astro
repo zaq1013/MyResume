@@ -1,0 +1,37 @@
+---
+/**
+ * Layer stipple patterns, defined once per page and referenced as url(#pat-*).
+ * Like a layout editor's layer palette: pattern + colour identify a layer.
+ */
+const tones = ['gold', 'copper', 'signal', 'muted'] as const;
+---
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    {tones.map((t) => (
+      <>
+        <pattern id={`pat-solid-${t}`} width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" style={`fill:var(--c-${t})`} />
+        </pattern>
+        <pattern id={`pat-hatch45-${t}`} width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M-1 1l2-2M0 4l4-4M3 5l2-2" style={`stroke:var(--c-${t})`} stroke-width="1.1" />
+        </pattern>
+        <pattern id={`pat-hatch135-${t}`} width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M-1 3l2 2M0 0l4 4M3 -1l2 2" style={`stroke:var(--c-${t})`} stroke-width="1.1" />
+        </pattern>
+        <pattern id={`pat-cross-${t}`} width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 0l5 5M5 0l-5 5" style={`stroke:var(--c-${t})`} stroke-width="0.9" />
+        </pattern>
+        <pattern id={`pat-horizontal-${t}`} width="4" height="3" patternUnits="userSpaceOnUse">
+          <path d="M0 1h4" style={`stroke:var(--c-${t})`} stroke-width="1.1" />
+        </pattern>
+        <pattern id={`pat-dots-${t}`} width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect x="1" y="1" width="1.4" height="1.4" style={`fill:var(--c-${t})`} />
+        </pattern>
+        <pattern id={`pat-densedots-${t}`} width="2.5" height="2.5" patternUnits="userSpaceOnUse">
+          <rect x="0.5" y="0.5" width="1" height="1" style={`fill:var(--c-${t})`} />
+        </pattern>
+      </>
+    ))}
+  </defs>
+</svg>

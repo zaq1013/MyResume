@@ -1,0 +1,62 @@
+---
+import { HTML_LANG, LOCALES, LOCALE_LABEL, t, type Locale } from '~/lib/i18n';
+import { withBase } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+  primary?: boolean;
+}
+const { locale, primary = false } = Astro.props;
+// Current language first.
+const order = [locale, ...LOCALES.filter((l) => l !== locale)];
+---
+
+<!-- Opens the PDF in a new tab; the reader picks the language first. Works without JavaScript. -->
+<details class="pdf-menu relative" data-pdf-menu>
+  <summary class:list={['btn cursor-pointer list-none', { 'btn-primary': primary }]}>
+    {t(locale).pdf.open}
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
+  </summary>
+  <ul class="absolute top-full left-0 z-30 mt-1 min-w-full rounded-xs border border-line bg-raised py-1 text-sm">
+    {order.map((l) => (
+      <li>
+        <a
+          class="block px-4 py-2 whitespace-nowrap transition-colors hover:bg-surface hover:text-gold"
+          href={withBase(`resume-${l}.pdf`)}
+          target="_blank"
+          rel="noopener"
+          lang={HTML_LANG[l]}
+          hreflang={HTML_LANG[l]}
+        >
+          {LOCALE_LABEL[l]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('[data-pdf-menu]');
+  document.addEventListener('click', (e) => {
+    for (const m of menus) {
+      const inside = m.contains(e.target as Node);
+      if (!inside || (e.target as Element).closest('a')) m.open = false;
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const m of menus) {
+      if (!m.open) continue;
+      m.open = false;
+      m.querySelector('summary')?.focus();
+    }
+  });
+</script>

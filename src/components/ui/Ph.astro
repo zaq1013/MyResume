@@ -1,0 +1,23 @@
+---
+/** Renders text; unfilled "[ ]" metrics get a dashed highlight in dev. */
+import { splitPlaceholders } from '~/lib/placeholder';
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+const segments = splitPlaceholders(text);
+const dev = import.meta.env.DEV;
+---
+
+{segments.map((s) =>
+  s.placeholder && dev ? (
+    <mark class="ph text-inherit" title={t(locale).placeholderTitle}>
+      {s.text}
+    </mark>
+  ) : (
+    s.text
+  ),
+)}

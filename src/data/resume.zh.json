@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "lang": "zh-TW",
+    "updated": "2026-11-25",
+    "note": "與 resume.en.json 結構相同。含 [ ] 的字串是尚未填入的數字。"
+  },
+  "basics": {
+    "name": "Jimmy Hsieh",
+    "title": "軟體工程師・系統開發與自動化",
+    "headline": "把繁瑣的工作，做成好用的系統。",
+    "shortHeadline": "慧榮科技軟體工程師（CAD 部門）｜系統開發 × 流程自動化 × 全端網站",
+    "location": "台灣 基隆／台北",
+    "email": "zaq6128@gmail.com",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yuan-chin-hsieh-861239274/"
+      },
+      {
+        "network": "GitHub",
+        "url": "https://github.com/zaq1013"
+      }
+    ],
+    "photo": "/images/profile-portrait.png"
+  },
+  "summary": "我把繁瑣的流程做成網站和自動化工具。先弄懂使用者怎麼做事，再透過自動化流程改善效率。",
+  "pillars": [
+    {
+      "id": "build",
+      "title": "把需求做成系統",
+      "body": "議題平台、專案清單、數據 dashboard，都從使用者的實際問題出發。"
+    },
+    {
+      "id": "automate",
+      "title": "把重複的事自動化",
+      "body": "指派、版本核對、報表、郵件，能交給程式的就不用人做。"
+    },
+    {
+      "id": "ship",
+      "title": "用 AI 工具加快交付",
+      "body": "日常使用 Claude Code 與 Cursor，短時間把複雜需求做成可用的系統。"
+    }
+  ],
+  "stats": [
+    {
+      "value": "50+",
+      "label": "位內部使用者"
+    },
+    {
+      "value": "數小時→數分鐘",
+      "label": "IP 版本核對"
+    },
+    {
+      "value": "3",
+      "label": "種工作語言：中、英、日"
+    }
+  ],
+  "work": [
+    {
+      "company": "慧榮科技",
+      "position": "軟體工程師（CAD 部門）",
+      "location": "新北市新店區",
+      "start": "2024-10",
+      "end": null,
+      "groups": [
+        {
+          "title": "系統開發",
+          "highlights": [
+            "開發並持續擴充 CAD Web 部門平台（Python Flask、JavaScript、MySQL、JIRA REST API），50 位以上內部使用者：使用者填表提問後，系統依分類與專案自動指派負責人，過程、解方與屬性都留下紀錄",
+            "在 CAD Web 上建置廠商帳號管理（取代 Excel 並與 IT 共用）與專案清單（取代每週一份的檔案，部門主管共同維護，跨部門 PM 與行政也能查看）",
+            "建置兩套設計收斂數據 dashboard，供數個 10–20 人的團隊使用：不必再開文字報告，直接在網頁瀏覽、搜尋、過濾、上標籤、看趨勢",
+            "以 Confluence API 開發文件彙整系統，把分散的文件集中並匯出為指定格式"
+          ]
+        },
+        {
+          "title": "流程自動化",
+          "highlights": [
+            "開發 IP 版本自動核對程式，把人工逐一比對改為自動化，數小時縮短為數分鐘",
+            "以 Google Apps Script 建置資產追蹤系統；以 VBA＋Python watchdog 自動處理 Outlook 郵件流程；以 SQL 自動產生大量寄送的收件名單"
+          ]
+        },
+        {
+          "title": "設計環境與 IP 管理",
+          "highlights": [
+            "管理設計環境所需的資料與第三方 IP：版本整理、釋出給設計團隊、授權文件與合規作業，對接原廠與 IP 廠商；累計處理 20 件以上 IP",
+            "以腳本重新整理元件庫目錄：把多批交付資料統一成四層目錄，並加上完整度檢查與復原機制，設計工程師在同一處就能找到最新版本",
+            "協助評估 Siemens Solido 等 IP 品質檢查與版本比對工具，整理問題回饋原廠"
+          ]
+        },
+        {
+          "title": "AI 工具推廣",
+          "highlights": ["推動 Claude Code、Cursor 在部門內使用，整理使用規範與權限設定"]
+        }
+      ],
+      "tags": ["Python", "Flask", "JavaScript", "MySQL", "REST API", "自動化", "Claude Code"]
+    },
+    {
+      "company": "佰龍機械",
+      "position": "軟體工程師",
+      "location": "新北市瑞芳區",
+      "start": "2023-06",
+      "end": "2024-09",
+      "groups": [
+        {
+          "title": null,
+          "highlights": [
+            "開發機台零件報價與查詢系統，詢報價時間減少 50% 以上",
+            "全端開發與維護公司官方網站，重新設計圖文區塊使點擊率提升 20% 以上；另建後台 CMS 供各部門自行更新內容；以 Google Analytics 分析使用者行為優化產品曝光",
+            "開發與維護機械設備管理軟體（設備監控、報表、影像辨識）",
+            "管理機台與零件資料庫，分析大量數據產出管理層決策依據"
+          ]
+        }
+      ],
+      "tags": ["Python", "C#", "JavaScript", "MS SQL", "Flask", "ASP.NET MVC", "RESTful API"],
+      "links": [
+        {
+          "name": "公司官網",
+          "url": "https://www.pailung.com.tw/",
+          "anchor": "公司官方網站"
+        }
+      ]
+    },
+    {
+      "company": "美商博科 EBSCO",
+      "position": "暑期實習生",
+      "location": "台北市松山區",
+      "start": "2022-07",
+      "end": "2022-08",
+      "hideOnSite": true,
+      "groups": [
+        {
+          "title": null,
+          "highlights": ["協助資料庫服務營運分析，與團隊共同企劃資料庫推廣活動"]
+        }
+      ],
+      "tags": ["SQL", "資料庫"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "歌曲排名網站",
+      "featured": true,
+      "items": [
+        {
+          "name": "学マス曲16選",
+          "url": "https://gakumas-songrank.pages.dev/"
+        },
+        {
+          "name": "シャニマス曲16選",
+          "url": "https://shiny-songs-ranking.pages.dev/"
+        }
+      ],
+      "description": "利用下班時間做的個人專案：挑選喜愛的歌曲，產生一張可以分享的圖。從開發、上線到日文社群推廣都自己完成。",
+      "tags": ["Web App", "Cloudflare Pages", "Share image generation", "Japanese UX", "Growth"],
+      "traffic": {
+        "source": "Cloudflare Web Analytics, bots excluded",
+        "period": {
+          "start": "2026-11-09",
+          "end": "2026-11-12",
+          "label_en": "first 72 hours",
+          "label_zh": "上線後 72 小時"
+        },
+        "totalVisits": 25070,
+        "countries": 23,
+        "byCountry": [
+          ["JP", 23130],
+          ["KR", 600],
+          ["TW", 320],
+          ["US", 270],
+          ["HK", 250],
+          ["ID", 130]
+        ],
+        "bySource": [
+          ["X (Twitter)", 15580],
+          ["直接造訪", 8300],
+          ["Google", 630],
+          ["Threads", 220]
+        ],
+        "byDevice": [
+          ["手機", 23360],
+          ["桌機", 1640],
+          ["平板", 70]
+        ],
+        "hashtag": "#学マス曲16選",
+        "hashtagUrl": "https://x.com/hashtag/%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8",
+        "searchNote": "已被 Google 收錄，AI 摘要中有介紹",
+        "hourly": {
+          "start": "2026-11-09T19:00:00+08:00",
+          "visits": [
+            70, 30, 40, 30, 40, 50, 80, 70, 70, 80, 100, 190, 190, 230, 440, 370, 510, 470, 620, 590, 700,
+            630, 670, 900, 1300, 1140, 1440, 1520, 1140, 640, 300, 190, 100, 100, 210, 310, 400, 190, 310,
+            330, 580, 390, 360, 490, 460, 430, 430, 490, 700, 480, 620, 270, 250, 140, 60, 50, 60, 100, 50,
+            40, 160, 80, 170, 140, 280, 170, 140, 170, 140, 130, 170
+          ]
+        },
+        "publicStats": {
+          "url": "https://gakumas-songrank.pages.dev/stats",
+          "submissions": 26726,
+          "asOf": "2026-11-25"
+        }
+      }
+    },
+    {
+      "name": "本網站",
+      "featured": true,
+      "url": "https://zaq1013.github.io/MyResume/",
+      "description": "Astro + TypeScript、自寫 WebGL shader、捲動敘事、中英日三語，並以 Playwright 與 Lighthouse 建立 CI。",
+      "tags": ["Astro", "OGL", "GSAP", "CI"]
+    },
+    {
+      "name": "股票分析器",
+      "featured": false,
+      "early": true,
+      "description": "早期作品：以 Python 做股票資料分析與視覺化。",
+      "tags": ["Python", "pandas"]
+    },
+    {
+      "name": "棒球球員數據庫",
+      "featured": false,
+      "early": true,
+      "description": "早期作品：球員數據資料庫與網頁前端。",
+      "tags": ["SQL", "Web"]
+    }
+  ],
+  "skills": [
+    {
+      "category": "後端與資料",
+      "items": [
+        "Python（Flask、pandas）",
+        "SQL（MySQL、MS SQL）",
+        "REST API",
+        "C#（ASP.NET MVC）",
+        "Linux／Shell"
+      ]
+    },
+    {
+      "category": "前端",
+      "items": ["TypeScript", "JavaScript", "HTML／CSS", "Astro", "WebGL (OGL)", "GSAP"]
+    },
+    {
+      "category": "自動化與整合",
+      "items": ["JIRA 與 Confluence API", "Google Apps Script", "VBA", "Git", "Cloudflare Pages"]
+    },
+    {
+      "category": "AI 輔助開發",
+      "items": ["Claude Code", "Cursor"]
+    },
+    {
+      "category": "領域經驗",
+      "items": ["半導體設計環境的資料與 IP 管理"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "國立臺灣大學",
+      "area": "圖書資訊學系 學士",
+      "start": "2019-09",
+      "end": "2023-06",
+      "highlights": [
+        "書卷獎：111-2 學期，GPA 4.3",
+        "修課重點：程式設計、資訊檢索、資料科學",
+        "多門課程成績 A+"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "中文",
+      "fluency": "母語"
+    },
+    {
+      "language": "英文",
+      "fluency": "TOEIC 885（金色證書，2023）"
+    },
+    {
+      "language": "日文",
+      "fluency": "JLPT N1（2023）"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "TOEIC 金色證書 885 分",
+      "date": "2023-03"
+    },
+    {
+      "name": "JLPT N1",
+      "date": "2023-12"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "request",
+        "label": "需求",
+        "desc": "使用者或主管帶來的問題：重複的資料整理、耗時的報表、散在各處的 Excel。"
+      },
+      {
+        "id": "clarify",
+        "label": "釐清",
+        "desc": "和使用者一起把流程、資料來源和想要的結果理清楚。"
+      },
+      {
+        "id": "build",
+        "label": "實作",
+        "desc": "用 Python、SQL、網頁技術實作，以 Claude Code、Cursor 加快開發。"
+      },
+      {
+        "id": "deliver",
+        "label": "交付",
+        "desc": "交付成網站或工具，讓使用者自己就能操作。"
+      },
+      {
+        "id": "iterate",
+        "label": "調整",
+        "desc": "依實際使用的回饋持續修改，直到它真的好用。"
+      }
+    ],
+    "edges": [
+      ["request", "clarify"],
+      ["clarify", "build"],
+      ["build", "deliver"],
+      ["deliver", "iterate"]
+    ],
+    "feedback": [["iterate", "clarify"]]
+  },
+  "cases": [
+    {
+      "id": "cadweb",
+      "title": "CAD Web 議題平台",
+      "summary": "CAD 部門的內部網站，目前有 50 位以上使用者。設計工程師遇到工具、設計環境或 IP 的問題，在這裡填表提問；系統自動指派負責的工程師並同步到 JIRA，從提問到結案都有紀錄。這是我目前最主要的工作成果。",
+      "points": [
+        "提問表單依問題類型顯示不同欄位，送出時就帶好分類、專案等屬性",
+        "依分類、子分類與專案的對照規則自動指派負責人，不必先問「這要找誰」",
+        "議題頁集中留言、附件、狀態與內部備註，並與 JIRA 同步",
+        "建立、指派、更新、結案時，自動寄信通知相關的人",
+        "進階條件搜尋、匯出 Excel、統計圖表",
+        "每筆議題的欄位一致，累積的資料之後能拿來分析，也能作為 AI 的參考資料",
+        "之後在同一平台加上廠商帳號管理與專案清單"
+      ],
+      "before": "使用者用通訊軟體隨意找人，常找錯再轉介；處理的人還得自己回頭補紀錄",
+      "after": "填一張表就自動指派給對的人，過程與解方都有完整紀錄",
+      "nodes": [
+        {
+          "id": "form",
+          "label": "提問表單",
+          "desc": "依問題類型顯示不同欄位，送出時就把分類、專案等屬性填好。"
+        },
+        {
+          "id": "assign",
+          "label": "自動指派",
+          "desc": "依分類、子分類與專案的對照規則找到負責人，不用再問「這要找誰」。"
+        },
+        {
+          "id": "issue",
+          "label": "議題頁",
+          "desc": "留言、附件、狀態與內部備註集中在同一頁，並與 JIRA 同步。"
+        },
+        {
+          "id": "notify",
+          "label": "自動通知",
+          "desc": "建立、更新、指派、結案時自動寄信給相關的人。"
+        },
+        {
+          "id": "search",
+          "label": "搜尋與統計",
+          "desc": "進階條件搜尋、匯出 Excel、統計圖表。"
+        },
+        {
+          "id": "data",
+          "label": "屬性化紀錄",
+          "desc": "每個議題都有一致的欄位，之後要分析或交給 AI 使用都更容易。"
+        }
+      ],
+      "edges": [
+        ["form", "assign"],
+        ["assign", "issue"],
+        ["issue", "notify"],
+        ["issue", "search"],
+        ["issue", "data"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "dashboard",
+      "title": "設計收斂 dashboard",
+      "summary": "設計團隊要追蹤設計收斂的狀況，但數據散在大量的文字報告裡，原本要用文字編輯器一份份打開找數字。我做了兩套網頁 dashboard，把報告裡的數值整理成可以比較的資料，目前供數個 10–20 人的團隊使用。",
+      "points": [
+        "用程式讀取報告與文件，整理成一致的欄位",
+        "在網頁上瀏覽、搜尋、過濾，並替需要追蹤的項目上標籤",
+        "趨勢圖顯示數據是在收斂還是變差",
+        "使用者不必再打開原始檔案逐份查看"
+      ],
+      "before": "用文字編輯器打開一份份報告，自己找數字",
+      "after": "在網頁上瀏覽、搜尋、過濾、上標籤、看趨勢",
+      "nodes": [
+        {
+          "id": "docs",
+          "label": "原始文件",
+          "desc": "數據分散在多份文件裡，要看哪一版得自己找。"
+        },
+        {
+          "id": "reports",
+          "label": "文字報告",
+          "desc": "純文字的 report 檔，要自己在裡面找出需要的數字。"
+        },
+        {
+          "id": "collect",
+          "label": "彙整",
+          "desc": "把分散的數值整理成一致、可以比較的資料。"
+        },
+        {
+          "id": "site",
+          "label": "Dashboard 網站",
+          "desc": "使用者打開網頁就能看，不需要再開原始檔。"
+        },
+        {
+          "id": "metric",
+          "label": "搜尋、過濾、標籤",
+          "desc": "快速找到要看的項目，並標記需要追蹤的部分。"
+        },
+        {
+          "id": "trend",
+          "label": "趨勢圖",
+          "desc": "看得出數據是在收斂還是變差。"
+        }
+      ],
+      "edges": [
+        ["docs", "collect"],
+        ["reports", "collect"],
+        ["collect", "site"],
+        ["site", "metric"],
+        ["site", "trend"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "projects",
+      "title": "專案清單平台",
+      "summary": "部門的專案資訊原本每週整理成一份檔案，靠檔名加日期分辨版本，很難確定哪一份最新。我把它改成 CAD Web 上的網頁：部門 8 到 10 位主管在同一處維護，跨部門的 PM 與行政人員也能直接查看。",
+      "points": [
+        "每個專案的時程、進度、規格與負責人集中在同一頁",
+        "主管直接在網頁上更新，不用再傳檔案、對版本",
+        "所有人看到的都是同一份最新資料"
+      ],
+      "before": "每週一份檔案，靠檔名加日期分辨版本",
+      "after": "部門 8 到 10 位主管在同一個網頁維護，跨部門也能查看",
+      "nodes": [
+        {
+          "id": "excel",
+          "label": "Excel 與文字檔",
+          "desc": "專案資訊散在各主管手上的檔案裡。"
+        },
+        {
+          "id": "names",
+          "label": "檔名加日期",
+          "desc": "版本只能靠檔名分辨，很難確定哪一份是最新的。"
+        },
+        {
+          "id": "server",
+          "label": "集中式網頁服務",
+          "desc": "改由一套伺服器上的網頁系統統一管理。"
+        },
+        {
+          "id": "schedule",
+          "label": "時程與進度",
+          "desc": "各專案的時程與目前狀況。"
+        },
+        {
+          "id": "detail",
+          "label": "規格與負責人",
+          "desc": "專案細節與由誰負責，一處就能查到。"
+        }
+      ],
+      "edges": [
+        ["excel", "server"],
+        ["names", "server"],
+        ["server", "schedule"],
+        ["server", "detail"]
+      ],
+      "feedback": []
+    },
+    {
+      "id": "library",
+      "title": "元件庫目錄整理",
+      "summary": "入職初期的主要工作。原廠每次交付都是一個新的資料夾，同一元件的不同版本散在多批資料裡，命名也不一致，要找最新版只能逐批翻找。我寫了一套腳本，不搬動原始資料，用連結把所有批次整理成「設計階段 → 資料視圖 → 元件 → 版本」四層目錄，並加上檢查與復原機制。",
+      "points": [
+        "四層分類：最新版在同一個資料夾裡一眼可見，舊版仍可回溯",
+        "自動處理命名不一致：大小寫、單複數、別名、長短名稱等不同寫法，都對應回同一個元件",
+        "原始交付資料不動也不複製，只建立連結，保留原貌可供稽核，也不多佔空間",
+        "每次執行都記錄每一條連結的來源與目的，出問題可整批復原；重複執行也安全",
+        "完整度檢查自動找出缺少的版本或文件，只回報異常項目",
+        "版本合併與查詢小工具：跨批次找出同一元件的多個版本，產生最新快照",
+        "共 10 支腳本；單批最多建立數百條連結，執行零錯誤"
+      ],
+      "before": "每次交付多一個資料夾，同一元件散在多批資料裡、命名不一致，要找最新版只能逐批翻找",
+      "after": "所有批次整理成同一套四層目錄，最新版一眼可見，並有檢查與復原機制",
+      "nodes": [
+        {
+          "id": "batches",
+          "label": "交付批次",
+          "desc": "每次交付一個新資料夾，同一元件的不同版本散在多批裡。"
+        },
+        {
+          "id": "parse",
+          "label": "解析與正規化",
+          "desc": "讀取交付清單，把不同寫法的名稱對應回同一個元件。"
+        },
+        {
+          "id": "link",
+          "label": "建立連結",
+          "desc": "依四層分類建立連結，原始資料不動、不複製。"
+        },
+        {
+          "id": "check",
+          "label": "檢查與紀錄",
+          "desc": "完整度檢查、逐條執行紀錄，必要時可整批復原。"
+        },
+        {
+          "id": "find",
+          "label": "一處找到最新版",
+          "desc": "設計工程師在同一個資料夾就能看到最新版本。"
+        }
+      ],
+      "edges": [
+        ["batches", "parse"],
+        ["parse", "link"],
+        ["link", "find"],
+        ["link", "check"]
+      ],
+      "feedback": []
+    }
+  ]
+}

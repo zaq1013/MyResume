@@ -1,0 +1,171 @@
+---
+import { HTML_LANG, LOCALES, LOCALE_LABEL, t, type Locale } from '~/lib/i18n';
+import { SECTIONS } from '~/lib/sections';
+import { withBase } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+const p = ui.palette;
+const groups = [
+  {
+    title: p.groups.navigate,
+    items: SECTIONS.map((s) => ({
+      action: 'section',
+      value: s.id as string,
+      label: ui.sections[s.id],
+      hint: '',
+    })),
+  },
+  {
+    title: p.groups.language,
+    items: LOCALES.map((l) => ({ action: 'lang', value: HTML_LANG[l], label: LOCALE_LABEL[l], hint: '' })),
+  },
+  {
+    title: p.groups.actions,
+    items: [
+      { action: 'theme', value: '', label: p.toggleTheme, hint: '' },
+      ...LOCALES.map((l) => ({
+        action: 'pdf',
+        value: withBase(`resume-${l}.pdf`),
+        label: ui.pdf.open,
+        hint: LOCALE_LABEL[l],
+      })),
+      { action: 'copy', value: '', label: p.copyEmail, hint: '' },
+      { action: 'terminal', value: '', label: p.openTerminal, hint: '`' },
+    ],
+  },
+];
+---
+
+<dialog id="palette" class="overlay" aria-label={p.title} data-lenis-prevent>
+  <input
+    type="text"
+    role="combobox"
+    aria-expanded="true"
+    aria-controls="palette-list"
+    aria-autocomplete="list"
+    aria-label={p.placeholder}
+    placeholder={p.placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    class="w-full border-b border-line bg-transparent px-5 py-4 outline-none placeholder:text-muted"
+  />
+  <div id="palette-list" role="listbox" aria-label={p.title} class="max-h-[50vh] overflow-y-auto py-2">
+    {groups.map((g, gi) => (
+      <div role="group" aria-label={g.title}>
+        <div class="px-5 pt-3 pb-1 text-xs text-muted" aria-hidden="true">
+          {g.title}
+        </div>
+        {g.items.map((it, i) => (
+          <div
+            role="option"
+            id={`cmd-${gi}-${i}`}
+            aria-selected="false"
+            data-action={it.action}
+            data-value={it.value}
+            class="flex cursor-pointer justify-between gap-4 px-5 py-2 aria-selected:bg-raised aria-selected:text-gold"
+          >
+            <span>{it.label}</span>
+            {it.hint && <span class="font-mono text-xs text-muted">{it.hint}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="px-5 py-4 text-muted" data-empty hidden role="status">
+    {p.empty}
+  </p>
+</dialog>
+
+<dialog
+  id="terminal"
+  class="overlay terminal"
+  aria-label={ui.terminal.title}
+  data-lenis-prevent
+  data-welcome={ui.terminal.welcome}
+  data-not-found={ui.terminal.notFound}
+  data-src={withBase(`resume-${locale}.json`)}
+>
+  <div class="flex justify-between border-b border-line px-5 py-2 font-mono text-xs text-muted">
+    <span>{ui.terminal.title}</span>
+    <button type="button" data-close class="hover:text-text">
+      exit
+    </button>
+  </div>
+  <div
+    data-out
+    role="log"
+    tabindex="0"
+    class="h-[50vh] overflow-y-auto px-5 py-3 font-mono text-sm break-words whitespace-pre-wrap"
+  ></div>
+  <form class="flex gap-2 border-t border-line px-5 py-3 font-mono text-sm">
+    <span aria-hidden="true" class="text-gold">
+      $
+    </span>
+    <input
+      type="text"
+      aria-label={ui.terminal.title}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      class="w-full bg-transparent outline-none"
+    />
+  </form>
+</dialog>
+
+<script>
+  const palette = document.querySelector<HTMLDialogElement>('#palette');
+  const terminal = document.querySelector<HTMLDialogElement>('#terminal');
+  let pal: Promise<{ open: () => void }> | undefined;
+  let term: Promise<{ toggle: () => void }> | undefined;
+  const openPalette = async () => {
+    if (!palette) return;
+    if (terminal?.open) terminal.close();
+    pal ??= import('~/components/islands/command-palette').then((m) => m.initPalette(palette));
+    (await pal).open();
+  };
+  const toggleTerminal = async () => {
+    if (!terminal) return;
+    if (palette?.open) palette.close();
+    term ??= import('~/components/islands/terminal').then((m) => m.initTerminal(terminal));
+    (await term).toggle();
+  };
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (palette?.open) palette.close();
+      else void openPalette();
+    } else if (e.code === 'Backquote' && !e.isComposing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const el = e.target as HTMLElement;
+      const typing = el.closest('input,textarea,[contenteditable]') && !el.closest('#terminal');
+      if (typing) return;
+      e.preventDefault();
+      void toggleTerminal();
+    }
+  });
+  document.addEventListener('terminal:open', () => void toggleTerminal());
+  document
+    .querySelectorAll('[data-open-palette]')
+    .forEach((b) => b.addEventListener('click', () => void openPalette()));
+</script>
+
+<style>
+  .overlay {
+    width: min(100% - 2rem, 36rem);
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: var(--c-surface);
+    color: var(--c-text);
+  }
+  .terminal {
+    width: min(100% - 2rem, 56rem);
+  }
+  .overlay::backdrop {
+    background: color-mix(in oklab, var(--c-bg) 75%, transparent);
+  }
+</style>
