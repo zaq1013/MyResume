@@ -97,7 +97,8 @@ const ui: typeof en = {
     facts: { location: '拠点', now: '現職', languages: '言語' },
     figure: '図',
     figureNote:
-      'スクリーンショット内の人名、プロジェクトコード、パス、課題の内容は仮のテキストに置き換えています。',
+      'スクリーンショット内の人名、プロジェクトコード、パス、課題の内容、数値は仮のデータに置き換えています。',
+    masked: '（数値と機密情報は AI で処理・マスク済み）',
     openFull: '元のサイズで画像を開く',
     tools: '使用技術',
     visitsIn: (period: string) => `アクセス（${period}）`,

@@ -95,7 +95,8 @@ const ui = {
     facts: { location: 'Based in', now: 'Now at', languages: 'Languages' },
     figure: 'Fig.',
     figureNote:
-      'In these screenshots, names, project codes, paths and issue text are replaced with placeholders.',
+      'In these screenshots, names, project codes, paths, issue text and all values are replaced with placeholders.',
+    masked: '(values and confidential details masked with AI)',
     openFull: 'Open the full-size image',
     tools: 'Tools',
     visitsIn: (period: string) => `visits in the ${period}`,
