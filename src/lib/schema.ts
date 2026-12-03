@@ -36,6 +36,8 @@ export const WorkGroup = z.strictObject({
 export const Work = z.strictObject({
   company: z.string(),
   position: z.string(),
+  /** Department or team, shown under the position. */
+  team: z.string().optional(),
   location: z.string(),
   start: YearMonth,
   end: YearMonth.nullable(),

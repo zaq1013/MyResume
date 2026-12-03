@@ -39,6 +39,11 @@ const sep = locale === 'en' ? ', ' : '、';
                 </span>
               )}
             </h3>
+            {job.team && (
+              <p class="mt-1 text-sm text-muted" lang="en">
+                {job.team}
+              </p>
+            )}
             <p class="mt-1 text-lg">
               {job.company}
               {job.en.company !== job.company && (

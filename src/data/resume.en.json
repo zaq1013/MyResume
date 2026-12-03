@@ -8,7 +8,7 @@
     "name": "Jimmy Hsieh",
     "title": "Software Engineer · Systems & automation",
     "headline": "I turn tedious work into tools people use.",
-    "shortHeadline": "Software Engineer, CAD team @ Silicon Motion · Systems, automation, full-stack web",
+    "shortHeadline": "Software Engineer, Design Platform & Automation (Digital CAD Team) @ Silicon Motion · Systems, automation, full-stack web",
     "location": "Keelung / Taipei, Taiwan",
     "email": "zaq6128@gmail.com",
     "profiles": [
@@ -43,12 +43,16 @@
   ],
   "stats": [
     {
-      "value": "50+",
-      "label": "internal users"
+      "value": "100+",
+      "label": "users across the company on CAD Web"
     },
     {
-      "value": "hours → minutes",
-      "label": "for an IP version check"
+      "value": "60%",
+      "label": "average time saved for users"
+    },
+    {
+      "value": "30–60 min",
+      "label": "saved per run of one project's workflow"
     },
     {
       "value": "3",
@@ -58,7 +62,8 @@
   "work": [
     {
       "company": "Silicon Motion",
-      "position": "Software Engineer, CAD team",
+      "position": "Software Engineer",
+      "team": "Design Platform & Automation (Digital CAD Team)",
       "location": "New Taipei City, Taiwan",
       "start": "2024-10",
       "end": null,
@@ -66,7 +71,7 @@
         {
           "title": "Systems",
           "highlights": [
-            "Built and keep extending CAD Web, the department platform with 50+ internal users (Python/Flask, JavaScript, MySQL, JIRA REST API): users submit a form, the system assigns the right owner by category and project, and the process, solution and attributes are all recorded.",
+            "Built and keep extending CAD Web, the platform where anyone in the company files requests to the CAD team, with 100+ users (Python/Flask, JavaScript, MySQL, JIRA REST API): users submit a form, the system assigns the right owner by category and project, and the process, solution and attributes are all recorded.",
             "Added vendor account management (replacing a spreadsheet, shared with IT) and a project list (replacing a weekly file; maintained by the department managers and read by PMs and admins in other departments).",
             "Built two design-closure dashboards used by several teams of 10–20: instead of opening text reports, users browse, search, filter, tag and see trends on the web.",
             "Built a documentation tool on the Confluence API that gathers scattered pages and exports them in a required format."
@@ -331,7 +336,7 @@
     {
       "id": "cadweb",
       "title": "CAD Web issue platform",
-      "summary": "The CAD department's internal site, with 50+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure. It is my main piece of work so far.",
+      "summary": "The internal platform where anyone in the company files requests to the CAD team, with 100+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure. It is my main piece of work so far.",
       "points": [
         "The form shows different fields for each type of problem and fills in category and project on submit",
         "Mapping rules on category, subcategory and project assign the owner, so nobody has to ask who handles what",

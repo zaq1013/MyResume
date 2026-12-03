@@ -65,6 +65,11 @@ const jobs = resume.work.map((w, i) => ({ ...w, en: english[i]! })).filter((w) =
               </span>
             )}
           </h3>
+          {job.team && (
+            <p class="mt-1 text-sm text-muted" lang="en">
+              {job.team}
+            </p>
+          )}
           <p class="mt-1 flex flex-wrap items-baseline gap-x-3 text-lg text-gold">
             {job.company}
             {job.en.company !== job.company && (

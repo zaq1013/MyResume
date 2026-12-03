@@ -8,7 +8,7 @@
     "name": "Jimmy Hsieh",
     "title": "軟體工程師・系統開發與自動化",
     "headline": "把繁瑣的工作，做成好用的系統。",
-    "shortHeadline": "慧榮科技軟體工程師（CAD 部門）｜系統開發 × 流程自動化 × 全端網站",
+    "shortHeadline": "慧榮科技軟體工程師（Design Platform & Automation／Digital CAD Team）｜系統開發 × 流程自動化 × 全端網站",
     "location": "台灣 基隆／台北",
     "email": "zaq6128@gmail.com",
     "profiles": [
@@ -43,12 +43,16 @@
   ],
   "stats": [
     {
-      "value": "50+",
-      "label": "位內部使用者"
+      "value": "100+",
+      "label": "位全公司使用者（CAD Web）"
     },
     {
-      "value": "數小時→數分鐘",
-      "label": "IP 版本核對"
+      "value": "60%",
+      "label": "平均為使用者節省的時間"
+    },
+    {
+      "value": "30–60 min",
+      "label": "單一專案每次流程省下的時間"
     },
     {
       "value": "3",
@@ -58,7 +62,8 @@
   "work": [
     {
       "company": "慧榮科技",
-      "position": "軟體工程師（CAD 部門）",
+      "position": "軟體工程師",
+      "team": "Design Platform & Automation (Digital CAD Team)",
       "location": "新北市新店區",
       "start": "2024-10",
       "end": null,
@@ -66,7 +71,7 @@
         {
           "title": "系統開發",
           "highlights": [
-            "開發並持續擴充 CAD Web 部門平台（Python Flask、JavaScript、MySQL、JIRA REST API），50 位以上內部使用者：使用者填表提問後，系統依分類與專案自動指派負責人，過程、解方與屬性都留下紀錄",
+            "開發並持續擴充 CAD Web（Python Flask、JavaScript、MySQL、JIRA REST API），全公司向 CAD 部門提出申請的平台，100 位以上使用者：使用者填表提問後，系統依分類與專案自動指派負責人，過程、解方與屬性都留下紀錄",
             "在 CAD Web 上建置廠商帳號管理（取代 Excel 並與 IT 共用）與專案清單（取代每週一份的檔案，部門主管共同維護，跨部門 PM 與行政也能查看）",
             "建置兩套設計收斂數據 dashboard，供數個 10–20 人的團隊使用：不必再開文字報告，直接在網頁瀏覽、搜尋、過濾、上標籤、看趨勢",
             "以 Confluence API 開發文件彙整系統，把分散的文件集中並匯出為指定格式"
@@ -327,7 +332,7 @@
     {
       "id": "cadweb",
       "title": "CAD Web 議題平台",
-      "summary": "CAD 部門的內部網站，目前有 50 位以上使用者。設計工程師遇到工具、設計環境或 IP 的問題，在這裡填表提問；系統自動指派負責的工程師並同步到 JIRA，從提問到結案都有紀錄。這是我目前最主要的工作成果。",
+      "summary": "全公司向 CAD 部門提出申請的內部平台，目前有 100 位以上使用者。設計工程師遇到工具、設計環境或 IP 的問題，在這裡填表提問；系統自動指派負責的工程師並同步到 JIRA，從提問到結案都有紀錄。這是我目前最主要的工作成果。",
       "points": [
         "提問表單依問題類型顯示不同欄位，送出時就帶好分類、專案等屬性",
         "依分類、子分類與專案的對照規則自動指派負責人，不必先問「這要找誰」",

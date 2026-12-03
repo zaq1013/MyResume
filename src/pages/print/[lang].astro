@@ -25,7 +25,7 @@ const ui = t(locale);
     {r.work.map((w) => (
       <section>
         <div class="row">
-          <h3>{`${w.position}, ${w.company}`}</h3>
+          <h3>{[w.position, w.team, w.company].filter(Boolean).join(', ')}</h3>
           <span>{formatRange(w.start, w.end, locale, ui.experience.present)}</span>
         </div>
         {w.groups.map((g) => (
