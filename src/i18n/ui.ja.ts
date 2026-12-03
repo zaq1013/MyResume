@@ -47,7 +47,7 @@ const ui: typeof en = {
     share: '割合',
   },
   projects: {
-    side: 'side project',
+    side: '個人開発',
     featured: '注目',
     more: 'その他の制作物',
     early: '初期の作品',

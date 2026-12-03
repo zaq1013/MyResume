@@ -23,15 +23,7 @@ const cases = resume.cases.map((c) => ({
   <div class="r-shell r-grid">
     <h2 id="work-title">{ui.sections.work}</h2>
     <div>
-      <ol class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label={ui.how.process}>
-        {resume.workflow.nodes.map((n, i) => (
-          <li title={n.desc}>
-            <span class="text-muted tabular-nums">{i + 1}</span>
-            <span class="ml-1.5">{n.label}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="mt-2 text-sm text-muted">{ui.report.figureNote}</p>
+      <p class="text-sm text-muted">{ui.report.figureNote}</p>
 
       {cases.map((c) => (
         <article
@@ -64,7 +56,7 @@ const cases = resume.cases.map((c) => ({
                   <figcaption>
                     <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
                     {f.caption}
-                    <span class="ml-1 whitespace-nowrap">{ui.report.masked}</span>
+                    <span class="mt-0.5 block">{ui.report.masked}</span>
                   </figcaption>
                 </figure>
               ))}

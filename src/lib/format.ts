@@ -17,7 +17,15 @@ export function formatPercent(part: number, total: number, locale: Locale): stri
   }).format(p / 100);
 }
 
+// Intl gives long official names for some regions; use the everyday ones.
+const SHORT_REGION: Partial<Record<Locale, Record<string, string>>> = {
+  zh: { HK: '香港', MO: '澳門' },
+  ja: { HK: '香港', MO: 'マカオ' },
+};
+
 export function countryName(code: string, locale: Locale): string {
+  const short = SHORT_REGION[locale]?.[code];
+  if (short) return short;
   try {
     return new Intl.DisplayNames([HTML_LANG[locale]], { type: 'region' }).of(code) ?? code;
   } catch {

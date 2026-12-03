@@ -37,8 +37,8 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
         ))}
       </div>
     </div>
-    <div class="max-w-60">
-      <div class="aspect-square overflow-hidden rounded-sm border border-line bg-surface">
+    <div class="flex items-start gap-6 md:block md:max-w-60">
+      <div class="aspect-square w-32 shrink-0 overflow-hidden rounded-sm border border-line bg-surface md:w-auto">
         <Picture
           src={photo}
           formats={['avif', 'webp']}
@@ -50,7 +50,7 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
           loading="eager"
         />
       </div>
-      <dl class="mt-6 space-y-3 text-sm">
+      <dl class="space-y-3 text-sm md:mt-6">
         <div>
           <dt class="text-muted">{ui.report.facts.now}</dt>
           <dd>{current.company}</dd>

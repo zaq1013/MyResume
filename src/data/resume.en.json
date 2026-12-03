@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "en",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "note": "Single source of truth. Strings containing [ ] are unfilled metrics: render them visibly as placeholders in dev; scripts/check-todo fails the production build while any remain."
   },
   "basics": {
@@ -225,7 +225,7 @@
       "name": "This website",
       "featured": true,
       "url": "https://zaq1013.github.io/MyResume/",
-      "description": "Astro + TypeScript, custom WebGL shader, scroll-driven storytelling, three languages, CI with Playwright and Lighthouse.",
+      "description": "Astro + TypeScript with two layouts: this report layout and a classic one with a custom WebGL shader. Three languages, CI with Playwright and Lighthouse.",
       "tags": ["Astro", "OGL", "GSAP", "CI"]
     },
     {
@@ -348,7 +348,7 @@
     {
       "id": "cadweb",
       "title": "CAD Web issue tracking platform",
-      "summary": "The internal platform where anyone in the company files requests to the CAD team, with 100+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure. It is my main piece of work so far.",
+      "summary": "The internal platform where anyone in the company files requests to the CAD team, with 100+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure.",
       "points": [
         "The form shows different fields for each type of problem and fills in category and project on submit",
         "Mapping rules on category, subcategory and project assign the owner, so nobody has to ask who handles what",
@@ -534,8 +534,7 @@
         "Original deliveries are never moved or copied, only linked, so they stay auditable and take no extra space",
         "Every run logs the source and target of each link, can be rolled back as a batch, and is safe to rerun",
         "Completeness checks find missing versions or documents and report only the exceptions",
-        "Small tools merge and look up versions across batches and produce a latest snapshot",
-        "10 scripts in total; up to several hundred links per batch with zero errors"
+        "Small tools merge and look up versions across batches and produce a latest snapshot"
       ],
       "before": "Every delivery added another folder; one cell was spread over many batches under inconsistent names, so finding the latest meant digging through each batch",
       "after": "All batches in one four-level tree, the latest version visible at a glance, with checks and rollback",

@@ -21,16 +21,16 @@
 }
 :root[data-edition='report'][data-theme='dark'][data-theme] {
   color-scheme: dark;
-  --c-bg: #121416;
-  --c-surface: #1a1d20;
-  --c-raised: #202428;
-  --c-line: #31363b;
+  --c-bg: #17191c;
+  --c-surface: #1e2125;
+  --c-raised: #24282d;
+  --c-line: #353b41;
   --c-text: #e8e8e5;
   --c-muted: #a3a8ad;
   --c-gold: #93b6e6;
   --c-copper: #93b6e6;
   --c-signal: #93b6e6;
-  --c-on-accent: #121416;
+  --c-on-accent: #17191c;
   --c-rule: #e8e8e5;
 }
 
