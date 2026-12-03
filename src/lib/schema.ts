@@ -65,6 +65,10 @@ export const Case = z
     points: z.array(z.string()).min(1),
     before: z.string(),
     after: z.string(),
+    /** Sanitized screenshots in src/assets/images. */
+    figures: z.array(z.strictObject({ image: z.string(), caption: z.string() })).optional(),
+    /** A plain-text directory sketch, shown in monospace. */
+    tree: z.array(z.string()).optional(),
     ...flowShape,
   })
   .refine(edgesResolve, edgeError);

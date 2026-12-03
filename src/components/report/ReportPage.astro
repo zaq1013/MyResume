@@ -1,0 +1,44 @@
+---
+import '~/styles/report.css';
+import Base from '~/layouts/Base.astro';
+import Seo from '~/components/layout/Seo.astro';
+import ReportHeader from './ReportHeader.astro';
+import ReportHero from './ReportHero.astro';
+import ReportExperience from './ReportExperience.astro';
+import ReportSkills from './ReportSkills.astro';
+import ReportWork from './ReportWork.astro';
+import ReportProjects from './ReportProjects.astro';
+import ReportContact from './ReportContact.astro';
+import EditionSwitch from './EditionSwitch.astro';
+import { getResume } from '~/lib/resume';
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const resume = getResume(locale);
+const ui = t(locale);
+const title = `${resume.basics.name} — ${resume.basics.title}`;
+const description = ui.siteDescription;
+const p = { locale, resume };
+---
+
+<Base locale={locale} title={title} description={description} path="report/" edition="report" noindex>
+  <Seo slot="head" {...p} title={title} description={description} />
+  <ReportHeader locale={locale} name={resume.basics.name} />
+  <main id="main">
+    <ReportHero {...p} />
+    <ReportExperience {...p} />
+    <ReportSkills {...p} />
+    <ReportWork {...p} />
+    <ReportProjects {...p} />
+    <ReportContact {...p} />
+  </main>
+  <footer class="border-t border-line py-8 text-sm text-muted">
+    <div class="r-shell flex flex-wrap items-center justify-between gap-4">
+      <p class="tabular-nums">{`${ui.report.updated} ${resume.meta.updated}`}</p>
+      <EditionSwitch locale={locale} current="report" class="flex" />
+    </div>
+  </footer>
+</Base>

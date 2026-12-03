@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import PdfMenu from '~/components/ui/PdfMenu.astro';
+import { resolvePhoto } from '~/lib/photo';
+import { t, type Locale } from '~/lib/i18n';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const { basics } = resume;
+const current = resume.work[0]!;
+const photo = resolvePhoto(basics.photo);
+const languages = resume.languages.map((l) => l.language).join(locale === 'en' ? ', ' : '、');
+---
+
+<section id="top" aria-labelledby="hero-title" class="r-shell pt-14 pb-16 md:pt-24 md:pb-20">
+  <div class="grid gap-12 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-16">
+    <div>
+      <p class="text-muted">{basics.title}</p>
+      <h1 id="hero-title" class="mt-3 text-5xl md:text-7xl">
+        {basics.name}
+      </h1>
+      <p class="mt-8 max-w-[32em] text-xl leading-normal md:text-2xl md:leading-snug">{resume.summary}</p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a class="btn btn-primary" href={`mailto:${basics.email}`}>
+          {basics.email}
+        </a>
+        <PdfMenu locale={locale} />
+        {basics.profiles.map((p) => (
+          <a class="btn" href={p.url} target="_blank" rel="noopener me">
+            {p.network}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="max-w-60">
+      <div class="aspect-square overflow-hidden rounded-sm border border-line bg-surface">
+        <Picture
+          src={photo}
+          formats={['avif', 'webp']}
+          fallbackFormat="png"
+          widths={[240, 480]}
+          sizes="240px"
+          alt={ui.about.photoAlt}
+          class="h-full w-full object-cover"
+          loading="eager"
+        />
+      </div>
+      <dl class="mt-6 space-y-3 text-sm">
+        <div>
+          <dt class="text-muted">{ui.report.facts.now}</dt>
+          <dd>{current.company}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">{ui.report.facts.location}</dt>
+          <dd>{basics.location}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">{ui.report.facts.languages}</dt>
+          <dd>{languages}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <dl class="mt-16 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+    {resume.stats.map((s) => (
+      <div class="flex flex-col-reverse gap-1">
+        <dt class="text-sm text-muted">{s.label}</dt>
+        <dd class="text-xl font-semibold whitespace-nowrap tabular-nums md:text-2xl">{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

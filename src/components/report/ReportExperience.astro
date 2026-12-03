@@ -1,0 +1,74 @@
+---
+import Highlight from '~/components/ui/Highlight.astro';
+import { duration } from '~/lib/duration';
+import { formatRange } from '~/lib/format';
+import { HTML_LANG, t, type Locale } from '~/lib/i18n';
+import { getResume } from '~/lib/resume';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const english = getResume('en').work;
+const jobs = resume.work.map((w, i) => ({ ...w, en: english[i]! })).filter((w) => !w.hideOnSite);
+const sep = locale === 'en' ? ', ' : '、';
+---
+
+<section id="experience" aria-labelledby="experience-title" class="r-section">
+  <div class="r-shell r-grid">
+    <h2 id="experience-title">{ui.sections.experience}</h2>
+    <ol class="space-y-14">
+      {jobs.map((job) => (
+        <li class="grid gap-x-10 gap-y-3 lg:grid-cols-[11.5rem_minmax(0,1fr)]">
+          <div class="text-sm text-muted tabular-nums">
+            <p>{formatRange(job.start, job.end, locale, ui.experience.present)}</p>
+            <p class="text-text" data-since={job.end ? undefined : job.start}>
+              {duration(job.start, job.end, HTML_LANG[locale])}
+            </p>
+            <p>{job.location}</p>
+          </div>
+          <div class="max-w-[46rem]">
+            <h3 class="text-xl">
+              {job.position}
+              {job.en.position !== job.position && (
+                <span class="ml-2 text-base font-normal text-muted" lang="en">
+                  {job.en.position}
+                </span>
+              )}
+            </h3>
+            <p class="mt-1 text-lg">
+              {job.company}
+              {job.en.company !== job.company && (
+                <span class="ml-2 text-sm text-muted" lang="en">
+                  {job.en.company}
+                </span>
+              )}
+            </p>
+            {job.groups.map((g) => (
+              <div class="mt-6">
+                {g.title && <h4 class="mb-2 text-base">{g.title}</h4>}
+                <ul class="r-list">
+                  {g.highlights.map((h) => (
+                    <li>
+                      <Highlight text={h} links={job.links} locale={locale} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p class="mt-6 text-sm text-muted">
+              <span class="text-text">{ui.report.tools}</span>
+              <span class="mx-2" aria-hidden="true">
+                /
+              </span>
+              {job.tags.join(sep)}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

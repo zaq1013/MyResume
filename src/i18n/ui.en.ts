@@ -88,6 +88,24 @@ const ui = {
     welcome: "Type 'help' to list commands, 'exit' to close.",
     notFound: 'command not found',
   },
+  report: {
+    layout: 'Layout',
+    classic: 'Classic',
+    report: 'Report',
+    facts: { location: 'Based in', now: 'Now at', languages: 'Languages' },
+    figure: 'Fig.',
+    figureNote:
+      'In these screenshots, names, project codes, paths and issue text are replaced with placeholders.',
+    openFull: 'Open the full-size image',
+    tools: 'Tools',
+    visitsIn: (period: string) => `visits in the ${period}`,
+    submissions: 'rankings submitted by users',
+    countries: (pct: string, top: string) => `countries; ${pct} of visits from ${top}`,
+    fromSource: (source: string) => `of visits came from ${source}`,
+    shareCaption: 'An image made with the site. Album art © Bandai Namco Entertainment Inc.',
+    topCountries: 'Top countries',
+    updated: 'Updated',
+  },
   placeholderTitle: 'Placeholder — value not filled in yet',
 };
 export default ui;

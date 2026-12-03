@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import EditionSwitch from '~/components/report/EditionSwitch.astro';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
 
@@ -42,6 +43,7 @@ const { locale, resume } = Astro.props;
       <span class="sr-only">{t(locale).palette.title}</span>
       <kbd aria-hidden="true">Ctrl K</kbd>
     </button>
+    <EditionSwitch locale={locale} current="classic" class="hidden sm:flex" />
     <ThemeToggle locale={locale} />
     <LanguageSwitcher locale={locale} />
   </div>

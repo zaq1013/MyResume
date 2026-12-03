@@ -339,6 +339,20 @@
       ],
       "before": "使用者用通訊軟體隨意找人，常找錯再轉介；處理的人還得自己回頭補紀錄",
       "after": "填一張表就自動指派給對的人，過程與解方都有完整紀錄",
+      "figures": [
+        {
+          "image": "cadweb-list.png",
+          "caption": "議題列表：搜尋、快速篩選，每個議題的狀態一目了然。"
+        },
+        {
+          "image": "cadweb-issue.png",
+          "caption": "議題頁：表單帶入的欄位、關注者、留言與狀態集中在同一頁。"
+        },
+        {
+          "image": "cadweb-dashboard.png",
+          "caption": "月統計：議題數、解決率與提問排行。"
+        }
+      ],
       "nodes": [
         {
           "id": "form",
@@ -392,6 +406,16 @@
       ],
       "before": "用文字編輯器打開一份份報告，自己找數字",
       "after": "在網頁上瀏覽、搜尋、過濾、上標籤、看趨勢",
+      "figures": [
+        {
+          "image": "tracker-overview.png",
+          "caption": "專案頁：所有 corner 的彙總、隨時間的趨勢與專案時間軸。"
+        },
+        {
+          "image": "tracker-trend.png",
+          "caption": "單一 corner：最新報告的數值、報告標籤與收斂趨勢。"
+        }
+      ],
       "nodes": [
         {
           "id": "docs",
@@ -494,6 +518,17 @@
       ],
       "before": "每次交付多一個資料夾，同一元件散在多批資料裡、命名不一致，要找最新版只能逐批翻找",
       "after": "所有批次整理成同一套四層目錄，最新版一眼可見，並有檢查與復原機制",
+      "tree": [
+        "library/",
+        "├── front-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "├── back-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "└── docs/",
+        "    ├── specs/<cell>",
+        "    ├── release-notes/<cell>",
+        "    └── guides/<cell>"
+      ],
       "nodes": [
         {
           "id": "batches",

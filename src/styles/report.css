@@ -1,0 +1,125 @@
+/*
+ * Report layout: the same content set like a carefully typeset engineering
+ * report. Cool white paper, near-black ink, one blue for links and figures.
+ * Only loaded by the report pages; it re-points the shared colour tokens.
+ */
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+
+:root[data-edition='report'][data-theme] {
+  color-scheme: light;
+  --c-bg: #f6f7f7;
+  --c-surface: #eceeef;
+  --c-raised: #ffffff;
+  --c-line: #d3d7da;
+  --c-text: #15171a;
+  --c-muted: #565d64;
+  --c-gold: #1d4f91;
+  --c-copper: #1d4f91;
+  --c-signal: #1d4f91;
+  --c-on-accent: #ffffff;
+  --c-rule: #15171a;
+}
+:root[data-edition='report'][data-theme='dark'][data-theme] {
+  color-scheme: dark;
+  --c-bg: #121416;
+  --c-surface: #1a1d20;
+  --c-raised: #202428;
+  --c-line: #31363b;
+  --c-text: #e8e8e5;
+  --c-muted: #a3a8ad;
+  --c-gold: #93b6e6;
+  --c-copper: #93b6e6;
+  --c-signal: #93b6e6;
+  --c-on-accent: #121416;
+  --c-rule: #e8e8e5;
+}
+
+:root[data-edition='report'] {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--c-signal) 25%, transparent);
+    color: inherit;
+  }
+  :focus-visible {
+    outline-color: var(--c-signal);
+  }
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--c-gold) 85%, black);
+  }
+}
+
+.r-shell {
+  margin-inline: auto;
+  width: min(100% - 2.5rem, 74rem);
+}
+
+/* Label column + content column, as in a report or a CV. */
+.r-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+}
+@media (min-width: 900px) {
+  .r-grid {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+
+.r-section {
+  border-top: 1px solid var(--c-rule);
+  padding-block: 3.5rem 5rem;
+  scroll-margin-top: 3.5rem;
+}
+.r-section > .r-grid > h2 {
+  font-size: var(--text-lg);
+}
+@media (min-width: 900px) {
+  .r-section > .r-grid > h2 {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+  }
+}
+
+.r-list {
+  list-style: disc;
+  padding-left: 1.15rem;
+}
+.r-list > li + li {
+  margin-top: 0.4rem;
+}
+.r-list > li::marker {
+  color: var(--c-muted);
+}
+
+.r-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  background: var(--c-raised);
+}
+.r-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--text-xs);
+  color: var(--c-muted);
+}
+
+.r-link {
+  color: var(--c-signal);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--c-signal) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.r-link:hover {
+  text-decoration-color: currentColor;
+}

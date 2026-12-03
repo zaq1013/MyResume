@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import { resolvePhoto } from '~/lib/photo';
+import { t, type Locale } from '~/lib/i18n';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+// Figures are numbered through the whole section, as in a report.
+let fig = 0;
+const cases = resume.cases.map((c) => ({
+  ...c,
+  figs: (c.figures ?? []).map((f) => ({ ...f, n: ++fig, img: resolvePhoto(f.image) })),
+}));
+---
+
+<section id="work" aria-labelledby="work-title" class="r-section">
+  <div class="r-shell r-grid">
+    <h2 id="work-title">{ui.sections.work}</h2>
+    <div>
+      <ol class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label={ui.how.process}>
+        {resume.workflow.nodes.map((n, i) => (
+          <li title={n.desc}>
+            <span class="text-muted tabular-nums">{i + 1}</span>
+            <span class="ml-1.5">{n.label}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-2 text-sm text-muted">{ui.report.figureNote}</p>
+
+      {cases.map((c) => (
+        <article
+          class="mt-14 border-t border-line pt-10 first-of-type:mt-10"
+          aria-labelledby={`case-${c.id}`}
+        >
+          <h3 id={`case-${c.id}`} class="text-xl md:text-2xl">
+            {c.title}
+          </h3>
+          <p class="mt-4 max-w-[46rem] text-lg">{c.summary}</p>
+
+          {c.figs.length > 0 && (
+            <div class:list={['mt-8 grid gap-x-6 gap-y-8', { 'md:grid-cols-2': c.figs.length > 1 }]}>
+              {c.figs.map((f, i) => (
+                <figure class:list={['r-figure m-0', { 'md:col-span-2': i === 0 && c.figs.length !== 2 }]}>
+                  <a href={f.img.src} target="_blank" rel="noopener" title={ui.report.openFull}>
+                    <Picture
+                      src={f.img}
+                      formats={['avif', 'webp']}
+                      widths={[640, 1100, 1600]}
+                      sizes={
+                        i === 0 && c.figs.length !== 2
+                          ? '(min-width: 900px) 58rem, 100vw'
+                          : '(min-width: 900px) 29rem, 100vw'
+                      }
+                      alt={f.caption}
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption>
+                    <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
+                    {f.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {c.tree && <pre
+            class="mt-8 overflow-x-auto rounded-sm border border-line bg-raised p-5 font-mono text-sm leading-relaxed"
+            aria-label={c.title}
+          ><code>{c.tree.join('\n')}</code></pre>}
+
+          <div class="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <ul class="r-list">
+              {c.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+            <dl class="space-y-4 border-l border-line pl-5 text-sm">
+              <div>
+                <dt class="text-muted">{ui.how.before}</dt>
+                <dd class="mt-1">{c.before}</dd>
+              </div>
+              <div>
+                <dt class="text-signal">{ui.how.after}</dt>
+                <dd class="mt-1">{c.after}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

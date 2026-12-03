@@ -90,6 +90,24 @@ const ui: typeof en = {
     welcome: "'help' でコマンド一覧、'exit' で閉じます。",
     notFound: 'コマンドが見つかりません',
   },
+  report: {
+    layout: 'レイアウト',
+    classic: 'クラシック',
+    report: 'レポート',
+    facts: { location: '拠点', now: '現職', languages: '言語' },
+    figure: '図',
+    figureNote:
+      'スクリーンショット内の人名、プロジェクトコード、パス、課題の内容は仮のテキストに置き換えています。',
+    openFull: '元のサイズで画像を開く',
+    tools: '使用技術',
+    visitsIn: (period: string) => `アクセス（${period}）`,
+    submissions: '件のランキングが投稿',
+    countries: (pct: string, top: string) => `の国と地域から。${pct} が${top}`,
+    fromSource: (source: string) => `のアクセスが ${source} から`,
+    shareCaption: 'サイトで作成されたシェア画像。ジャケット画像 © Bandai Namco Entertainment Inc.',
+    topCountries: '主な国と地域',
+    updated: '更新',
+  },
   placeholderTitle: '未入力の数値',
 };
 export default ui;

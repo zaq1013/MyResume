@@ -5,7 +5,7 @@ export function toggleTheme(origin?: { x: number; y: number }): void {
   const apply = () => {
     root.dataset.theme = next;
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem(root.dataset.edition === 'report' ? 'theme-report' : 'theme', next);
     } catch {
       // private mode: the switch still works for this page view
     }

@@ -86,6 +86,23 @@ const ui: typeof en = {
     welcome: "輸入 'help' 查看指令，'exit' 關閉。",
     notFound: '找不到指令',
   },
+  report: {
+    layout: '版型',
+    classic: '經典版',
+    report: '報告版',
+    facts: { location: '所在地', now: '現職', languages: '語言' },
+    figure: '圖',
+    figureNote: '截圖中的人名、專案代號、路徑與議題內容都已換成示意文字。',
+    openFull: '開啟原尺寸圖片',
+    tools: '使用技術',
+    visitsIn: (period: string) => `次造訪（${period}）`,
+    submissions: '份使用者送出的排名',
+    countries: (pct: string, top: string) => `個國家與地區，${pct} 來自${top}`,
+    fromSource: (source: string) => `的造訪來自 ${source}`,
+    shareCaption: '使用者用網站做出的分享圖。專輯封面 © Bandai Namco Entertainment Inc.',
+    topCountries: '主要國家與地區',
+    updated: '更新',
+  },
   placeholderTitle: '待填入的數值',
 };
 export default ui;

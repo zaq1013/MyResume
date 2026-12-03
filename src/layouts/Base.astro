@@ -12,9 +12,11 @@ interface Props {
   /** Path under the locale root, e.g. "" for home. */
   path?: string;
   noindex?: boolean;
+  /** Two layouts share the content: the original 'classic' and the light 'report'. */
+  edition?: 'classic' | 'report';
 }
 
-const { locale, title, description, path = '', noindex = false } = Astro.props;
+const { locale, title, description, path = '', noindex = false, edition = 'classic' } = Astro.props;
 const site = Astro.site;
 const canonical = absoluteUrl(localePath(locale, path), site);
 const ui = t(locale);
@@ -22,7 +24,7 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]} data-theme="dark">
+<html lang={HTML_LANG[locale]} data-theme={edition === 'report' ? 'light' : 'dark'} data-edition={edition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,9 +48,11 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
       // Apply saved theme before first paint (no flash).
       (() => {
         try {
-          const saved = localStorage.getItem('theme');
-          const t = saved === 'light' ? 'light' : 'dark'; // dark-first by design
-          document.documentElement.dataset.theme = t;
+          const root = document.documentElement;
+          // Each layout remembers its own theme: classic is dark-first, report is light-first.
+          const report = root.dataset.edition === 'report';
+          const saved = localStorage.getItem(report ? 'theme-report' : 'theme');
+          if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
         } catch {}
       })();
     </script>

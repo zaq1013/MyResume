@@ -343,6 +343,20 @@
       ],
       "before": "People messaged whoever they knew, often the wrong person, and the one who helped had to log it afterwards",
       "after": "One form goes straight to the right owner, with the process and solution on record",
+      "figures": [
+        {
+          "image": "cadweb-list.png",
+          "caption": "Issue list: search, quick filters and the status of every issue at a glance."
+        },
+        {
+          "image": "cadweb-issue.png",
+          "caption": "Issue page: fields filled in by the form, watchers, comments and status in one place."
+        },
+        {
+          "image": "cadweb-dashboard.png",
+          "caption": "Monthly statistics: issue count, solved rate and who asks most."
+        }
+      ],
       "nodes": [
         {
           "id": "form",
@@ -396,6 +410,16 @@
       ],
       "before": "Opening report after report in a text editor to hunt for numbers",
       "after": "Browse, search, filter, tag and see trends on a web page",
+      "figures": [
+        {
+          "image": "tracker-overview.png",
+          "caption": "Project view: a summary across all corners, trends over time and the project timeline."
+        },
+        {
+          "image": "tracker-trend.png",
+          "caption": "One corner: numbers from the latest report, report tags and the convergence trend."
+        }
+      ],
       "nodes": [
         {
           "id": "docs",
@@ -498,6 +522,17 @@
       ],
       "before": "Every delivery added another folder; one cell was spread over many batches under inconsistent names, so finding the latest meant digging through each batch",
       "after": "All batches in one four-level tree, the latest version visible at a glance, with checks and rollback",
+      "tree": [
+        "library/",
+        "├── front-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "├── back-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "└── docs/",
+        "    ├── specs/<cell>",
+        "    ├── release-notes/<cell>",
+        "    └── guides/<cell>"
+      ],
       "nodes": [
         {
           "id": "batches",

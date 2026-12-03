@@ -341,6 +341,20 @@
       ],
       "before": "チャットで知っている人に連絡し、担当違いで取り次ぎが発生。対応した人が後から記録していた",
       "after": "フォームから適切な担当者に自動で割り当て、経緯と解決策を記録",
+      "figures": [
+        {
+          "image": "cadweb-list.png",
+          "caption": "課題一覧：検索とクイックフィルターで、各課題のステータスをひと目で確認。"
+        },
+        {
+          "image": "cadweb-issue.png",
+          "caption": "課題ページ：フォームで入力された項目、ウォッチャー、コメント、ステータスを 1 ページに集約。"
+        },
+        {
+          "image": "cadweb-dashboard.png",
+          "caption": "月次統計：課題数、解決率、相談の多い利用者。"
+        }
+      ],
       "nodes": [
         {
           "id": "form",
@@ -394,6 +408,16 @@
       ],
       "before": "テキストエディタでレポートを 1 つずつ開き、数値を探していた",
       "after": "Web ページで閲覧、検索、絞り込み、タグ付け、推移の確認ができる",
+      "figures": [
+        {
+          "image": "tracker-overview.png",
+          "caption": "プロジェクト画面：全コーナーの集計、推移、プロジェクトのタイムライン。"
+        },
+        {
+          "image": "tracker-trend.png",
+          "caption": "1 つのコーナー：最新レポートの数値、レポートタグ、収束の推移。"
+        }
+      ],
       "nodes": [
         {
           "id": "docs",
@@ -496,6 +520,17 @@
       ],
       "before": "納品のたびにフォルダが増え、同じセルが複数の納品に散らばり名前も不統一。最新版を探すには納品ごとに確認するしかなかった",
       "after": "すべての納品を同じ 4 階層のディレクトリに整理し、最新版がひと目でわかる。チェックとロールバックの仕組みも用意",
+      "tree": [
+        "library/",
+        "├── front-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "├── back-end/",
+        "│   └── <view>/<cell>/<version>  →  delivery",
+        "└── docs/",
+        "    ├── specs/<cell>",
+        "    ├── release-notes/<cell>",
+        "    └── guides/<cell>"
+      ],
       "nodes": [
         {
           "id": "batches",

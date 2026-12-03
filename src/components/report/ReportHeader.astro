@@ -1,0 +1,55 @@
+---
+import ThemeToggle from '~/components/layout/ThemeToggle.astro';
+import EditionSwitch from './EditionSwitch.astro';
+import { HTML_LANG, LOCALES, LOCALE_LABEL, LOCALE_SHORT, localePath, t, type Locale } from '~/lib/i18n';
+import { withBase } from '~/lib/url';
+
+interface Props {
+  locale: Locale;
+  name: string;
+}
+const { locale, name } = Astro.props;
+const ui = t(locale);
+const nav = ['experience', 'skills', 'work', 'projects', 'contact'] as const;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg">
+  <div class="r-shell flex h-14 items-center gap-6">
+    <a href="#top" class="mr-auto font-semibold whitespace-nowrap">
+      {name}
+    </a>
+    <nav aria-label={ui.nav} class="hidden lg:block">
+      <ul class="flex gap-6 text-sm text-muted">
+        {nav.map((id) => (
+          <li>
+            <a class="transition-colors hover:text-text" href={`#${id}`}>
+              {ui.sections[id]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-1">
+      <EditionSwitch locale={locale} current="report" class="hidden sm:flex" />
+      <nav aria-label={ui.language} class="flex text-sm">
+        {LOCALES.map((l) => (
+          <a
+            href={withBase(localePath(l, 'report/'))}
+            hreflang={HTML_LANG[l]}
+            lang={HTML_LANG[l]}
+            title={LOCALE_LABEL[l]}
+            aria-current={l === locale ? 'true' : undefined}
+            class:list={[
+              'grid min-h-9 min-w-8 place-items-center px-1.5',
+              l === locale ? 'font-semibold text-text' : 'text-muted hover:text-text',
+            ]}
+          >
+            <span aria-hidden="true">{LOCALE_SHORT[l]}</span>
+            <span class="sr-only">{LOCALE_LABEL[l]}</span>
+          </a>
+        ))}
+      </nav>
+      <ThemeToggle locale={locale} />
+    </div>
+  </div>
+</header>

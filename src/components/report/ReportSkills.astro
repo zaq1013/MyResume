@@ -1,0 +1,69 @@
+---
+import { formatRange, formatYearMonth } from '~/lib/format';
+import { t, type Locale } from '~/lib/i18n';
+import type { Resume } from '~/lib/schema';
+
+interface Props {
+  locale: Locale;
+  resume: Resume;
+}
+const { locale, resume } = Astro.props;
+const ui = t(locale);
+const sep = locale === 'en' ? ', ' : '、';
+---
+
+<section id="skills" aria-labelledby="skills-title" class="r-section">
+  <div class="r-shell r-grid">
+    <h2 id="skills-title">{ui.sections.skills}</h2>
+    <div>
+      <div class="grid gap-10 md:grid-cols-[3fr_2fr_2fr]">
+        <div>
+          <h3 class="text-sm font-normal text-muted">{ui.education}</h3>
+          {resume.education.map((e) => (
+            <div class="mt-3">
+              <p class="text-lg font-semibold">{e.institution}</p>
+              <p>{e.area}</p>
+              <p class="text-sm text-muted tabular-nums">{formatRange(e.start, e.end, locale, '')}</p>
+              <ul class="r-list mt-3 text-sm">
+                {e.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div>
+          <h3 class="text-sm font-normal text-muted">{ui.languages}</h3>
+          <dl class="mt-3 space-y-3">
+            {resume.languages.map((l) => (
+              <div>
+                <dt class="font-semibold">{l.language}</dt>
+                <dd class="text-sm text-muted">{l.fluency}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3 class="text-sm font-normal text-muted">{ui.certificates}</h3>
+          <dl class="mt-3 space-y-3">
+            {resume.certificates.map((c) => (
+              <div>
+                <dt class="font-semibold">{c.name}</dt>
+                <dd class="text-sm text-muted tabular-nums">{formatYearMonth(c.date, locale)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <dl class="mt-12 border-t border-line">
+        {resume.skills.map((s) => (
+          <div class="grid gap-x-8 gap-y-1 border-b border-line py-3 md:grid-cols-[13rem_1fr]">
+            <dt class="text-muted">{s.category}</dt>
+            <dd>{s.items.join(sep)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
