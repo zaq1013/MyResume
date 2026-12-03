@@ -23,7 +23,7 @@
     ],
     "photo": "/images/profile-portrait.png"
   },
-  "summary": "I turn tedious processes into web apps and automation. I learn how people actually work first, then use automation to make that work faster.",
+  "summary": "I turn tedious processes into web apps and automation: first I learn how people handle their data, then I automate it.",
   "pillars": [
     {
       "id": "build",
@@ -347,7 +347,7 @@
   "cases": [
     {
       "id": "cadweb",
-      "title": "CAD Web issue platform",
+      "title": "CAD Web issue tracking platform",
       "summary": "The internal platform where anyone in the company files requests to the CAD team, with 100+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure. It is my main piece of work so far.",
       "points": [
         "The form shows different fields for each type of problem and fills in category and project on submit",

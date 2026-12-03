@@ -92,7 +92,7 @@ const ui: typeof en = {
     report: '報告版',
     facts: { location: '所在地', now: '現職', languages: '語言' },
     figure: '圖',
-    figureNote: '截圖中的人名、專案代號、路徑、議題內容與數值都已換成示意資料。',
+    figureNote: '截圖中的人名、專案代號、路徑、issue 內容與數值都已換成示意資料。',
     masked: '（數值及機密資訊已經 AI 處理遮蔽）',
     openFull: '開啟原尺寸圖片',
     tools: '使用技術',
