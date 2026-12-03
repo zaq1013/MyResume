@@ -1,5 +1,14 @@
 ---
-import { LOCALES, LOCALE_LABEL, LOCALE_SHORT, HTML_LANG, localePath, t, type Locale } from '~/lib/i18n';
+import {
+  CLASSIC_PATH,
+  LOCALES,
+  LOCALE_LABEL,
+  LOCALE_SHORT,
+  HTML_LANG,
+  localePath,
+  t,
+  type Locale,
+} from '~/lib/i18n';
 import { withBase } from '~/lib/url';
 
 interface Props {
@@ -12,7 +21,7 @@ const ui = t(locale);
 <nav aria-label={ui.language} class="lang-switch flex items-center gap-0.5 font-mono text-xs">
   {LOCALES.map((l) => (
     <a
-      href={withBase(localePath(l))}
+      href={withBase(localePath(l, CLASSIC_PATH))}
       hreflang={HTML_LANG[l]}
       lang={HTML_LANG[l]}
       data-lang-link

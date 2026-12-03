@@ -43,7 +43,12 @@ const elbow = (x1: number, y1: number, x2: number, y2: number, xm = (x1 + x2) / 
 ---
 
 <figure class="m-0">
-  <div class="overflow-x-auto rounded-sm border border-line bg-raised">
+  <div
+    class="overflow-x-auto rounded-sm border border-line bg-raised"
+    tabindex="0"
+    role="region"
+    aria-label={label}
+  >
     <svg viewBox="-24 0 1000 430" class="block w-full min-w-[46rem]" role="img" aria-label={label}>
       <!-- column headers -->
       <g class="hd">

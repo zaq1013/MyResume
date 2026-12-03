@@ -1,6 +1,6 @@
 ---
 /** A quiet footer link to the other layout of the same page, keeping the language. */
-import { localePath, t, type Locale } from '~/lib/i18n';
+import { CLASSIC_PATH, localePath, t, type Locale } from '~/lib/i18n';
 import { withBase } from '~/lib/url';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { locale, current } = Astro.props;
 const ui = t(locale).report;
 const other = current === 'classic' ? 'report' : 'classic';
-const href = withBase(other === 'classic' ? localePath(locale) : localePath(locale, 'report/'));
+const href = withBase(other === 'classic' ? localePath(locale, CLASSIC_PATH) : localePath(locale));
 ---
 
 <a

@@ -19,6 +19,9 @@ export function t(locale: Locale): UI {
 }
 
 /** Path of a locale's home page, relative to the base (no leading slash). */
+/** The classic (original) layout lives under this sub-path; the report layout is the default. */
+export const CLASSIC_PATH = 'classic/';
+
 export function localePath(locale: Locale, sub = ''): string {
   const prefix = locale === DEFAULT_LOCALE ? '' : `${locale}/`;
   return `${prefix}${sub}`;

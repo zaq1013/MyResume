@@ -69,37 +69,49 @@
       "end": null,
       "groups": [
         {
-          "title": "Systems",
+          "title": "Platform development (full-stack)",
           "highlights": [
-            "Built and keep extending CAD Web, the platform where anyone in the company files requests to the CAD team, with 100+ users (Python/Flask, JavaScript, MySQL, JIRA REST API): users submit a form, the system assigns the right owner by category and project, and the process, solution and attributes are all recorded.",
-            "Added vendor account management (replacing a spreadsheet, shared with IT) and a project list (replacing a weekly file; maintained by the department managers and read by PMs and admins in other departments).",
-            "Built two design-closure dashboards used by several teams of 10–20: instead of opening text reports, users browse, search, filter, tag and see trends on the web.",
-            "Built a documentation tool on the Confluence API that gathers scattered pages and exports them in a required format."
+            "CAD Web: the platform where anyone in the company files requests to the CAD team, with 100+ users. Each request is routed to the right owner by category and project, synced to JIRA and recorded from question to closure (Flask, MySQL, JIRA REST API).",
+            "Added vendor account management and a project list to the same platform, replacing a spreadsheet and a weekly file; IT, department managers, PMs and admins now share one source."
+          ]
+        },
+        {
+          "title": "Data visualization",
+          "highlights": [
+            "Built two design-closure dashboards for several teams of 10–20: text reports became web pages people can search, filter, tag and read trends from."
           ]
         },
         {
           "title": "Automation",
           "highlights": [
-            "Automated IP version checks across projects, replacing manual comparison and cutting hours to minutes.",
-            "Built an asset tracker in Google Apps Script, automated Outlook mail handling with VBA + a Python watchdog, and generate bulk-mail recipient lists from the database with SQL."
+            "Automated IP version checks, replacing one-by-one manual comparison and saving 30–60 minutes per check.",
+            "Automated documents, mail and assets: Confluence API page collection and export, Outlook mail handling (VBA + Python watchdog), an asset tracker in Google Apps Script, and SQL-generated mailing lists."
           ]
         },
         {
-          "title": "Design environment & IP management",
+          "title": "Design environment & IP",
           "highlights": [
-            "Manage data and third-party IP for the design environment (versioning, releases to design teams, license paperwork and compliance), working with tool and IP vendors; 20+ IPs handled.",
-            "Rebuilt the cell library directories with scripts: deliveries from many batches now sit in one four-level tree with completeness checks and rollback, so designers find the latest version in one place.",
-            "Help evaluate IP quality-check and version-comparison tools such as Siemens Solido, and report issues back to the vendor."
+            "Manage versions, releases, licensing and compliance for 20+ third-party IPs, working with tool and IP vendors; help evaluate quality-check tools such as Siemens Solido and report issues back.",
+            "Scripted the cell library into one four-level tree across many deliveries, with completeness checks and rollback, so the latest version is in one place."
           ]
         },
         {
           "title": "AI tool adoption",
           "highlights": [
-            "Help the department adopt Claude Code and Cursor, with shared usage conventions and permission settings."
+            "Lead Claude Code and Cursor adoption in my department, with usage conventions and permission settings."
           ]
         }
       ],
-      "tags": ["Python", "Flask", "JavaScript", "MySQL", "REST API", "Automation", "Claude Code"]
+      "tags": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "MySQL",
+        "JIRA REST API",
+        "Data visualization",
+        "Automation",
+        "Claude Code"
+      ]
     },
     {
       "company": "Pai Lung Machinery",
@@ -111,10 +123,10 @@
         {
           "title": null,
           "highlights": [
-            "Built a parts quotation & lookup system, cutting quote turnaround by 50%+.",
-            "Rebuilt the corporate website full-stack (+20% click-through on redesigned sections), added a CMS for other departments, and used Google Analytics to improve product reach.",
+            "Built a parts quotation and lookup system, cutting quote turnaround by 50%+.",
+            "Rebuilt the corporate website full-stack: +20% click-through on redesigned sections, a CMS so other departments update their own content, and Google Analytics to improve product reach.",
             "Developed machinery management software: equipment monitoring, reporting and image recognition.",
-            "Managed machine and parts databases and analyzed large datasets to inform management decisions."
+            "Managed machine and parts databases and analyzed the data to inform management decisions."
           ]
         }
       ],

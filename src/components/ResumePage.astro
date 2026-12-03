@@ -14,7 +14,7 @@ import Projects from '~/components/sections/Projects.astro';
 import Skills from '~/components/sections/Skills.astro';
 import Contact from '~/components/sections/Contact.astro';
 import { getResume } from '~/lib/resume';
-import { t, type Locale } from '~/lib/i18n';
+import { CLASSIC_PATH, t, type Locale } from '~/lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -26,7 +26,7 @@ const description = t(locale).siteDescription;
 const p = { locale, resume };
 ---
 
-<Base locale={locale} title={title} description={description}>
+<Base locale={locale} title={title} description={description} path={CLASSIC_PATH} noindex>
   <Seo slot="head" {...p} title={title} description={description} />
   <PatternDefs />
   <Header {...p} />

@@ -18,7 +18,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/print/') && !page.includes('/report/'),
+      filter: (page) => !page.includes('/print/') && !page.includes('/classic/'),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', zh: 'zh-TW', ja: 'ja' },

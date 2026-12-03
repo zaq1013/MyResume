@@ -1,14 +1,21 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = [
-  { path: '', lang: 'en' },
-  { path: 'zh/', lang: 'zh-TW' },
-  { path: 'ja/', lang: 'ja' },
+// The report layout is the default; the original layout lives under classic/.
+const LANGS = [
+  { prefix: '', lang: 'en' },
+  { prefix: 'zh/', lang: 'zh-TW' },
+  { prefix: 'ja/', lang: 'ja' },
 ];
+const C = 'classic/';
+const EDITIONS = [
+  { name: 'report', sub: '', sections: 6, themeKey: 'theme-r' },
+  { name: 'classic', sub: C, sections: 7, themeKey: 'theme' },
+];
+const PAGES = EDITIONS.flatMap((e) => LANGS.map((l) => ({ ...e, ...l, path: `${l.prefix}${e.sub}` })));
 
-for (const { path, lang } of PAGES) {
-  test.describe(lang, () => {
+for (const { path, lang, name, sections, themeKey } of PAGES) {
+  test.describe(`${name} ${lang}`, () => {
     test('loads cleanly without horizontal overflow', async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -18,7 +25,7 @@ for (const { path, lang } of PAGES) {
       await page.goto(path, { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jimmy Hsieh');
-      await expect(page.locator('main > section')).toHaveCount(7);
+      await expect(page.locator('main > section')).toHaveCount(sections);
       const overflow = await page.evaluate(() =>
         [...document.querySelectorAll('main *')]
           .filter((e) => !e.closest('svg,.sr-only') && e.getBoundingClientRect().right > innerWidth + 1)
@@ -31,7 +38,7 @@ for (const { path, lang } of PAGES) {
     for (const theme of ['dark', 'light']) {
       test(`has no axe violations (${theme})`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+        await page.addInitScript(([k, t]) => localStorage.setItem(k!, t!), [themeKey, theme]);
         await page.goto(path);
         const { violations } = await new AxeBuilder({ page }).analyze();
         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
@@ -63,17 +70,17 @@ for (const { path, lang } of PAGES) {
 }
 
 test('language switch keeps the current section', async ({ page }) => {
-  await page.goto('#skills');
+  await page.goto(`${C}#skills`);
   await page.locator('#skills').scrollIntoViewIfNeeded();
   const zh = page.locator('[data-lang-link][hreflang="zh-TW"]');
-  await expect(zh).toHaveAttribute('href', /zh\/#skills$/);
+  await expect(zh).toHaveAttribute('href', /zh\/classic\/#skills$/);
   await zh.click();
-  await expect(page).toHaveURL(/zh\/#skills$/);
+  await expect(page).toHaveURL(/zh\/classic\/#skills$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
 });
 
 test('theme switch persists across reloads', async ({ page }) => {
-  await page.goto('');
+  await page.goto(C);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.locator('[data-theme-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -82,7 +89,7 @@ test('theme switch persists across reloads', async ({ page }) => {
 });
 
 test('workflow diagram and case tabs', async ({ page }) => {
-  await page.goto('#work');
+  await page.goto(`${C}#work`);
   const cad = page.locator('#panel-cadweb');
   await cad.locator('[data-node="assign"]:visible').click();
   await expect(cad.locator('[data-flow-title]')).toHaveText('Auto-assign');
@@ -98,7 +105,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`anchors land on the section heading (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     for (const id of ['about', 'experience', 'skills', 'work', 'projects']) {
-      await page.goto('');
+      await page.goto(C);
       await page.locator(`[data-rail="${id}"]`).evaluate((a: HTMLElement) => a.click());
       await expect(async () => {
         const top = await page.locator(`#${id}-title`).evaluate((h) => h.getBoundingClientRect().top);
@@ -115,7 +122,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 }
 
 test('PDF menu offers every language in a new tab', async ({ page }) => {
-  await page.goto('zh/');
+  await page.goto(`zh/${C}`);
   const menu = page.locator('#hero [data-pdf-menu]');
   await menu.locator('summary').click();
   const links = menu.locator('a');
@@ -132,7 +139,7 @@ test('PDF menu offers every language in a new tab', async ({ page }) => {
 
 test.describe('command palette', () => {
   test('opens, filters, jumps to a section and closes', async ({ page }) => {
-    await page.goto('');
+    await page.goto(C);
     await page.keyboard.press('Control+k');
     const input = page.getByRole('combobox');
     await expect(input).toBeFocused();
@@ -143,7 +150,7 @@ test.describe('command palette', () => {
     await expect(page.locator('#skills-title')).toBeInViewport();
   });
   test('switches language and theme', async ({ page }) => {
-    await page.goto('');
+    await page.goto(C);
     await page.keyboard.press('Control+k');
     await page.getByRole('combobox').fill('theme');
     await page.keyboard.press('Enter');
@@ -154,7 +161,7 @@ test.describe('command palette', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   });
   test('Escape closes and empty state shows', async ({ page }) => {
-    await page.goto('');
+    await page.goto(C);
     await page.keyboard.press('Control+k');
     await page.getByRole('combobox').fill('zzzz');
     await expect(page.locator('#palette [data-empty]')).toBeVisible();
@@ -165,7 +172,7 @@ test.describe('command palette', () => {
 
 test.describe('terminal', () => {
   test('help, whoami, ls, cat, unknown, exit', async ({ page }) => {
-    await page.goto('');
+    await page.goto(C);
     await page.keyboard.press('Backquote');
     const out = page.locator('#terminal [data-out]');
     const run = async (cmd: string) => {
@@ -187,7 +194,7 @@ test.describe('terminal', () => {
   });
   test('open launches a project', async ({ page, context }) => {
     await context.route(/pages\.dev/, (r) => r.fulfill({ body: 'ok' }));
-    await page.goto('');
+    await page.goto(C);
     await page.keyboard.press('Backquote');
     await page.locator('#terminal input').fill('open 学マス');
     const popup = context.waitForEvent('page');
@@ -200,7 +207,7 @@ test('reduced motion loads no motion code', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const js: string[] = [];
   page.on('request', (r) => js.push(r.url()));
-  await page.goto('', { waitUntil: 'networkidle' });
+  await page.goto(C, { waitUntil: 'networkidle' });
   expect(js.filter((u) => /motion|hero-canvas/.test(u))).toEqual([]);
   await expect(page.locator('canvas')).toHaveCount(0);
 });
@@ -211,4 +218,13 @@ test('pages never expose internal meta or unfilled placeholders', async ({ page 
     const text = await page.locator('body').innerText();
     expect(text).not.toMatch(/\[ \]|TODO_/);
   }
+});
+
+test('layout links switch editions and keep the language', async ({ page }) => {
+  await page.goto('zh/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('footer a[href$="zh/classic/"]').click();
+  await expect(page).toHaveURL(/zh\/classic\/$/);
+  await page.locator('footer a[href$="/zh/"]').click();
+  await expect(page).toHaveURL(/zh\/$/);
 });
