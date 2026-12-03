@@ -24,7 +24,7 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]} data-theme={edition === 'report' ? 'light' : 'dark'} data-edition={edition}>
+<html lang={HTML_LANG[locale]} data-theme="dark" data-edition={edition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,9 +49,9 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
       (() => {
         try {
           const root = document.documentElement;
-          // Each layout remembers its own theme: classic is dark-first, report is light-first.
+          // Both layouts start dark; each remembers its own choice.
           const report = root.dataset.edition === 'report';
-          const saved = localStorage.getItem(report ? 'theme-report' : 'theme');
+          const saved = localStorage.getItem(report ? 'theme-r' : 'theme');
           if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
         } catch {}
       })();

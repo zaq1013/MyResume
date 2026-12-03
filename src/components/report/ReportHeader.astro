@@ -1,6 +1,5 @@
 ---
 import ThemeToggle from '~/components/layout/ThemeToggle.astro';
-import EditionSwitch from './EditionSwitch.astro';
 import { HTML_LANG, LOCALES, LOCALE_LABEL, LOCALE_SHORT, localePath, t, type Locale } from '~/lib/i18n';
 import { withBase } from '~/lib/url';
 
@@ -30,7 +29,6 @@ const nav = ['experience', 'skills', 'work', 'projects', 'contact'] as const;
       </ul>
     </nav>
     <div class="flex items-center gap-1">
-      <EditionSwitch locale={locale} current="report" class="hidden sm:flex" />
       <nav aria-label={ui.language} class="flex text-sm">
         {LOCALES.map((l) => (
           <a

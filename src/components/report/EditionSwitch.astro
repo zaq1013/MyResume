@@ -1,32 +1,21 @@
 ---
-/** Switch between the two layouts of the same page, keeping the language. */
+/** A quiet footer link to the other layout of the same page, keeping the language. */
 import { localePath, t, type Locale } from '~/lib/i18n';
 import { withBase } from '~/lib/url';
 
 interface Props {
   locale: Locale;
   current: 'classic' | 'report';
-  class?: string;
 }
-const { locale, current, class: cls } = Astro.props;
+const { locale, current } = Astro.props;
 const ui = t(locale).report;
-const options = [
-  { id: 'classic', label: ui.classic, href: withBase(localePath(locale)) },
-  { id: 'report', label: ui.report, href: withBase(localePath(locale, 'report/')) },
-] as const;
+const other = current === 'classic' ? 'report' : 'classic';
+const href = withBase(other === 'classic' ? localePath(locale) : localePath(locale, 'report/'));
 ---
 
-<nav aria-label={ui.layout} class:list={['items-center rounded-xs border border-line p-0.5 text-xs', cls]}>
-  {options.map((o) => (
-    <a
-      href={o.href}
-      aria-current={o.id === current ? 'page' : undefined}
-      class:list={[
-        'grid min-h-8 place-items-center rounded-[1px] px-2 whitespace-nowrap transition-colors',
-        o.id === current ? 'bg-raised text-text' : 'text-muted hover:text-text',
-      ]}
-    >
-      {o.label}
-    </a>
-  ))}
-</nav>
+<a
+  href={href}
+  class="text-xs text-muted underline-offset-4 transition-colors hover:text-text hover:underline"
+>
+  {ui.switchTo(ui[other])}
+</a>

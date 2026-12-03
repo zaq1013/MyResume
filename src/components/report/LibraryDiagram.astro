@@ -1,0 +1,261 @@
+---
+/**
+ * The cell-library layout as a drawn diagram: vendor deliveries are linked
+ * (never copied) into one tree of stage → view → cell → version.
+ * Labels are generic placeholders; no real names or counts.
+ */
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  label: string;
+  tree: string[];
+}
+const { locale, label, tree } = Astro.props;
+const d = t(locale).report.tree;
+
+const COL = { del: 0, root: 222, stage: 372, view: 546, cell: 716, ver: 856 };
+const W = { del: 150, root: 104, stage: 120, view: 124, cell: 96, ver: 76 };
+const H = 34;
+const rows = { fe: 112, be: 232, docs: 330 };
+const deliveries = [
+  { y: 92, name: 'delivery_a/' },
+  { y: 148, name: 'delivery_b/' },
+  { y: 204, name: 'delivery_c/' },
+  { y: 260, name: '…', more: true },
+];
+const rootY = 220;
+const stages = [
+  { y: rows.fe, name: 'front-end/' },
+  { y: rows.be, name: 'back-end/' },
+  { y: rows.docs, name: 'docs/' },
+];
+const docViews = [rows.docs - 38, rows.docs, rows.docs + 38];
+const docNames = ['specs/', 'release-notes/', 'guides/'];
+const versions = [
+  { y: rows.fe, list: ['v1.0', 'v1.1', 'v1.2'] },
+  { y: rows.be, list: ['v2.0', 'v2.1', 'v2.2'] },
+];
+const right = (x: keyof typeof COL) => COL[x] + W[x];
+// Elbow connector: out of (x1,y1), turn at xm, into (x2,y2).
+const elbow = (x1: number, y1: number, x2: number, y2: number, xm = (x1 + x2) / 2) =>
+  `M${x1} ${y1}H${xm - 6}${y1 === y2 ? '' : `Q${xm} ${y1} ${xm} ${y1 + Math.sign(y2 - y1) * 6}V${y2 - Math.sign(y2 - y1) * 6}Q${xm} ${y2} ${xm + 6} ${y2}`}H${x2}`;
+---
+
+<figure class="m-0">
+  <div class="overflow-x-auto rounded-sm border border-line bg-raised">
+    <svg viewBox="-24 0 1000 430" class="block w-full min-w-[46rem]" role="img" aria-label={label}>
+      <!-- column headers -->
+      <g class="hd">
+        <text x={COL.del} y="40">
+          {d.deliveries}
+        </text>
+        <text x={COL.stage} y="40">
+          {d.stage}
+        </text>
+        <text x={COL.view} y="40">
+          {d.view}
+        </text>
+        <text x={COL.cell} y="40">
+          {d.cell}
+        </text>
+        <text x={COL.ver} y="40">
+          {d.version}
+        </text>
+      </g>
+      <line x1={COL.del} x2="952" y1="56" y2="56" class="rule" />
+
+      <!-- deliveries → root: links, not copies -->
+      {deliveries.map((v) => (
+        <path
+          class="ln dash"
+          d={`M${right('del')} ${v.y}C${right('del') + 40} ${v.y} ${COL.root - 40} ${rootY} ${COL.root} ${rootY}`}
+        />
+      ))}
+      <text x={right('del') + 36} y="318" class="note">
+        {d.link}
+      </text>
+      {deliveries.map((v) => (
+        <g>
+          <rect
+            x={COL.del}
+            y={v.y - H / 2}
+            width={W.del}
+            height={H}
+            rx="4"
+            class:list={['box', { more: v.more }]}
+          />
+          <text x={COL.del + 14} y={v.y + 4.5} class:list={['mono', { mut: v.more }]}>
+            {v.name}
+          </text>
+        </g>
+      ))}
+
+      <!-- root -->
+      <rect x={COL.root} y={rootY - 20} width={W.root} height="40" rx="4" class="box root" />
+      <text x={COL.root + W.root / 2} y={rootY + 5} class="mono strong" text-anchor="middle">
+        library/
+      </text>
+
+      <!-- root → stages -->
+      {stages.map((s) => (
+        <path class="ln" d={elbow(right('root'), rootY, COL.stage, s.y, right('root') + 22)} />
+      ))}
+      {stages.map((s) => (
+        <g>
+          <rect x={COL.stage} y={s.y - H / 2} width={W.stage} height={H} rx="4" class="box" />
+          <text x={COL.stage + 14} y={s.y + 4.5} class="mono strong">
+            {s.name}
+          </text>
+        </g>
+      ))}
+
+      <!-- front-end / back-end: view → cell → versions -->
+      {versions.map((r) => (
+        <g>
+          <path class="ln" d={`M${right('stage')} ${r.y}H${COL.view}`} />
+          <rect x={COL.view} y={r.y - H / 2} width={W.view} height={H} rx="4" class="box" />
+          <text x={COL.view + 14} y={r.y + 4.5} class="mono">
+            &lt;view&gt;/
+          </text>
+          <path class="ln" d={`M${right('view')} ${r.y}H${COL.cell}`} />
+          <rect x={COL.cell} y={r.y - H / 2} width={W.cell} height={H} rx="4" class="box" />
+          <text x={COL.cell + 14} y={r.y + 4.5} class="mono">
+            &lt;cell&gt;/
+          </text>
+          {r.list.map((_, i) => (
+            <path class="ln" d={elbow(right('cell'), r.y, COL.ver, r.y + (i - 1) * 30, right('cell') + 20)} />
+          ))}
+          {r.list.map((v, i) => {
+            const y = r.y + (i - 1) * 30;
+            const latest = i === r.list.length - 1;
+            return (
+              <g>
+                <rect
+                  x={COL.ver}
+                  y={y - 12}
+                  width={W.ver}
+                  height="24"
+                  rx="3"
+                  class:list={['box', { latest }]}
+                />
+                <text x={COL.ver + 12} y={y + 4.5} class:list={['mono sm', { mut: !latest, acc: latest }]}>
+                  {v}
+                </text>
+                {latest && (
+                  <text x={right('ver') + 10} y={y + 4.5} class="tag">
+                    {d.latest}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+
+      <!-- docs: three kinds → cell -->
+      {docViews.map((y) => (
+        <path class="ln" d={elbow(right('stage'), rows.docs, COL.view, y, right('stage') + 23)} />
+      ))}
+      {docViews.map((y, i) => (
+        <g>
+          <rect x={COL.view} y={y - 13} width={W.view} height="26" rx="3" class="box" />
+          <text x={COL.view + 12} y={y + 4.5} class="mono sm">
+            {docNames[i]}
+          </text>
+          <path class="ln" d={elbow(right('view'), y, COL.cell, rows.docs, right('view') + 18)} />
+        </g>
+      ))}
+      <rect x={COL.cell} y={rows.docs - H / 2} width={W.cell} height={H} rx="4" class="box" />
+      <text x={COL.cell + 14} y={rows.docs + 4.5} class="mono">
+        &lt;cell&gt;
+      </text>
+
+      <!-- guarantees -->
+      <line x1={COL.del} x2="952" y1="384" y2="384" class="rule" />
+      <g class="foot">
+        <text x={COL.del} y="412">
+          <tspan class="acc">✓</tspan>
+          {` ${d.check}`}
+        </text>
+        <text x={COL.stage} y="412">
+          <tspan class="acc">↺</tspan>
+          {` ${d.rollback}`}
+        </text>
+        <text x={COL.cell} y="412">
+          <tspan class="acc">◆</tspan>
+          {` ${d.untouched}`}
+        </text>
+      </g>
+    </svg>
+  </div>
+  <pre class="sr-only">{tree.join('\n')}</pre>
+</figure>
+
+<style>
+  svg text {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    fill: var(--c-text);
+  }
+  .hd text {
+    font-size: 12px;
+    fill: var(--c-muted);
+    letter-spacing: 0.04em;
+  }
+  .rule {
+    stroke: var(--c-line);
+  }
+  .box {
+    fill: var(--c-bg);
+    stroke: var(--c-line);
+  }
+  .box.root {
+    stroke: var(--c-text);
+  }
+  .box.more {
+    fill: none;
+    stroke-dasharray: 4 4;
+  }
+  .box.latest {
+    stroke: var(--c-signal);
+    fill: color-mix(in oklab, var(--c-signal) 12%, var(--c-bg));
+  }
+  svg .mono {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  svg .sm {
+    font-size: 12px;
+  }
+  svg .strong {
+    font-weight: 600;
+  }
+  svg .mut {
+    fill: var(--c-muted);
+  }
+  svg .acc,
+  svg .tag {
+    fill: var(--c-signal);
+  }
+  svg .tag,
+  svg .note {
+    font-size: 12px;
+  }
+  svg .note {
+    fill: var(--c-muted);
+  }
+  .ln {
+    fill: none;
+    stroke: var(--c-muted);
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+  .ln.dash {
+    stroke-dasharray: 3 4;
+  }
+  .foot text {
+    font-size: 13px;
+    fill: var(--c-muted);
+  }
+</style>

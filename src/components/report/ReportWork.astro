@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import LibraryDiagram from './LibraryDiagram.astro';
 import { resolvePhoto } from '~/lib/photo';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
@@ -69,10 +70,11 @@ const cases = resume.cases.map((c) => ({
             </div>
           )}
 
-          {c.tree && <pre
-            class="mt-8 overflow-x-auto rounded-sm border border-line bg-raised p-5 font-mono text-sm leading-relaxed"
-            aria-label={c.title}
-          ><code>{c.tree.join('\n')}</code></pre>}
+          {c.tree && (
+            <div class="mt-8">
+              <LibraryDiagram locale={locale} label={c.title} tree={c.tree} />
+            </div>
+          )}
 
           <div class="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <ul class="r-list">
