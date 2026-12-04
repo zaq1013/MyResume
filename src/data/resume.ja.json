@@ -22,8 +22,7 @@
         "url": "https://github.com/zaq1013"
       }
     ],
-    "photo": "/images/profile-portrait.png",
-    "openTo": "積極的な転職活動はしていませんが、社内システム開発・業務自動化のお話は歓迎します"
+    "photo": "/images/profile-portrait.png"
   },
   "summary": "手間のかかる業務を Web アプリと自動化ツールに。まず利用者のデータの扱い方を把握し、自動化で効率を高めます。",
   "pillars": [
@@ -59,7 +58,7 @@
   ],
   "work": [
     {
-      "company": "Silicon Motion",
+      "company": "Silicon Motion Technology Corp.",
       "position": "ソフトウェアエンジニア",
       "team": "Design Platform & Automation (Digital CAD Team)",
       "location": "台湾 新北市",
@@ -290,7 +289,7 @@
       "language": "英語",
       "fluency": "ビジネスレベル",
       "level": 4,
-      "note": "TOEIC 885・ゴールド（2023）"
+      "note": "業務で日常的に使用（ファウンドリ担当者との連絡など）・TOEIC 885・ゴールド（2023）"
     },
     {
       "language": "日本語",

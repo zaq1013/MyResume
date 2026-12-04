@@ -104,7 +104,6 @@ const ui = {
       'In these screenshots, names, project codes, paths, issue text and all values are replaced with placeholders.',
     masked: '(values and confidential details replaced with sample data)',
     whatIs: (term: string) => `What is ${term}?`,
-    openTo: 'Status',
     langCert: 'Certificate',
     openFull: 'Open the full-size image',
     tools: 'Tools',

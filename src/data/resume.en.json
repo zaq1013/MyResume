@@ -21,8 +21,7 @@
         "url": "https://github.com/zaq1013"
       }
     ],
-    "photo": "/images/profile-portrait.png",
-    "openTo": "Not actively looking, but open to conversations about internal tools and automation roles"
+    "photo": "/images/profile-portrait.png"
   },
   "summary": "I turn tedious processes into web apps and automation: first I learn how people handle their data, then I automate it.",
   "pillars": [
@@ -58,7 +57,7 @@
   ],
   "work": [
     {
-      "company": "Silicon Motion",
+      "company": "Silicon Motion Technology Corp.",
       "position": "Software Engineer",
       "team": "Design Platform & Automation (Digital CAD Team)",
       "location": "New Taipei City, Taiwan",
@@ -292,7 +291,7 @@
       "language": "English",
       "fluency": "Business level",
       "level": 4,
-      "note": "TOEIC 885, Gold (2023)"
+      "note": "Used regularly at work, e.g. with foundry contacts · TOEIC 885, Gold (2023)"
     },
     {
       "language": "Japanese",

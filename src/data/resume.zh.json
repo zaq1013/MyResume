@@ -21,8 +21,7 @@
         "url": "https://github.com/zaq1013"
       }
     ],
-    "photo": "/images/profile-portrait.png",
-    "openTo": "未積極求職，歡迎交流社內系統開發與流程自動化的機會"
+    "photo": "/images/profile-portrait.png"
   },
   "summary": "我把繁瑣的流程做成網站和自動化工具：先熟悉使用者處理資料的方式，再用自動化提升效率。",
   "pillars": [
@@ -288,7 +287,7 @@
       "language": "英文",
       "fluency": "商務等級",
       "level": 4,
-      "note": "TOEIC 885 金色證書（2023）"
+      "note": "工作上經常使用，例如與晶圓廠窗口聯繫 · TOEIC 885 金色證書（2023）"
     },
     {
       "language": "日文",

@@ -19,7 +19,6 @@ export const Basics = z.strictObject({
   /** Root-relative in JSON; always resolved through withBase() on output. */
   photo: z.string().startsWith('/'),
   /** One line on job-seeking status and the kind of role he is open to. */
-  openTo: z.string().optional(),
 });
 
 export const Pillar = z.strictObject({

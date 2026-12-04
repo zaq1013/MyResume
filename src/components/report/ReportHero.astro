@@ -38,13 +38,6 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
           </a>
         ))}
       </div>
-      {basics.openTo && (
-        <p class="mt-6 flex items-baseline gap-2 text-sm text-muted">
-          <span class="sr-only">{ui.report.openTo}:</span>
-          <span class="inline-block size-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
-          {basics.openTo}
-        </p>
-      )}
     </div>
     <div class="flex items-start gap-6 md:block md:max-w-60">
       <div class="aspect-square w-32 shrink-0 overflow-hidden rounded-sm border border-line bg-surface md:w-auto">

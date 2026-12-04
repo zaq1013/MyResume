@@ -101,7 +101,6 @@ const ui: typeof en = {
     figureNote: '截圖中的人名、專案代號、路徑、issue 內容與數值都已換成示意資料。',
     masked: '（數值與機密資訊已替換為示意資料）',
     whatIs: (term: string) => `${term} 是什麼？`,
-    openTo: '求職狀態',
     langCert: '證照',
     openFull: '開啟原尺寸圖片',
     tools: '使用技術',
