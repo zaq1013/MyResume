@@ -15,3 +15,20 @@ export function duration(start: string, end: string | null, lang: string, now = 
       : [part(y, ' yr', ' yrs'), part(m, ' mo', ' mos')];
   return parts.filter(Boolean).join(' ');
 }
+
+/** Whole years across all listed jobs (hidden ones excluded), for the "3+ years" fact. */
+export function totalYears(
+  jobs: { start: string; end: string | null; hideOnSite?: boolean }[],
+  now = new Date(),
+): number {
+  const months = jobs
+    .filter((j) => !j.hideOnSite)
+    .reduce((sum, j) => {
+      const [sy, sm] = j.start.split('-').map(Number) as [number, number];
+      const [ey, em] = j.end
+        ? (j.end.split('-').map(Number) as [number, number])
+        : [now.getFullYear(), now.getMonth() + 1];
+      return sum + Math.max(1, (ey - sy) * 12 + (em - sm) + 1);
+    }, 0);
+  return Math.floor(months / 12);
+}

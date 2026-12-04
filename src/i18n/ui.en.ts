@@ -92,7 +92,13 @@ const ui = {
     layout: 'Layout',
     classic: 'Classic',
     report: 'Report',
-    facts: { location: 'Based in', now: 'Now at', languages: 'Languages' },
+    facts: {
+      location: 'Based in',
+      now: 'Now at',
+      languages: 'Languages',
+      experience: 'Experience',
+      years: (n: number) => `${n}+ years in software`,
+    },
     figure: 'Fig.',
     figureNote:
       'In these screenshots, names, project codes, paths, issue text and all values are replaced with placeholders.',

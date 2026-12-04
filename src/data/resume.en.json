@@ -23,7 +23,7 @@
     ],
     "photo": "/images/profile-portrait.png"
   },
-  "summary": "I turn tedious processes into web apps and automation: first I learn how people handle their data, then I automate it.",
+  "summary": "Tedious processes, turned into systems. Repetitive work, handed to automation.",
   "pillars": [
     {
       "id": "build",
@@ -418,7 +418,7 @@
     {
       "id": "dashboard",
       "title": "Design-closure dashboards",
-      "summary": "Design teams need to track how a design is converging, but the numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of 10–20.",
+      "summary": "A chip design goes through timing analysis again and again until its numbers pass under every operating condition (a \"corner\"); this is called design closure. The numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of 10–20.",
       "points": [
         "Scripts read the reports and documents into consistent fields",
         "Browse, search and filter on the web, and tag items that need follow-up",

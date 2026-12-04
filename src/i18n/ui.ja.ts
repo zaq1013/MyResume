@@ -94,7 +94,13 @@ const ui: typeof en = {
     layout: 'レイアウト',
     classic: 'クラシック',
     report: 'レポート',
-    facts: { location: '拠点', now: '現職', languages: '言語' },
+    facts: {
+      location: '拠点',
+      now: '現職',
+      languages: '言語',
+      experience: '経験',
+      years: (n: number) => `ソフトウェア開発 ${n} 年以上`,
+    },
     figure: '図',
     figureNote:
       'スクリーンショット内の人名、プロジェクトコード、パス、課題の内容、数値は仮のデータに置き換えています。',

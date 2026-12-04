@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import PdfMenu from '~/components/ui/PdfMenu.astro';
 import { resolvePhoto } from '~/lib/photo';
+import { totalYears } from '~/lib/duration';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
 
@@ -14,6 +15,7 @@ const ui = t(locale);
 const { basics } = resume;
 const current = resume.work[0]!;
 const photo = resolvePhoto(basics.photo);
+const years = totalYears(resume.work);
 const languages = resume.languages.map((l) => l.language).join(locale === 'en' ? ', ' : '、');
 ---
 
@@ -54,6 +56,10 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
         <div>
           <dt class="text-muted">{ui.report.facts.now}</dt>
           <dd>{current.company}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">{ui.report.facts.experience}</dt>
+          <dd>{ui.report.facts.years(years)}</dd>
         </div>
         <div>
           <dt class="text-muted">{ui.report.facts.location}</dt>
