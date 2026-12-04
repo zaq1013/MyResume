@@ -18,6 +18,8 @@ export const Basics = z.strictObject({
   profiles: z.array(z.strictObject({ network: z.string(), url: Url })),
   /** Root-relative in JSON; always resolved through withBase() on output. */
   photo: z.string().startsWith('/'),
+  /** One line on job-seeking status and the kind of role he is open to. */
+  openTo: z.string().optional(),
 });
 
 export const Pillar = z.strictObject({
@@ -38,6 +40,8 @@ export const Work = z.strictObject({
   position: z.string(),
   /** Department or team, shown under the position. */
   team: z.string().optional(),
+  /** Plain-language industry of the company, e.g. "IC design". */
+  industry: z.string().optional(),
   location: z.string(),
   start: YearMonth,
   end: YearMonth.nullable(),
@@ -71,6 +75,8 @@ export const Case = z
     figures: z.array(z.strictObject({ image: z.string(), caption: z.string() })).optional(),
     /** A plain-text directory sketch, shown in monospace. */
     tree: z.array(z.string()).optional(),
+    /** One headline number for the case. */
+    metric: Stat.optional(),
     ...flowShape,
   })
   .refine(edgesResolve, edgeError);
@@ -128,7 +134,21 @@ export const Education = z.strictObject({
   highlights: z.array(z.string()),
 });
 
-export const Language = z.strictObject({ language: z.string(), fluency: z.string() });
+export const Language = z.strictObject({
+  language: z.string(),
+  fluency: z.string(),
+  /** 1–5: basic … native. Drawn as a meter. */
+  level: z.number().int().min(1).max(5),
+  /** Supporting certificate, shown under the level. */
+  note: z.string().optional(),
+});
+
+/** A term that gets a small "?" with a plain-language note on the report page. */
+export const GlossaryEntry = z.strictObject({
+  term: z.string().min(2),
+  full: z.string().optional(),
+  note: z.string(),
+});
 export const Certificate = z.strictObject({ name: z.string(), date: YearMonth });
 
 export const Resume = z.strictObject({
@@ -152,12 +172,14 @@ export const Resume = z.strictObject({
   education: z.array(Education),
   languages: z.array(Language),
   certificates: z.array(Certificate),
+  glossary: z.array(GlossaryEntry).default([]),
 });
 
 export type Resume = z.infer<typeof Resume>;
 export type Basics = z.infer<typeof Basics>;
 export type Pillar = z.infer<typeof Pillar>;
 export type Stat = z.infer<typeof Stat>;
+export type GlossaryEntry = z.infer<typeof GlossaryEntry>;
 export type Work = z.infer<typeof Work>;
 export type WorkGroup = z.infer<typeof WorkGroup>;
 export type Flow = z.infer<typeof Flow>;

@@ -18,7 +18,7 @@ export function duration(start: string, end: string | null, lang: string, now = 
 
 /** Whole years across all listed jobs (hidden ones excluded), for the "3+ years" fact. */
 export function totalYears(
-  jobs: { start: string; end: string | null; hideOnSite?: boolean }[],
+  jobs: { start: string; end: string | null; hideOnSite?: boolean | undefined }[],
   now = new Date(),
 ): number {
   const months = jobs

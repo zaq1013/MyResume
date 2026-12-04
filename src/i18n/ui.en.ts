@@ -102,7 +102,10 @@ const ui = {
     figure: 'Fig.',
     figureNote:
       'In these screenshots, names, project codes, paths, issue text and all values are replaced with placeholders.',
-    masked: '(values and confidential details masked with AI)',
+    masked: '(values and confidential details replaced with sample data)',
+    whatIs: (term: string) => `What is ${term}?`,
+    openTo: 'Status',
+    langCert: 'Certificate',
     openFull: 'Open the full-size image',
     tools: 'Tools',
     visitsIn: (period: string) => `visits in the ${period}`,

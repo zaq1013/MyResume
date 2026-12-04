@@ -1,30 +1,38 @@
 ---
 /** A work highlight; a link's `anchor` text inside it becomes the link. */
 import Ph from '~/components/ui/Ph.astro';
+import Gloss from '~/components/report/Gloss.astro';
 import type { Locale } from '~/lib/i18n';
-import type { Work } from '~/lib/schema';
+import type { GlossaryEntry, Work } from '~/lib/schema';
 
 interface Props {
   text: string;
   links: Work['links'];
   locale: Locale;
+  /** Report edition: explain glossary terms on first use. */
+  glossary?: GlossaryEntry[];
 }
-const { text, links = [], locale } = Astro.props;
+const { text, links = [], locale, glossary } = Astro.props;
 const link = links.find((l) => l.anchor && text.includes(l.anchor));
 const [before, after] = link?.anchor
   ? [text.slice(0, text.indexOf(link.anchor)), text.slice(text.indexOf(link.anchor) + link.anchor.length)]
   : [text, ''];
 ---
 
-{link ? (
-  <>
-    <Ph text={before} locale={locale} />
-    <a class="link text-text" href={link.url} target="_blank" rel="noopener">
-      {link.anchor}
-      <span aria-hidden="true">↗</span>
-    </a>
-    <Ph text={after} locale={locale} />
-  </>
+{glossary ? (
+  <Gloss text={before} glossary={glossary} locale={locale} />
 ) : (
-  <Ph text={text} locale={locale} />
+  <Ph text={before} locale={locale} />
 )}
+{link && (
+  <a class="link text-text" href={link.url} target="_blank" rel="noopener">
+    {link.anchor}
+    <span aria-hidden="true">↗</span>
+  </a>
+)}
+{after &&
+  (glossary ? (
+    <Gloss text={after} glossary={glossary} locale={locale} />
+  ) : (
+    <Ph text={after} locale={locale} />
+  ))}

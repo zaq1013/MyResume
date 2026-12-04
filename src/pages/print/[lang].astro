@@ -69,7 +69,7 @@ const ui = t(locale);
       </section>
     ))}
     <h2>{ui.languages}</h2>
-    <p>{r.languages.map((l) => `${l.language}: ${l.fluency}`).join(' / ')}</p>
+    <p>{r.languages.map((l) => `${l.language}: ${l.fluency}${l.note ? ` (${l.note})` : ''}`).join(' / ')}</p>
     <h2>{ui.certificates}</h2>
     <p>{r.certificates.map((c) => `${c.name} (${formatYearMonth(c.date, locale)})`).join(' / ')}</p>
   </main>

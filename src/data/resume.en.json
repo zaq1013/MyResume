@@ -1,13 +1,13 @@
 {
   "meta": {
     "lang": "en",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "note": "Single source of truth. Strings containing [ ] are unfilled metrics: render them visibly as placeholders in dev; scripts/check-todo fails the production build while any remain."
   },
   "basics": {
     "name": "Jimmy Hsieh",
     "title": "Software Engineer · Systems & automation",
-    "headline": "I turn tedious work into tools people use.",
+    "headline": "Tedious processes, turned into systems. Repetitive work, handed to automation.",
     "shortHeadline": "Software Engineer, Design Platform & Automation (Digital CAD Team) @ Silicon Motion · Systems, automation, full-stack web",
     "location": "Keelung / Taipei, Taiwan",
     "email": "zaq6128@gmail.com",
@@ -21,9 +21,10 @@
         "url": "https://github.com/zaq1013"
       }
     ],
-    "photo": "/images/profile-portrait.png"
+    "photo": "/images/profile-portrait.png",
+    "openTo": "Not actively looking, but open to conversations about internal tools and automation roles"
   },
-  "summary": "Tedious processes, turned into systems. Repetitive work, handed to automation.",
+  "summary": "I turn tedious processes into web apps and automation: first I learn how people handle their data, then I automate it.",
   "pillars": [
     {
       "id": "build",
@@ -47,16 +48,12 @@
       "label": "users across the company on CAD Web"
     },
     {
-      "value": "60%",
-      "label": "average time saved for users"
-    },
-    {
       "value": "30–60 min",
-      "label": "saved per run of one project's workflow"
+      "label": "saved per IP version check"
     },
     {
-      "value": "3",
-      "label": "working languages: Mandarin, English, Japanese"
+      "value": "15–30 min",
+      "label": "saved each time an engineer looks for the right IP version"
     }
   ],
   "work": [
@@ -98,7 +95,7 @@
         {
           "title": "AI tool adoption",
           "highlights": [
-            "Lead Claude Code and Cursor adoption in my department, with usage conventions and permission settings."
+            "Set up Claude Code and Cursor for my department: wrote the usage conventions and configured permissions."
           ]
         }
       ],
@@ -111,7 +108,8 @@
         "Data visualization",
         "Automation",
         "Claude Code"
-      ]
+      ],
+      "industry": "IC design"
     },
     {
       "company": "Pai Lung Machinery",
@@ -204,7 +202,7 @@
         ],
         "hashtag": "#学マス曲16選",
         "hashtagUrl": "https://x.com/hashtag/%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8",
-        "searchNote": "Indexed by Google, with an AI Overview describing the site",
+        "searchNote": "Indexed by Google",
         "hourly": {
           "start": "2026-11-09T19:00:00+08:00",
           "visits": [
@@ -287,15 +285,20 @@
   "languages": [
     {
       "language": "Mandarin",
-      "fluency": "Native"
+      "fluency": "Native",
+      "level": 5
     },
     {
       "language": "English",
-      "fluency": "Full professional — TOEIC 885 (Gold, 2023)"
+      "fluency": "Business level",
+      "level": 4,
+      "note": "TOEIC 885, Gold (2023)"
     },
     {
       "language": "Japanese",
-      "fluency": "Professional — JLPT N1 (2023)"
+      "fluency": "Near business level",
+      "level": 3,
+      "note": "JLPT N1 (2023)"
     }
   ],
   "certificates": [
@@ -527,14 +530,12 @@
     {
       "id": "library",
       "title": "Cell library clean-up",
-      "summary": "My main work in my first months. Each vendor delivery arrived as a new folder, versions of the same cell were spread over many batches, and names were inconsistent, so finding the latest version meant digging through every batch. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one tree: design stage → data view → cell → version, with checks and rollback.",
+      "summary": "Each vendor delivery arrived as a new folder, versions of one cell were spread over many batches, and names were inconsistent. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one four-level tree, with checks and rollback.",
       "points": [
-        "Four levels: the latest version is visible in one folder, older ones stay reachable",
-        "Inconsistent names (case, plurals, aliases, long and short forms) are mapped back to the same cell",
-        "Original deliveries are never moved or copied, only linked, so they stay auditable and take no extra space",
-        "Every run logs the source and target of each link, can be rolled back as a batch, and is safe to rerun",
-        "Completeness checks find missing versions or documents and report only the exceptions",
-        "Small tools merge and look up versions across batches and produce a latest snapshot"
+        "The latest version sits in one folder; older ones stay reachable",
+        "Different spellings (case, plurals, aliases) are mapped back to the same cell",
+        "Original deliveries are never moved or copied, only linked, so they stay auditable",
+        "Every run is logged and can be rolled back as a batch; completeness checks report only the exceptions"
       ],
       "before": "Every delivery added another folder; one cell was spread over many batches under inconsistent names, so finding the latest meant digging through each batch",
       "after": "All batches in one four-level tree, the latest version visible at a glance, with checks and rollback",
@@ -582,7 +583,39 @@
         ["link", "find"],
         ["link", "check"]
       ],
-      "feedback": []
+      "feedback": [],
+      "metric": {
+        "value": "15–30 min",
+        "label": "saved each time an engineer looks for the right IP version"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "IP",
+      "full": "Intellectual Property",
+      "note": "Ready-made circuit blocks licensed from vendors and reused in chip designs."
+    },
+    {
+      "term": "CAD",
+      "full": "Computer-Aided Design",
+      "note": "Here: the software tools and environment used to design chips, not AutoCAD drawings."
+    },
+    {
+      "term": "JIRA",
+      "note": "A widely used issue tracker for assigning and following up on work."
+    },
+    {
+      "term": "design closure",
+      "note": "Revising and re-analysing a chip design until all its timing numbers pass."
+    },
+    {
+      "term": "corner",
+      "note": "One combination of voltage, temperature and manufacturing conditions; each must be checked separately."
+    },
+    {
+      "term": "cell library",
+      "note": "The set of basic circuit building blocks used in chip design, delivered by vendors in batches and versions."
     }
   ]
 }

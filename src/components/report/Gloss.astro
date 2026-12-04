@@ -1,0 +1,40 @@
+---
+/**
+ * Text with a small "?" after the first use on the page of each glossary term.
+ * The note shows on hover or keyboard focus (tap on touch screens). CSS only.
+ */
+import Ph from '~/components/ui/Ph.astro';
+import { glossSegments } from '~/lib/glossary';
+import { t, type Locale } from '~/lib/i18n';
+import type { GlossaryEntry } from '~/lib/schema';
+
+interface Props {
+  text: string;
+  glossary: GlossaryEntry[];
+  locale: Locale;
+}
+const { text, glossary, locale } = Astro.props;
+const state = Astro.locals as { glossSeen?: Set<string>; glossId?: number };
+state.glossSeen ??= new Set();
+const segments = glossSegments(text, glossary, state.glossSeen);
+const ui = t(locale);
+const nextId = () => `gl-${(state.glossId = (state.glossId ?? 0) + 1)}`;
+const parts = segments.map((s) => (typeof s === 'string' ? s : { ...s, id: nextId() }));
+---
+
+{parts.map((p) =>
+  typeof p === 'string' ? (
+    <Ph text={p} locale={locale} />
+  ) : (
+    <span class="gl">
+      {p.text}
+      <button type="button" class="gl-q" aria-label={ui.report.whatIs(p.entry.term)} aria-describedby={p.id}>
+        ?
+      </button>
+      <span class="gl-tip" role="tooltip" id={p.id}>
+        {p.entry.full && <strong lang="en">{p.entry.full}</strong>}
+        {p.entry.note}
+      </span>
+    </span>
+  ),
+)}

@@ -58,7 +58,7 @@ const sep = locale === 'en' ? ', ' : '、';
                 <ul class="r-list">
                   {g.highlights.map((h) => (
                     <li>
-                      <Highlight text={h} links={job.links} locale={locale} />
+                      <Highlight text={h} links={job.links} locale={locale} glossary={resume.glossary} />
                     </li>
                   ))}
                 </ul>

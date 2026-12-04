@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Gloss from './Gloss.astro';
 import LibraryDiagram from './LibraryDiagram.astro';
 import { resolvePhoto } from '~/lib/photo';
 import { t, type Locale } from '~/lib/i18n';
@@ -33,7 +34,17 @@ const cases = resume.cases.map((c) => ({
           <h3 id={`case-${c.id}`} class="text-xl md:text-2xl">
             {c.title}
           </h3>
-          <p class="mt-4 max-w-[46rem] text-lg">{c.summary}</p>
+          <p class="mt-4 max-w-[46rem] text-lg">
+            <Gloss text={c.summary} glossary={resume.glossary} locale={locale} />
+          </p>
+          {c.metric && (
+            <p class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span class="text-3xl font-semibold whitespace-nowrap text-signal tabular-nums md:text-4xl">
+                {c.metric.value}
+              </span>
+              <span class="text-muted">{c.metric.label}</span>
+            </p>
+          )}
 
           {c.figs.length > 0 && (
             <div class:list={['mt-8 grid gap-x-6 gap-y-8', { 'md:grid-cols-2': c.figs.length > 1 }]}>
@@ -72,7 +83,9 @@ const cases = resume.cases.map((c) => ({
           <div class="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <ul class="r-list">
               {c.points.map((p) => (
-                <li>{p}</li>
+                <li>
+                  <Gloss text={p} glossary={resume.glossary} locale={locale} />
+                </li>
               ))}
             </ul>
             <dl class="space-y-4 border-l border-line pl-5 text-sm">
