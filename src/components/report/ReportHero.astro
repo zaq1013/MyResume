@@ -16,6 +16,8 @@ const { basics } = resume;
 const current = resume.work[0]!;
 const photo = resolvePhoto(basics.photo);
 const years = totalYears(resume.work);
+/** Splits after clause punctuation so lines only break between clauses. */
+const clauses = (text: string) => text.split(/(?<=[，、。；,.;]\s?)/);
 const languages = resume.languages.map((l) => l.language).join(locale === 'en' ? ', ' : '、');
 ---
 
@@ -26,7 +28,18 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
       <h1 id="hero-title" class="mt-3 text-5xl md:text-7xl">
         {basics.name}
       </h1>
-      <p class="mt-8 max-w-[32em] text-xl leading-normal md:text-2xl md:leading-snug">{basics.headline}</p>
+      <p class="mt-8 max-w-[32em] text-xl text-balance leading-normal md:text-2xl md:leading-snug">
+        {clauses(basics.headline).map((c) => (
+          <span class="inline-block">{c}</span>
+        ))}
+      </p>
+      {basics.subhead && (
+        <p class="mt-3 max-w-[36em] text-muted md:text-lg">
+          {clauses(basics.subhead).map((c) => (
+            <span class="inline-block">{c}</span>
+          ))}
+        </p>
+      )}
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <a class="btn btn-primary" href={`mailto:${basics.email}`}>
           {basics.email}

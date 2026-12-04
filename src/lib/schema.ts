@@ -12,13 +12,14 @@ export const Basics = z.strictObject({
   name: z.string(),
   title: z.string(),
   headline: z.string(),
+  /** Quieter second line under the headline in the report hero. */
+  subhead: z.string().optional(),
   shortHeadline: z.string(),
   location: z.string(),
   email: z.email(),
   profiles: z.array(z.strictObject({ network: z.string(), url: Url })),
   /** Root-relative in JSON; always resolved through withBase() on output. */
   photo: z.string().startsWith('/'),
-  /** One line on job-seeking status and the kind of role he is open to. */
 });
 
 export const Pillar = z.strictObject({
