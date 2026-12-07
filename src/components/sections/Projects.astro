@@ -13,7 +13,8 @@ const { locale, resume } = Astro.props;
 const ui = t(locale);
 const rest = resume.projects.slice(1);
 const main = rest.filter((p) => !p.early).sort((a, b) => Number(b.featured) - Number(a.featured));
-const early = rest.filter((p) => p.early);
+// School-era projects are listed collapsed, like the report edition does.
+const early = [...rest.filter((p) => p.early), ...resume.school];
 ---
 
 <section id="projects" aria-labelledby="projects-title" class="shell py-24 md:py-32">
@@ -44,17 +45,19 @@ const early = rest.filter((p) => p.early);
     ))}
   </div>
 
-  <details class="mt-8">
-    <summary class="cursor-pointer py-3 font-medium">{`${ui.projects.early} (${early.length})`}</summary>
-    <dl class="mt-2 grid gap-x-10 gap-y-4 md:grid-cols-2">
-      {early.map((p) => (
-        <div>
-          <dt class="font-medium">{p.name}</dt>
-          <dd class="text-sm text-muted">
-            <Ph text={p.description} locale={locale} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </details>
+  {early.length > 0 && (
+    <details class="mt-8">
+      <summary class="cursor-pointer py-3 font-medium">{`${ui.report.school} (${early.length})`}</summary>
+      <dl class="mt-2 grid gap-x-10 gap-y-4 md:grid-cols-2">
+        {early.map((p) => (
+          <div>
+            <dt class="font-medium">{p.name}</dt>
+            <dd class="text-sm text-muted">
+              <Ph text={p.description} locale={locale} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  )}
 </section>

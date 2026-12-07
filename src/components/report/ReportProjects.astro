@@ -4,7 +4,7 @@ import HourlyChart from '~/components/ui/HourlyChart.astro';
 import HBarChart from '~/components/ui/HBarChart.astro';
 import { resolvePhoto } from '~/lib/photo';
 import { countryName, formatNumber, formatPercent } from '~/lib/format';
-import { t, type Locale } from '~/lib/i18n';
+import { HTML_LANG, t, type Locale } from '~/lib/i18n';
 import { getTraffic, trafficLabel } from '~/lib/resume';
 import type { Resume } from '~/lib/schema';
 
@@ -22,7 +22,15 @@ const source = traffic.bySource[0]!;
 const share = resolvePhoto('songs-share.jpg');
 const google = resolvePhoto('google-result.png');
 const fromX = traffic.bySource.find(([s]) => s.startsWith('X'));
-const fromGoogle = traffic.bySource.find(([s]) => s === 'Google');
+const xPosts = traffic.xPosts;
+const day = (iso: string, year: boolean) =>
+  new Intl.DateTimeFormat(HTML_LANG[locale], {
+    ...(year ? { year: 'numeric' } : {}),
+    month: 'numeric',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(iso));
+const school = resume.school.map((p) => ({ ...p, imgs: p.images.map((i) => resolvePhoto(i)) }));
 const facts = [
   { value: formatNumber(total, locale), label: r.visitsIn(trafficLabel(traffic.period, locale)) },
   { value: formatNumber(traffic.publicStats.submissions, locale), label: r.submissions },
@@ -102,18 +110,39 @@ const others = resume.projects.slice(1);
             formats={['avif', 'webp']}
             widths={[760]}
             sizes="(min-width: 900px) 34rem, 100vw"
-            alt={r.googleCaption(null)}
+            alt={r.googleCaption()}
             loading="lazy"
           />
-          <figcaption>{r.googleCaption(fromGoogle ? formatNumber(fromGoogle[1], locale) : null)}</figcaption>
+          <figcaption>{r.googleCaption()}</figcaption>
         </figure>
         {fromX && (
           <div class="border-t border-line pt-3">
             <p class="text-sm text-muted">{r.xTitle}</p>
-            <p class="mt-2 text-2xl font-semibold" lang="ja">
-              {traffic.hashtag}
-            </p>
+            {xPosts ? (
+              <>
+                <p class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="text-3xl font-semibold text-signal tabular-nums">
+                    {formatNumber(xPosts.total, locale)}
+                  </span>
+                  <span class="text-muted">{r.xPosts(xPosts.days)}</span>
+                </p>
+                <p class="mt-1 text-sm">
+                  {r.xPeak(formatNumber(xPosts.peak, locale), day(xPosts.peakDate, false))}
+                </p>
+              </>
+            ) : (
+              <p class="mt-2 text-2xl font-semibold" lang="ja">
+                {traffic.hashtag}
+              </p>
+            )}
             <p class="mt-3 max-w-[30em]">{r.xBody(formatPercent(fromX[1], total, locale))}</p>
+            {xPosts && (
+              <p class="mt-3 text-xs text-muted">
+                <a class="r-link" href={xPosts.url} target="_blank" rel="noopener">
+                  {r.xSource(xPosts.source, day(xPosts.asOf, true))}
+                </a>
+              </p>
+            )}
             <a class="r-link mt-4 inline-block" href={traffic.hashtagUrl} target="_blank" rel="noopener">
               {r.xLink} ↗
             </a>
@@ -148,6 +177,60 @@ const others = resume.projects.slice(1);
           </li>
         ))}
       </ul>
+
+      {school.length > 0 && (
+        <details class="r-school mt-16 border-t border-line pt-6">
+          <summary class="cursor-pointer text-lg font-semibold">
+            {r.school}
+            <span class="ml-2 font-normal text-muted tabular-nums">({school.length})</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">{r.schoolNote}</p>
+          <ul class="mt-8 grid gap-x-10 gap-y-12 md:grid-cols-2">
+            {school.map((p) => (
+              <li>
+                <div class="grid grid-cols-2 gap-2">
+                  {p.imgs.map((img) => (
+                    <a
+                      href={img.src}
+                      target="_blank"
+                      rel="noopener"
+                      title={r.openFull}
+                      class:list={[
+                        'block overflow-hidden rounded-sm border border-line bg-surface',
+                        { 'col-span-2': p.imgs.length === 1 },
+                      ]}
+                    >
+                      <Picture
+                        src={img}
+                        formats={['avif', 'webp']}
+                        widths={[400, 800]}
+                        sizes={
+                          p.imgs.length === 1
+                            ? '(min-width: 900px) 28rem, 100vw'
+                            : '(min-width: 900px) 14rem, 50vw'
+                        }
+                        alt={p.name}
+                        loading="lazy"
+                        class="aspect-video h-auto w-full object-cover object-top"
+                      />
+                    </a>
+                  ))}
+                </div>
+                <h4 class="mt-4 text-base">{p.name}</h4>
+                <p class="mt-1 text-sm">{p.description}</p>
+                <p class="mt-2 text-xs text-muted">{p.tags.join(' · ')}</p>
+                <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {p.links.map((l) => (
+                    <a class="r-link" href={l.url} target="_blank" rel="noopener">
+                      {`${l.name} ↗`}
+                    </a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   </div>
 </section>

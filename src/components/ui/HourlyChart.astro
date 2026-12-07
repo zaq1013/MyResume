@@ -45,6 +45,16 @@ const peakText = ui.peak(formatNumber(max, locale), peakTime);
     <path d={line} fill="none" stroke="var(--c-signal)" stroke-width="2" stroke-linejoin="round" />
     <line x1="0" x2={W} y1={H - 0.5} y2={H - 0.5} stroke="var(--c-line)" />
     <rect x={x(peak) - 4} y={y(max) - 4} width="8" height="8" fill="var(--c-gold)" />
+    <text
+      x={x(peak) + (peak > v.length * 0.8 ? -10 : 10)}
+      y={y(max) + 4}
+      text-anchor={peak > v.length * 0.8 ? 'end' : 'start'}
+      class="font-mono"
+      font-size="13"
+      fill="var(--c-text)"
+    >
+      {formatNumber(max, locale)}
+    </text>
   </svg>
   <div class="relative h-5 font-mono text-xs text-muted" aria-hidden="true">
     {days.map((i) => (

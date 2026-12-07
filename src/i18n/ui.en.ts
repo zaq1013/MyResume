@@ -93,6 +93,7 @@ const ui = {
     classic: 'Classic',
     report: 'Report',
     facts: {
+      interests: 'Interested in',
       location: 'Based in',
       now: 'Now at',
       languages: 'Languages',
@@ -127,10 +128,16 @@ const ui = {
       untouched: 'Original data untouched',
     },
     spread: 'How people found it',
-    googleCaption: (n: string | null) =>
-      `Searching the site name on Google.${n ? ` ${n} visits came from Google search.` : ''}`,
+    googleCaption: () =>
+      'The name itself became a search term: Google lists the site first for 学マス曲16選.',
     xTitle: 'Shared on X',
     xBody: (pct: string) => `Users post their ranking images with the hashtag. ${pct} of visits came from X.`,
+    xPosts: (days: number) => `posts with the hashtag on X in ${days} days`,
+    xPeak: (n: string, date: string) => `${n} of them on launch day (${date})`,
+    xSource: (src: string, asOf: string) => `Source: ${src}, as of ${asOf}`,
+    school: 'School projects',
+    schoolNote: 'Small projects and reports from university, kept as a learning record.',
+    visitSite: 'Visit the site',
     xLink: 'See the posts on X',
     updated: 'Updated',
   },

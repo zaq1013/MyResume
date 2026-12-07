@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { formatRange } from '~/lib/format';
+import { resolvePhoto } from '~/lib/photo';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
 
@@ -21,9 +23,22 @@ const sep = locale === 'en' ? ', ' : '、';
           <h3 class="text-sm font-normal text-muted">{ui.education}</h3>
           {resume.education.map((e) => (
             <div class="mt-3">
-              <p class="text-lg font-semibold">{e.institution}</p>
-              <p>{e.area}</p>
-              <p class="text-sm text-muted tabular-nums">{formatRange(e.start, e.end, locale, '')}</p>
+              <div class="flex items-center gap-4">
+                {e.logo && (
+                  <Image
+                    src={resolvePhoto(e.logo)}
+                    alt=""
+                    width={56}
+                    height={56}
+                    class="size-14 shrink-0 rounded-full bg-white p-0.5"
+                  />
+                )}
+                <div>
+                  <p class="text-lg font-semibold">{e.institution}</p>
+                  <p>{e.area}</p>
+                  <p class="text-sm text-muted tabular-nums">{formatRange(e.start, e.end, locale, '')}</p>
+                </div>
+              </div>
               <ul class="r-list mt-3 text-sm">
                 {e.highlights.map((h) => (
                   <li>{h}</li>

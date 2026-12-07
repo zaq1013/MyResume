@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "en",
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "note": "Single source of truth. Strings containing [ ] are unfilled metrics: render them visibly as placeholders in dev; scripts/check-todo fails the production build while any remain."
   },
   "basics": {
@@ -9,6 +9,7 @@
     "title": "Software Engineer · Systems & automation",
     "headline": "Turn tedious processes into systems. Hand repetitive work to automation.",
     "subhead": "Make tools people actually use, and give the hours back to them.",
+    "interests": ["Systems planning", "Software engineering", "Programming", "Data analysis"],
     "shortHeadline": "Software Engineer, Design Platform & Automation (Digital CAD Team) @ Silicon Motion · Systems, automation, full-stack web",
     "location": "Keelung / Taipei, Taiwan",
     "email": "zaq6128@gmail.com",
@@ -64,6 +65,7 @@
       "location": "New Taipei City, Taiwan",
       "start": "2024-10",
       "end": null,
+      "logo": "siliconmotion.svg",
       "groups": [
         {
           "title": "Platform development (full-stack)",
@@ -117,6 +119,7 @@
       "location": "New Taipei City, Taiwan",
       "start": "2023-06",
       "end": "2024-09",
+      "logo": "pailung.png",
       "groups": [
         {
           "title": null,
@@ -212,6 +215,15 @@
             40, 160, 80, 170, 140, 280, 170, 140, 170, 140, 130, 170
           ]
         },
+        "xPosts": {
+          "total": 1784,
+          "peak": 672,
+          "peakDate": "2026-11-09",
+          "days": 30,
+          "asOf": "2026-12-07",
+          "source": "Yahoo! JAPAN リアルタイム検索",
+          "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
+        },
         "publicStats": {
           "url": "https://gakumas-songrank.pages.dev/stats",
           "submissions": 26726,
@@ -225,20 +237,6 @@
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript with two layouts: this report layout and a classic one with a custom WebGL shader. Three languages, CI with Playwright and Lighthouse.",
       "tags": ["Astro", "OGL", "GSAP", "CI"]
-    },
-    {
-      "name": "Stock analyzer",
-      "featured": false,
-      "early": true,
-      "description": "Early project: stock data analysis and visualization in Python.",
-      "tags": ["Python", "pandas"]
-    },
-    {
-      "name": "Baseball player database",
-      "featured": false,
-      "early": true,
-      "description": "Early project: player statistics database with a web front end.",
-      "tags": ["SQL", "Web"]
     }
   ],
   "skills": [
@@ -272,6 +270,7 @@
   "education": [
     {
       "institution": "National Taiwan University",
+      "logo": "ntu.png",
       "area": "B.A., Library and Information Science",
       "start": "2019-09",
       "end": "2023-06",
@@ -588,6 +587,58 @@
         "value": "15–30 min",
         "label": "saved each time an engineer looks for the right IP version"
       }
+    },
+    {
+      "id": "pailung-web",
+      "context": "Pai Lung Machinery · 2023–2024",
+      "title": "Corporate website rebuild",
+      "url": "https://www.pailung.com.tw/",
+      "summary": "I rebuilt the company’s public website from front end to back end and added a CMS so each department can update its own pages. Google Analytics shows what visitors look at, so product pages can be tuned from real data.",
+      "metric": {
+        "value": "+20%",
+        "label": "click-through on the redesigned sections"
+      },
+      "points": [
+        "Reworked page layouts and navigation",
+        "A CMS lets departments edit their own content",
+        "Google Analytics on every page shows which products draw attention"
+      ],
+      "before": "Site content changes had to go through engineering",
+      "after": "Departments update their own pages, and traffic data shows what visitors look at",
+      "figures": [
+        {
+          "image": "pailung-home.png",
+          "caption": "pailung.com.tw home page (captured December 2026)",
+          "masked": false
+        },
+        {
+          "image": "pailung-resource.png",
+          "caption": "The Resource section, where news and articles are published",
+          "masked": false
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dept",
+          "label": "Departments",
+          "desc": "Edit their pages in the CMS"
+        },
+        {
+          "id": "site",
+          "label": "Website",
+          "desc": "Updates without code changes"
+        },
+        {
+          "id": "ga",
+          "label": "Analytics",
+          "desc": "Shows what visitors look at"
+        }
+      ],
+      "edges": [
+        ["dept", "site"],
+        ["site", "ga"]
+      ],
+      "feedback": [["ga", "dept"]]
     }
   ],
   "glossary": [
@@ -616,6 +667,84 @@
     {
       "term": "cell library",
       "note": "The set of basic circuit building blocks used in chip design, delivered by vendors in batches and versions."
+    }
+  ],
+  "school": [
+    {
+      "name": "Deadline Manager",
+      "description": "A Discord bot that tracks a project team’s deadlines: members set and complete tasks with slash commands, and the bot prints a table and Gantt chart of who did what. A semifinal entry in the Coding101 contest.",
+      "tags": ["Python", "Discord bot"],
+      "images": ["deadline-manager.png"],
+      "links": [
+        {
+          "name": "Contest video",
+          "url": "https://www.youtube.com/watch?v=gC13vb3KaMc"
+        },
+        {
+          "name": "Demo video",
+          "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        }
+      ]
+    },
+    {
+      "name": "COVID-19 tracker",
+      "description": "Scrapes WHO data with Selenium, cleans it with pandas and shows it in an interactive Dash dashboard: a world map, totals by country, daily trends and a page for each country.",
+      "tags": ["Python", "Selenium", "pandas", "Dash"],
+      "images": ["covid-world.png", "covid-country.png"],
+      "links": [
+        {
+          "name": "Video",
+          "url": "https://www.youtube.com/watch?v=IsDorMsDzik"
+        }
+      ]
+    },
+    {
+      "name": "Lost-cat website",
+      "description": "A website for lost cats: owners fill in a form and the cat appears on a bulletin board, next to tips on how to search.",
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "images": ["lost-cats-board.png", "lost-cats-tips.png"],
+      "links": [
+        {
+          "name": "Website",
+          "url": "https://zaq1013.github.io/lightupyourcat/"
+        }
+      ]
+    },
+    {
+      "name": "Baseball player database",
+      "description": "A MySQL database of teams, players, games and sponsors, with an ER diagram and the queries to use it. Final project for a database course.",
+      "tags": ["MySQL", "ER modelling"],
+      "images": ["baseball-er.png"],
+      "links": [
+        {
+          "name": "Video",
+          "url": "https://www.youtube.com/watch?v=JS4AWssCBjw"
+        }
+      ]
+    },
+    {
+      "name": "Digital divide among older adults",
+      "description": "How people over 65 in Taiwan use devices and the internet, by region, education and household size. Data prepared in Python and Excel, charts made in Tableau.",
+      "tags": ["Python", "Excel", "Tableau"],
+      "images": ["viz-devices.png", "viz-map.png"],
+      "links": [
+        {
+          "name": "Video",
+          "url": "https://www.youtube.com/watch?v=O7ZV4yqIe2U"
+        }
+      ]
+    },
+    {
+      "name": "Stock analyzer",
+      "description": "Scrapes data for each stock, cleans it with pandas and scores it with three valuation rules (P/E, dividend yield, price-to-book), then combines them into one recommendation score.",
+      "tags": ["Python", "Selenium", "pandas"],
+      "images": ["stock-analyzer.png"],
+      "links": [
+        {
+          "name": "Video",
+          "url": "https://www.youtube.com/watch?v=v7DD3IM_UtI"
+        }
+      ]
     }
   ]
 }

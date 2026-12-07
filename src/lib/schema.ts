@@ -14,6 +14,8 @@ export const Basics = z.strictObject({
   headline: z.string(),
   /** Quieter second line under the headline in the report hero. */
   subhead: z.string().optional(),
+  /** Fields of work he is interested in (not a job-seeking line). */
+  interests: z.array(z.string()).optional(),
   shortHeadline: z.string(),
   location: z.string(),
   email: z.email(),
@@ -46,6 +48,8 @@ export const Work = z.strictObject({
   start: YearMonth,
   end: YearMonth.nullable(),
   hideOnSite: z.boolean().optional(),
+  /** File name in src/assets/logos. */
+  logo: z.string().optional(),
   groups: z.array(WorkGroup).min(1),
   tags: z.array(z.string()),
   /** `anchor`: text inside a highlight that becomes the link; without it the link sits by the company name. */
@@ -72,7 +76,20 @@ export const Case = z
     before: z.string(),
     after: z.string(),
     /** Sanitized screenshots in src/assets/images. */
-    figures: z.array(z.strictObject({ image: z.string(), caption: z.string() })).optional(),
+    figures: z
+      .array(
+        z.strictObject({
+          image: z.string(),
+          caption: z.string(),
+          /** False for public pages that needed no masking. */
+          masked: z.boolean().optional(),
+        }),
+      )
+      .optional(),
+    /** Employer and years, when the case is not from the current job. */
+    context: z.string().optional(),
+    /** Public page of the result, if any. */
+    url: Url.optional(),
     /** A plain-text directory sketch, shown in monospace. */
     tree: z.array(z.string()).optional(),
     /** One headline number for the case. */
@@ -104,6 +121,18 @@ export const Traffic = z.strictObject({
     start: z.iso.datetime({ offset: true }),
     visits: z.array(z.number().int().nonnegative()).min(2),
   }),
+  /** Posts with the hashtag on X, read from a public search tool. */
+  xPosts: z
+    .strictObject({
+      total: z.number().int().positive(),
+      peak: z.number().int().positive(),
+      peakDate: z.iso.date(),
+      days: z.number().int().positive(),
+      asOf: z.iso.date(),
+      source: z.string(),
+      url: Url,
+    })
+    .optional(),
   /** Publicly checkable: the site's own stats page. */
   publicStats: z.strictObject({ url: Url, submissions: z.number().int(), asOf: z.iso.date() }),
 });
@@ -121,6 +150,16 @@ export const Project = z.strictObject({
   traffic: Traffic.optional(),
 });
 
+/** A small school-era project, listed collapsed as a learning record. */
+export const SchoolProject = z.strictObject({
+  name: z.string(),
+  description: z.string(),
+  tags: z.array(z.string()),
+  /** File names in src/assets/school. */
+  images: z.array(z.string()).max(2),
+  links: z.array(ProjectLink),
+});
+
 export const SkillGroup = z.strictObject({
   category: z.string(),
   items: z.array(z.string()).min(1),
@@ -128,6 +167,8 @@ export const SkillGroup = z.strictObject({
 
 export const Education = z.strictObject({
   institution: z.string(),
+  /** File name in src/assets/logos. */
+  logo: z.string().optional(),
   area: z.string(),
   start: YearMonth,
   end: YearMonth,
@@ -173,6 +214,7 @@ export const Resume = z.strictObject({
   languages: z.array(Language),
   certificates: z.array(Certificate),
   glossary: z.array(GlossaryEntry).default([]),
+  school: z.array(SchoolProject).default([]),
 });
 
 export type Resume = z.infer<typeof Resume>;

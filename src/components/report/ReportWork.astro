@@ -31,6 +31,7 @@ const cases = resume.cases.map((c) => ({
           class="mt-14 border-t border-line pt-10 first-of-type:mt-10"
           aria-labelledby={`case-${c.id}`}
         >
+          {c.context && <p class="mb-2 text-sm text-muted">{c.context}</p>}
           <h3 id={`case-${c.id}`} class="text-xl md:text-2xl">
             {c.title}
           </h3>
@@ -67,11 +68,19 @@ const cases = resume.cases.map((c) => ({
                   <figcaption>
                     <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
                     {f.caption}
-                    <span class="mt-0.5 block">{ui.report.masked}</span>
+                    {f.masked !== false && <span class="mt-0.5 block">{ui.report.masked}</span>}
                   </figcaption>
                 </figure>
               ))}
             </div>
+          )}
+
+          {c.url && (
+            <p class="mt-4">
+              <a class="r-link" href={c.url} target="_blank" rel="noopener">
+                {`${ui.report.visitSite} ↗`}
+              </a>
+            </p>
           )}
 
           {c.tree && (

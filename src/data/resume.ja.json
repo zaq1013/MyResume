@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "ja",
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "note": "resume.en.json を Claude が翻訳したもの。公開前にネイティブチェックが必要。",
     "needsReview": true
   },
@@ -10,6 +10,7 @@
     "title": "ソフトウェアエンジニア・システム開発と自動化",
     "headline": "煩雑な手順を仕組みに変え、繰り返しの作業は自動化に任せる。",
     "subhead": "現場で本当に使われるツールをつくり、時間を使う人に返す。",
+    "interests": ["システム企画", "ソフトウェア開発", "プログラミング", "データ分析"],
     "shortHeadline": "Silicon Motion ソフトウェアエンジニア（Design Platform & Automation／Digital CAD Team）｜システム開発 × 業務自動化 × フルスタック Web",
     "location": "台湾 基隆／台北",
     "email": "zaq6128@gmail.com",
@@ -65,6 +66,7 @@
       "location": "台湾 新北市",
       "start": "2024-10",
       "end": null,
+      "logo": "siliconmotion.svg",
       "groups": [
         {
           "title": "プラットフォーム開発（フルスタック）",
@@ -116,6 +118,7 @@
       "location": "台湾 新北市",
       "start": "2023-06",
       "end": "2024-09",
+      "logo": "pailung.png",
       "groups": [
         {
           "title": null,
@@ -210,6 +213,15 @@
             40, 160, 80, 170, 140, 280, 170, 140, 170, 140, 130, 170
           ]
         },
+        "xPosts": {
+          "total": 1784,
+          "peak": 672,
+          "peakDate": "2026-11-09",
+          "days": 30,
+          "asOf": "2026-12-07",
+          "source": "Yahoo! JAPAN リアルタイム検索",
+          "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
+        },
         "publicStats": {
           "url": "https://gakumas-songrank.pages.dev/stats",
           "submissions": 26726,
@@ -223,20 +235,6 @@
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript。このレポート版と、自作の WebGL シェーダーを使ったクラシック版の 2 つのレイアウト。3 言語対応、Playwright と Lighthouse による CI。",
       "tags": ["Astro", "OGL", "GSAP", "CI"]
-    },
-    {
-      "name": "株式分析ツール",
-      "featured": false,
-      "early": true,
-      "description": "初期の作品：Python による株価データの分析と可視化。",
-      "tags": ["Python", "pandas"]
-    },
-    {
-      "name": "野球選手データベース",
-      "featured": false,
-      "early": true,
-      "description": "初期の作品：Web フロントエンドつきの選手成績データベース。",
-      "tags": ["SQL", "Web"]
     }
   ],
   "skills": [
@@ -270,6 +268,7 @@
   "education": [
     {
       "institution": "国立台湾大学",
+      "logo": "ntu.png",
       "area": "図書資訊学系 学士",
       "start": "2019-09",
       "end": "2023-06",
@@ -586,6 +585,58 @@
         "value": "15–30 min",
         "label": "設計者が正しい IP とバージョンを探す時間の短縮"
       }
+    },
+    {
+      "id": "pailung-web",
+      "context": "佰龍機械（Pai Lung）· 2023–2024",
+      "title": "コーポレートサイトのリニューアル",
+      "url": "https://www.pailung.com.tw/",
+      "summary": "会社の公式サイトをフロントエンドからバックエンドまで作り直し、各部署が自分でページを更新できる CMS を加えました。Google Analytics で閲覧状況を把握し、実データをもとに製品ページを改善できるようにしました。",
+      "metric": {
+        "value": "+20%",
+        "label": "リニューアルした区画のクリック率"
+      },
+      "points": [
+        "ページのレイアウトとナビゲーションを再設計",
+        "CMS で各部署が自分でコンテンツを編集",
+        "全ページに Google Analytics を導入し、注目される製品を把握"
+      ],
+      "before": "サイトの更新は毎回エンジニア経由だった",
+      "after": "各部署が自分でページを更新し、アクセスデータで訪問者の関心がわかる",
+      "figures": [
+        {
+          "image": "pailung-home.png",
+          "caption": "pailung.com.tw のトップページ（2026 年 12 月取得）",
+          "masked": false
+        },
+        {
+          "image": "pailung-resource.png",
+          "caption": "ニュースや記事を掲載する Resource ページ",
+          "masked": false
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dept",
+          "label": "各部署",
+          "desc": "CMS でページを編集"
+        },
+        {
+          "id": "site",
+          "label": "公式サイト",
+          "desc": "コード変更なしで更新"
+        },
+        {
+          "id": "ga",
+          "label": "アクセス解析",
+          "desc": "訪問者の関心がわかる"
+        }
+      ],
+      "edges": [
+        ["dept", "site"],
+        ["site", "ga"]
+      ],
+      "feedback": [["ga", "dept"]]
     }
   ],
   "glossary": [
@@ -614,6 +665,84 @@
     {
       "term": "セルライブラリ",
       "note": "チップ設計で使う基本回路ブロックの集まり。ベンダーから複数回・複数バージョンで納品される。"
+    }
+  ],
+  "school": [
+    {
+      "name": "Deadline Manager",
+      "description": "プロジェクトチームの締め切りを管理する Discord bot。メンバーがコマンドでタスクを登録・完了すると、分担表とガントチャートを出力します。Coding101 コンテストの準決勝進出作品。",
+      "tags": ["Python", "Discord bot"],
+      "images": ["deadline-manager.png"],
+      "links": [
+        {
+          "name": "コンテスト紹介動画",
+          "url": "https://www.youtube.com/watch?v=gC13vb3KaMc"
+        },
+        {
+          "name": "デモ動画",
+          "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        }
+      ]
+    },
+    {
+      "name": "COVID-19 トラッカー",
+      "description": "Selenium で WHO のデータを収集し、pandas で整理して Dash のダッシュボードに表示。世界地図、国別の累計、日ごとの推移、国ごとのページがあります。",
+      "tags": ["Python", "Selenium", "pandas", "Dash"],
+      "images": ["covid-world.png", "covid-country.png"],
+      "links": [
+        {
+          "name": "動画",
+          "url": "https://www.youtube.com/watch?v=IsDorMsDzik"
+        }
+      ]
+    },
+    {
+      "name": "迷子猫の掲示板サイト",
+      "description": "迷子の猫を探すためのサイト。飼い主がフォームに入力すると掲示板に掲載され、探し方のヒントもまとめています。",
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "images": ["lost-cats-board.png", "lost-cats-tips.png"],
+      "links": [
+        {
+          "name": "サイト",
+          "url": "https://zaq1013.github.io/lightupyourcat/"
+        }
+      ]
+    },
+    {
+      "name": "野球選手データベース",
+      "description": "チーム、選手、試合、スポンサーを扱う MySQL のデータベース。ER 図と検索用のクエリ付き。データベースの授業の期末課題です。",
+      "tags": ["MySQL", "ER モデル"],
+      "images": ["baseball-er.png"],
+      "links": [
+        {
+          "name": "動画",
+          "url": "https://www.youtube.com/watch?v=JS4AWssCBjw"
+        }
+      ]
+    },
+    {
+      "name": "高齢者のデジタルデバイド分析",
+      "description": "台湾の 65 歳以上の方の機器・インターネット利用を、地域・学歴・世帯人数で比較。Python と Excel でデータを整え、Tableau で可視化しました。",
+      "tags": ["Python", "Excel", "Tableau"],
+      "images": ["viz-devices.png", "viz-map.png"],
+      "links": [
+        {
+          "name": "動画",
+          "url": "https://www.youtube.com/watch?v=O7ZV4yqIe2U"
+        }
+      ]
+    },
+    {
+      "name": "株式分析ツール",
+      "description": "銘柄ごとのデータを収集して pandas で整理し、PER・平均配当・PBR の 3 つの方法で評価して総合推奨度を算出します。",
+      "tags": ["Python", "Selenium", "pandas"],
+      "images": ["stock-analyzer.png"],
+      "links": [
+        {
+          "name": "動画",
+          "url": "https://www.youtube.com/watch?v=v7DD3IM_UtI"
+        }
+      ]
     }
   ]
 }

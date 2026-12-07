@@ -77,6 +77,12 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
           <dt class="text-muted">{ui.report.facts.experience}</dt>
           <dd>{ui.report.facts.years(years)}</dd>
         </div>
+        {basics.interests && (
+          <div>
+            <dt class="text-muted">{ui.report.facts.interests}</dt>
+            <dd>{basics.interests.join(locale === 'en' ? ', ' : '、')}</dd>
+          </div>
+        )}
         <div>
           <dt class="text-muted">{ui.report.facts.location}</dt>
           <dd>{basics.location}</dd>

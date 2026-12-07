@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "zh-TW",
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "note": "與 resume.en.json 結構相同。含 [ ] 的字串是尚未填入的數字。"
   },
   "basics": {
@@ -9,6 +9,7 @@
     "title": "軟體工程師・系統開發與自動化",
     "headline": "把繁瑣的流程做成系統，把重複的工作交給自動化。",
     "subhead": "做出大家真的會用的工具，把時間還給使用者。",
+    "interests": ["系統規劃", "軟體工程", "程式設計", "數據分析"],
     "shortHeadline": "慧榮科技軟體工程師（Design Platform & Automation／Digital CAD Team）｜系統開發 × 流程自動化 × 全端網站",
     "location": "台灣 基隆／台北",
     "email": "zaq6128@gmail.com",
@@ -64,6 +65,7 @@
       "location": "新北市新店區",
       "start": "2024-10",
       "end": null,
+      "logo": "siliconmotion.svg",
       "groups": [
         {
           "title": "平台開發（全端）",
@@ -115,6 +117,7 @@
       "location": "新北市瑞芳區",
       "start": "2023-06",
       "end": "2024-09",
+      "logo": "pailung.png",
       "groups": [
         {
           "title": null,
@@ -208,6 +211,15 @@
             40, 160, 80, 170, 140, 280, 170, 140, 170, 140, 130, 170
           ]
         },
+        "xPosts": {
+          "total": 1784,
+          "peak": 672,
+          "peakDate": "2026-11-09",
+          "days": 30,
+          "asOf": "2026-12-07",
+          "source": "Yahoo! JAPAN リアルタイム検索",
+          "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
+        },
         "publicStats": {
           "url": "https://gakumas-songrank.pages.dev/stats",
           "submissions": 26726,
@@ -221,20 +233,6 @@
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript，兩種版型：目前的報告版，以及含自寫 WebGL 動畫的經典版。中英日三語，並以 Playwright 與 Lighthouse 建立 CI。",
       "tags": ["Astro", "OGL", "GSAP", "CI"]
-    },
-    {
-      "name": "股票分析器",
-      "featured": false,
-      "early": true,
-      "description": "早期作品：以 Python 做股票資料分析與視覺化。",
-      "tags": ["Python", "pandas"]
-    },
-    {
-      "name": "棒球球員數據庫",
-      "featured": false,
-      "early": true,
-      "description": "早期作品：球員數據資料庫與網頁前端。",
-      "tags": ["SQL", "Web"]
     }
   ],
   "skills": [
@@ -268,6 +266,7 @@
   "education": [
     {
       "institution": "國立臺灣大學",
+      "logo": "ntu.png",
       "area": "圖書資訊學系 學士",
       "start": "2019-09",
       "end": "2023-06",
@@ -584,6 +583,58 @@
         "value": "15–30 min",
         "label": "RD 每次尋找正確 IP 與版本省下的時間"
       }
+    },
+    {
+      "id": "pailung-web",
+      "context": "佰龍機械 · 2023–2024",
+      "title": "企業官網改版",
+      "url": "https://www.pailung.com.tw/",
+      "summary": "我從前端到後端重建了公司官網，並加上內容管理系統，讓各部門自己更新負責的頁面。網站接上 Google Analytics，可以依實際瀏覽數據調整產品頁。",
+      "metric": {
+        "value": "+20%",
+        "label": "改版區塊的點擊率提升"
+      },
+      "points": [
+        "重新設計頁面版型與導覽",
+        "內容管理系統讓各部門自行編輯內容",
+        "每頁接上 Google Analytics，看出哪些產品最受關注"
+      ],
+      "before": "網站內容要改，都得透過工程人員",
+      "after": "各部門自己更新頁面，也能從流量數據看出訪客關注什麼",
+      "figures": [
+        {
+          "image": "pailung-home.png",
+          "caption": "pailung.com.tw 首頁（2026 年 12 月擷取）",
+          "masked": false
+        },
+        {
+          "image": "pailung-resource.png",
+          "caption": "發布新聞與文章的 Resource 專區",
+          "masked": false
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dept",
+          "label": "各部門",
+          "desc": "在內容管理系統編輯頁面"
+        },
+        {
+          "id": "site",
+          "label": "官網",
+          "desc": "不用改程式就能更新"
+        },
+        {
+          "id": "ga",
+          "label": "流量分析",
+          "desc": "看出訪客關注什麼"
+        }
+      ],
+      "edges": [
+        ["dept", "site"],
+        ["site", "ga"]
+      ],
+      "feedback": [["ga", "dept"]]
     }
   ],
   "glossary": [
@@ -612,6 +663,84 @@
     {
       "term": "元件庫",
       "note": "晶片設計使用的基本電路元件集合，由廠商分批交付，每批都有多個版本。"
+    }
+  ],
+  "school": [
+    {
+      "name": "Deadline Manager",
+      "description": "管理專案小組 deadline 的 Discord bot：組員用指令設定、完成任務，bot 會印出分工表格與甘特圖。Coding101 競賽複賽作品。",
+      "tags": ["Python", "Discord bot"],
+      "images": ["deadline-manager.png"],
+      "links": [
+        {
+          "name": "競賽介紹影片",
+          "url": "https://www.youtube.com/watch?v=gC13vb3KaMc"
+        },
+        {
+          "name": "展示影片",
+          "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        }
+      ]
+    },
+    {
+      "name": "COVID-19 疫情追蹤器",
+      "description": "用 Selenium 爬取 WHO 資料、pandas 整理，做成可互動的 Dash 儀表板：世界地圖、各國累計、每日趨勢，還有各國的個別頁面。",
+      "tags": ["Python", "Selenium", "pandas", "Dash"],
+      "images": ["covid-world.png", "covid-country.png"],
+      "links": [
+        {
+          "name": "影片",
+          "url": "https://www.youtube.com/watch?v=IsDorMsDzik"
+        }
+      ]
+    },
+    {
+      "name": "走失貓協尋網站",
+      "description": "協尋走失貓咪的網站：飼主填寫表單後，貓咪資訊會出現在佈告欄上，另外整理了尋貓的步驟與建議。",
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "images": ["lost-cats-board.png", "lost-cats-tips.png"],
+      "links": [
+        {
+          "name": "網站",
+          "url": "https://zaq1013.github.io/lightupyourcat/"
+        }
+      ]
+    },
+    {
+      "name": "棒球球員數據資料庫",
+      "description": "用 MySQL 建立球隊、球員、比賽與贊助商的資料庫，附 ER 圖與查詢指令。資料庫課程期末專題。",
+      "tags": ["MySQL", "ER 模型"],
+      "images": ["baseball-er.png"],
+      "links": [
+        {
+          "name": "影片",
+          "url": "https://www.youtube.com/watch?v=JS4AWssCBjw"
+        }
+      ]
+    },
+    {
+      "name": "高齡者數位落差分析",
+      "description": "分析台灣 65 歲以上長者使用設備與網路的情形，依地區、教育程度、家庭人數比較。以 Python 和 Excel 整理資料，用 Tableau 視覺化。",
+      "tags": ["Python", "Excel", "Tableau"],
+      "images": ["viz-devices.png", "viz-map.png"],
+      "links": [
+        {
+          "name": "影片",
+          "url": "https://www.youtube.com/watch?v=O7ZV4yqIe2U"
+        }
+      ]
+    },
+    {
+      "name": "股票分析器",
+      "description": "爬取個股資料、用 pandas 整理，再以本益比、平均股利、股價淨值比三種方法評分，合成一個整體推薦度。",
+      "tags": ["Python", "Selenium", "pandas"],
+      "images": ["stock-analyzer.png"],
+      "links": [
+        {
+          "name": "影片",
+          "url": "https://www.youtube.com/watch?v=v7DD3IM_UtI"
+        }
+      ]
     }
   ]
 }

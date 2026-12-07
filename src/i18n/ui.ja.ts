@@ -95,6 +95,7 @@ const ui: typeof en = {
     classic: 'クラシック',
     report: 'レポート',
     facts: {
+      interests: '関心のある分野',
       location: '拠点',
       now: '現職',
       languages: '言語',
@@ -129,11 +130,17 @@ const ui: typeof en = {
       untouched: '元データは変更しない',
     },
     spread: '広がり方',
-    googleCaption: (n: string | null) =>
-      `Google でサイト名を検索した結果。${n ? `Google 検索からのアクセスは ${n} 件。` : ''}`,
+    googleCaption: () =>
+      'サイト名そのものが検索ワードに：Google で「学マス曲16選」と検索すると、このサイトが最初に表示されます。',
     xTitle: 'X でのシェア',
     xBody: (pct: string) =>
       `ユーザーがこのハッシュタグでランキング画像を投稿しています。アクセスの ${pct} が X から。`,
+    xPosts: (days: number) => `件の X 投稿にこのハッシュタグ（${days} 日間）`,
+    xPeak: (n: string, date: string) => `うち ${n} 件が公開当日（${date}）`,
+    xSource: (src: string, asOf: string) => `出典：${src}（${asOf} 時点）`,
+    school: '学生時代のプロジェクト',
+    schoolNote: '大学時代の小さなプロジェクトとレポート。学習の記録として残しています。',
+    visitSite: 'サイトを見る',
     xLink: 'X で投稿を見る',
     updated: '更新',
   },
