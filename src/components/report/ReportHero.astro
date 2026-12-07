@@ -16,8 +16,12 @@ const { basics } = resume;
 const current = resume.work[0]!;
 const photo = resolvePhoto(basics.photo);
 const years = totalYears(resume.work);
-/** Splits after clause punctuation so lines only break between clauses. */
-const clauses = (text: string) => text.split(/(?<=[，、。；,.;]\s?)/);
+/**
+ * Splits after clause punctuation so lines only break between clauses.
+ * Odd indexes hold the whitespace between clauses, kept outside the
+ * inline-block spans so it still renders.
+ */
+const clauses = (text: string) => text.split(/(?<=[，、。；,.;])(\s*)/);
 const languages = resume.languages.map((l) => l.language).join(locale === 'en' ? ', ' : '、');
 ---
 
@@ -29,15 +33,11 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
         {basics.name}
       </h1>
       <p class="mt-8 max-w-[32em] text-xl text-balance leading-normal md:text-2xl md:leading-snug">
-        {clauses(basics.headline).map((c) => (
-          <span class="inline-block">{c}</span>
-        ))}
+        {clauses(basics.headline).map((c, i) => (i % 2 ? c : <span class="inline-block">{c}</span>))}
       </p>
       {basics.subhead && (
         <p class="mt-3 max-w-[36em] text-muted md:text-lg">
-          {clauses(basics.subhead).map((c) => (
-            <span class="inline-block">{c}</span>
-          ))}
+          {clauses(basics.subhead).map((c, i) => (i % 2 ? c : <span class="inline-block">{c}</span>))}
         </p>
       )}
       <div class="mt-10 flex flex-wrap items-center gap-3">

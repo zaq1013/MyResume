@@ -228,3 +228,10 @@ test('layout links switch editions and keep the language', async ({ page }) => {
   await page.locator('footer a[href$="/zh/"]').click();
   await expect(page).toHaveURL(/zh\/$/);
 });
+
+test('hero text keeps the spaces between clauses', async ({ page }) => {
+  await page.goto('');
+  const hero = page.locator('#top');
+  await expect(hero).toContainText('into systems. Hand repetitive');
+  await expect(hero).toContainText('actually use, and give');
+});
