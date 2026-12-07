@@ -49,12 +49,12 @@
       "label": "位全公司使用者（CAD Web）"
     },
     {
-      "value": "30–60 min",
-      "label": "IP 版本核對，每次省下的時間"
+      "value": "15–60 min",
+      "label": "RD 每次查找或核對 IP 版本省下的時間"
     },
     {
-      "value": "15–30 min",
-      "label": "RD 每次尋找正確 IP 與版本省下的時間"
+      "value": "+20%",
+      "label": "我改版的企業官網，重新設計區塊的點擊率提升"
     }
   ],
   "work": [
@@ -65,7 +65,7 @@
       "location": "新北市新店區",
       "start": "2024-10",
       "end": null,
-      "logo": "siliconmotion.svg",
+      "logo": "siliconmotion.png",
       "groups": [
         {
           "title": "平台開發（全端）",
@@ -109,7 +109,8 @@
         "自動化",
         "Claude Code"
       ],
-      "industry": "IC 設計"
+      "industry": "IC 設計",
+      "ticker": "NASDAQ: SIMO"
     },
     {
       "company": "佰龍機械",
@@ -292,7 +293,7 @@
     {
       "language": "日文",
       "fluency": "接近商務等級",
-      "level": 3,
+      "level": 3.5,
       "note": "JLPT N1（2023）"
     }
   ],

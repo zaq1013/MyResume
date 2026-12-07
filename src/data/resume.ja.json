@@ -50,12 +50,12 @@
       "label": "名の全社ユーザー（CAD Web）"
     },
     {
-      "value": "30–60 min",
-      "label": "IP バージョン確認 1 回あたりの短縮時間"
+      "value": "15–60 min",
+      "label": "IP バージョンの確認・検索 1 回あたりの短縮時間"
     },
     {
-      "value": "15–30 min",
-      "label": "設計者が正しい IP とバージョンを探す時間の短縮"
+      "value": "+20%",
+      "label": "リニューアルしたコーポレートサイトのクリック率向上"
     }
   ],
   "work": [
@@ -66,7 +66,7 @@
       "location": "台湾 新北市",
       "start": "2024-10",
       "end": null,
-      "logo": "siliconmotion.svg",
+      "logo": "siliconmotion.png",
       "groups": [
         {
           "title": "プラットフォーム開発（フルスタック）",
@@ -110,7 +110,8 @@
         "自動化",
         "Claude Code"
       ],
-      "industry": "IC 設計"
+      "industry": "IC 設計",
+      "ticker": "NASDAQ: SIMO"
     },
     {
       "company": "Pai Lung Machinery",
@@ -294,7 +295,7 @@
     {
       "language": "日本語",
       "fluency": "ビジネスレベルに近い",
-      "level": 3,
+      "level": 3.5,
       "note": "JLPT N1（2023）"
     }
   ],

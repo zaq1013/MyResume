@@ -71,6 +71,11 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
           <dd>
             {current.company}
             {current.industry && <span class="text-muted">{` · ${current.industry}`}</span>}
+            {current.ticker && (
+              <span class="mt-1 block">
+                <span class="r-ticker">{current.ticker}</span>
+              </span>
+            )}
           </dd>
         </div>
         <div>
@@ -80,7 +85,14 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
         {basics.interests && (
           <div>
             <dt class="text-muted">{ui.report.facts.interests}</dt>
-            <dd>{basics.interests.join(locale === 'en' ? ', ' : '、')}</dd>
+            <dd>
+              {basics.interests.map((x, i) => (
+                <>
+                  {i > 0 && (locale === 'en' ? ', ' : '、')}
+                  <span class="whitespace-nowrap">{x}</span>
+                </>
+              ))}
+            </dd>
           </div>
         )}
         <div>

@@ -49,12 +49,12 @@
       "label": "users across the company on CAD Web"
     },
     {
-      "value": "30–60 min",
-      "label": "saved per IP version check"
+      "value": "15–60 min",
+      "label": "saved each time an engineer checks or looks up an IP version"
     },
     {
-      "value": "15–30 min",
-      "label": "saved each time an engineer looks for the right IP version"
+      "value": "+20%",
+      "label": "click-through on the redesigned sections of a corporate website I rebuilt"
     }
   ],
   "work": [
@@ -65,7 +65,7 @@
       "location": "New Taipei City, Taiwan",
       "start": "2024-10",
       "end": null,
-      "logo": "siliconmotion.svg",
+      "logo": "siliconmotion.png",
       "groups": [
         {
           "title": "Platform development (full-stack)",
@@ -111,7 +111,8 @@
         "Automation",
         "Claude Code"
       ],
-      "industry": "IC design"
+      "industry": "IC design",
+      "ticker": "NASDAQ: SIMO"
     },
     {
       "company": "Pai Lung Machinery",
@@ -296,7 +297,7 @@
     {
       "language": "Japanese",
       "fluency": "Near business level",
-      "level": 3,
+      "level": 3.5,
       "note": "JLPT N1 (2023)"
     }
   ],

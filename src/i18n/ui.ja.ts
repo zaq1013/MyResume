@@ -60,7 +60,7 @@ const ui: typeof en = {
   },
   contact: {
     heading: 'お気軽にどうぞ',
-    body: 'プログラムに任せたい手間のかかる作業や、お仕事のご相談など、お気軽にご連絡ください。',
+    body: '作品へのご質問や情報交換など、お気軽にメールでご連絡ください。',
     copyEmail: 'メールをコピー',
     copied: 'コピーしました',
     downloadPdf: 'PDF をダウンロード',

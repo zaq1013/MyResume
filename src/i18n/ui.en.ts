@@ -58,7 +58,7 @@ const ui = {
   },
   contact: {
     heading: "Let's talk",
-    body: "Have a tedious process you'd like handed to code, or a role to talk about? Get in touch.",
+    body: 'Questions about my work, or ideas to compare notes on? Email is the best way to reach me.',
     copyEmail: 'Copy email',
     copied: 'Copied!',
     downloadPdf: 'Download PDF',

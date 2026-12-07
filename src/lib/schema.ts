@@ -44,6 +44,8 @@ export const Work = z.strictObject({
   team: z.string().optional(),
   /** Plain-language industry of the company, e.g. "IC design". */
   industry: z.string().optional(),
+  /** Stock listing, e.g. "NASDAQ: SIMO", shown as a small badge. */
+  ticker: z.string().optional(),
   location: z.string(),
   start: YearMonth,
   end: YearMonth.nullable(),
@@ -178,8 +180,8 @@ export const Education = z.strictObject({
 export const Language = z.strictObject({
   language: z.string(),
   fluency: z.string(),
-  /** 1–5: basic … native. Drawn as a meter. */
-  level: z.number().int().min(1).max(5),
+  /** 1–5 in half steps: basic … native. Drawn as a meter. */
+  level: z.number().multipleOf(0.5).min(1).max(5),
   /** Supporting certificate, shown under the level. */
   note: z.string().optional(),
 });

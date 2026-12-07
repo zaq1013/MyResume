@@ -56,7 +56,7 @@ const ui: typeof en = {
   },
   contact: {
     heading: '聊聊吧',
-    body: '手上有繁瑣的流程想交給程式處理，或想聊聊工作機會，都歡迎來信。',
+    body: '對這些作品有興趣，或想交流想法，都歡迎來信。',
     copyEmail: '複製 Email',
     copied: '已複製！',
     downloadPdf: '下載 PDF',

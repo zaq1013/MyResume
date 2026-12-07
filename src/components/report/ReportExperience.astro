@@ -28,11 +28,6 @@ const sep = locale === 'en' ? ', ' : '、';
       {jobs.map((job) => (
         <li class="grid gap-x-10 gap-y-3 lg:grid-cols-[11.5rem_minmax(0,1fr)]">
           <div class="text-sm text-muted tabular-nums">
-            {job.logoImg && (
-              <div class="r-logo mb-4">
-                <Image src={job.logoImg} alt={job.en.company} height={56} class="h-7 w-auto" />
-              </div>
-            )}
             <p>{formatRange(job.start, job.end, locale, ui.experience.present)}</p>
             <p class="text-text" data-since={job.end ? undefined : job.start}>
               {duration(job.start, job.end, HTML_LANG[locale])}
@@ -40,27 +35,42 @@ const sep = locale === 'en' ? ', ' : '、';
             <p>{job.location}</p>
           </div>
           <div class="max-w-[46rem]">
-            <h3 class="text-xl">
-              {job.position}
-              {job.en.position !== job.position && (
-                <span class="ml-2 text-base font-normal text-muted" lang="en">
-                  {job.en.position}
-                </span>
+            <div class="flex items-start gap-4">
+              {job.logoImg && (
+                <Image
+                  src={job.logoImg}
+                  alt=""
+                  width={56}
+                  height={56}
+                  densities={[1, 2]}
+                  class="mt-1 size-12 shrink-0 rounded-md object-contain md:size-14"
+                />
               )}
-            </h3>
-            {job.team && (
-              <p class="mt-1 text-sm text-muted" lang="en">
-                {job.team}
-              </p>
-            )}
-            <p class="mt-1 text-lg">
-              {job.company}
-              {job.en.company !== job.company && (
-                <span class="ml-2 text-sm text-muted" lang="en">
-                  {job.en.company}
-                </span>
-              )}
-            </p>
+              <div>
+                <h3 class="text-xl">
+                  {job.position}
+                  {job.en.position !== job.position && (
+                    <span class="ml-2 text-base font-normal text-muted" lang="en">
+                      {job.en.position}
+                    </span>
+                  )}
+                </h3>
+                {job.team && (
+                  <p class="mt-1 text-sm text-muted" lang="en">
+                    {job.team}
+                  </p>
+                )}
+                <p class="mt-1 text-lg">
+                  {job.company}
+                  {job.en.company !== job.company && (
+                    <span class="ml-2 text-sm text-muted" lang="en">
+                      {job.en.company}
+                    </span>
+                  )}
+                  {job.ticker && <span class="r-ticker ml-2 align-middle">{job.ticker}</span>}
+                </p>
+              </div>
+            </div>
             {job.groups.map((g) => (
               <div class="mt-6">
                 {g.title && <h4 class="mb-2 text-base">{g.title}</h4>}

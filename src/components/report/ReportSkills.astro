@@ -30,7 +30,8 @@ const sep = locale === 'en' ? ', ' : '、';
                     alt=""
                     width={56}
                     height={56}
-                    class="size-14 shrink-0 rounded-full bg-white p-0.5"
+                    densities={[1, 2]}
+                    class="size-12 shrink-0 rounded-full md:size-14"
                   />
                 )}
                 <div>
@@ -60,7 +61,10 @@ const sep = locale === 'en' ? ', ' : '、';
                   <span class="flex gap-1" aria-hidden="true">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <span
-                        class:list={['h-1.5 flex-1 rounded-full', n <= l.level ? 'bg-signal' : 'bg-line']}
+                        class:list={[
+                          'h-1.5 flex-1 rounded-full',
+                          n <= l.level ? 'bg-signal' : n - 0.5 === l.level ? 'r-half' : 'bg-line',
+                        ]}
                       />
                     ))}
                   </span>
