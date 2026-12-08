@@ -733,7 +733,7 @@
     {
       "name": "Deadline Manager",
       "description": "管理專案小組 deadline 的 Discord bot：組員用指令設定、完成任務，bot 會印出分工表格與甘特圖。Coding101 競賽複賽作品。",
-      "tags": ["Python", "Discord bot"],
+      "tags": ["Python", "C++", "Discord bot"],
       "images": ["deadline-manager.png"],
       "links": [
         {
@@ -743,6 +743,10 @@
         {
           "name": "展示影片",
           "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/zaq1013/DeadlineManager"
         }
       ]
     },

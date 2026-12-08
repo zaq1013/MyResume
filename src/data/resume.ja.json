@@ -740,7 +740,7 @@
     {
       "name": "Deadline Manager",
       "description": "プロジェクトチームの締め切りを管理する Discord bot。メンバーがコマンドでタスクを登録・完了すると、分担表とガントチャートを出力します。Coding101 コンテストの準決勝進出作品。",
-      "tags": ["Python", "Discord bot"],
+      "tags": ["Python", "C++", "Discord bot"],
       "images": ["deadline-manager.png"],
       "links": [
         {
@@ -750,6 +750,10 @@
         {
           "name": "デモ動画",
           "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/zaq1013/DeadlineManager"
         }
       ]
     },

@@ -742,7 +742,7 @@
     {
       "name": "Deadline Manager",
       "description": "A Discord bot that tracks a project team’s deadlines: members set and complete tasks with slash commands, and the bot prints a table and Gantt chart of who did what. A semifinal entry in the Coding101 contest.",
-      "tags": ["Python", "Discord bot"],
+      "tags": ["Python", "C++", "Discord bot"],
       "images": ["deadline-manager.png"],
       "links": [
         {
@@ -752,6 +752,10 @@
         {
           "name": "Demo video",
           "url": "https://www.youtube.com/watch?v=wt5gavAVwCQ"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/zaq1013/DeadlineManager"
         }
       ]
     },
