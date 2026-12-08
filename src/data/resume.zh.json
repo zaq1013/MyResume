@@ -26,6 +26,43 @@
     "photo": "/images/profile-portrait.png"
   },
   "summary": "我把繁瑣的流程做成網站和自動化工具：先熟悉使用者處理資料的方式，再用自動化提升效率。",
+  "principles": {
+    "lead": "部門裡的 dashboard、網頁、自動化和資料處理需求，目前由我主導開發。",
+    "contrast": {
+      "from": "只靠 AI 寫出的程式",
+      "fromPoints": ["功能跑得動", "照字面需求做", "使用者得自己去適應"],
+      "via": "＋ 了解使用者的工作、系統設計經驗",
+      "to": "我做的系統",
+      "toPoints": ["貼近使用者的實際工作", "好用、好檢視", "可依需求客製", "真的省下時間"]
+    },
+    "note": "AI 我也天天用：用它加快寫程式，把省下的時間花在需求和設計上。",
+    "items": [
+      {
+        "title": "貼近使用者需求",
+        "body": "先看使用者現在怎麼處理資料、卡在哪，再決定畫面和流程。",
+        "example": "專案清單平台：取代每週傳來傳去的 Excel",
+        "href": "case-projects"
+      },
+      {
+        "title": "好用、好檢視",
+        "body": "搜尋、篩選、標籤、趨勢圖，打開就看得到重點。",
+        "example": "設計收斂 dashboard：文字報告變成可搜尋、篩選的網頁",
+        "href": "case-dashboard"
+      },
+      {
+        "title": "高度客製化",
+        "body": "規則、欄位、流程都能依部門調整，需求變了改設定就好，不必重寫。",
+        "example": "CAD Web：依分類與專案的對照規則自動指派",
+        "href": "case-cadweb"
+      },
+      {
+        "title": "真的增進效率",
+        "body": "交付後看大家怎麼用、再調整，直到確實比原本的做法快。",
+        "example": "元件庫整理：RD 每次找正確版本省下 15–30 分鐘",
+        "href": "case-library"
+      }
+    ]
+  },
   "pillars": [
     {
       "id": "build",
@@ -46,15 +83,19 @@
   "stats": [
     {
       "value": "100+",
-      "label": "位全公司使用者（CAD Web）"
+      "label": "位公司內部使用者在用我設計的系統"
     },
     {
-      "value": "15–60 min",
-      "label": "RD 每次查找或核對 IP 版本省下的時間"
+      "value": "30–60 min",
+      "label": "RD 每次使用我設計的各類系統所省下的時間"
+    },
+    {
+      "value": "10+",
+      "label": "套為提升效率而設計的系統與工具"
     },
     {
       "value": "+20%",
-      "label": "我改版的企業官網，重新設計區塊的點擊率提升"
+      "label": "佰龍官網改版後，重新設計區塊的點擊率提升"
     }
   ],
   "work": [
@@ -109,8 +150,9 @@
         "自動化",
         "Claude Code"
       ],
-      "industry": "IC 設計",
-      "ticker": "NASDAQ: SIMO"
+      "industry": "IC 設計產業",
+      "ticker": "NASDAQ: SIMO",
+      "tickerUrl": "https://www.nasdaq.com/market-activity/stocks/simo"
     },
     {
       "company": "佰龍機械",
@@ -136,6 +178,16 @@
           "name": "公司官網",
           "url": "https://www.pailung.com.tw/",
           "anchor": "公司官方網站"
+        },
+        {
+          "name": "GitHub: ComponentQueryBill",
+          "url": "https://github.com/zaq1013/ComponentQueryBill",
+          "anchor": "機台零件報價與查詢系統"
+        },
+        {
+          "name": "GitHub: ComponentDataAnalysis",
+          "url": "https://github.com/zaq1013/ComponentDataAnalysis",
+          "anchor": "機台與零件資料庫"
         }
       ]
     },
@@ -172,7 +224,7 @@
       "description": "利用下班時間做的個人專案：挑選喜愛的歌曲，產生一張可以分享的圖。從開發、上線到日文社群推廣都自己完成。",
       "tags": ["Web App", "Cloudflare Pages", "Share image generation", "Japanese UX", "Growth"],
       "traffic": {
-        "source": "Cloudflare Web Analytics, bots excluded",
+        "source": "Cloudflare Web Analytics（已排除機器人流量）",
         "period": {
           "start": "2026-11-09",
           "end": "2026-11-12",
@@ -213,11 +265,11 @@
           ]
         },
         "xPosts": {
-          "total": 1784,
-          "peak": 672,
-          "peakDate": "2026-11-09",
-          "days": 30,
-          "asOf": "2026-12-07",
+          "total": 1639,
+          "peak": 671,
+          "peakDate": "2026-11-10",
+          "days": 7,
+          "asOf": "2026-12-08",
           "source": "Yahoo! JAPAN リアルタイム検索",
           "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
         },
@@ -233,7 +285,13 @@
       "featured": true,
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript，兩種版型：目前的報告版，以及含自寫 WebGL 動畫的經典版。中英日三語，並以 Playwright 與 Lighthouse 建立 CI。",
-      "tags": ["Astro", "OGL", "GSAP", "CI"]
+      "tags": ["Astro", "OGL", "GSAP", "CI"],
+      "links": [
+        {
+          "name": "GitHub 原始碼",
+          "url": "https://github.com/zaq1013/MyResume"
+        }
+      ]
     }
   ],
   "skills": [
@@ -249,7 +307,7 @@
     },
     {
       "category": "前端",
-      "items": ["TypeScript", "JavaScript", "HTML／CSS", "Astro", "WebGL (OGL)", "GSAP"]
+      "items": ["TypeScript", "JavaScript", "HTML／CSS"]
     },
     {
       "category": "自動化與整合",
@@ -260,8 +318,12 @@
       "items": ["Claude Code", "Cursor"]
     },
     {
-      "category": "領域經驗",
-      "items": ["半導體設計環境的資料與 IP 管理"]
+      "category": "IC 設計環境管理",
+      "items": [
+        "原廠／IP 廠商的 IP 與 EDA 工具釋出",
+        "設計流程腳本：讓 RD 自行啟動執行",
+        "IP 與元件庫的版本管理"
+      ]
     }
   ],
   "education": [
@@ -357,8 +419,8 @@
         "每筆 issue 的欄位一致，累積的資料之後能拿來分析，也能作為 AI 的參考資料",
         "之後在同一平台加上廠商帳號管理與專案清單"
       ],
-      "before": "使用者用通訊軟體隨意找人，常找錯再轉介；處理的人還得自己回頭補紀錄",
-      "after": "填一張表就自動指派給對的人，過程與解方都有完整紀錄",
+      "before": "RD 用 Teams 私訊認識的 CAD 同仁；問題不在他的專業時還得再轉問別人，事後他還要自己在 JIRA 補寫來回溝通的流水帳，當作工作紀錄",
+      "after": "填一張表單就自動指派給對的人，來回溝通自動留在系統並同步 JIRA，不用再手寫流水帳",
       "figures": [
         {
           "image": "cadweb-list.png",
@@ -412,7 +474,8 @@
         ["issue", "search"],
         ["issue", "data"]
       ],
-      "feedback": []
+      "feedback": [],
+      "diagram": "routing"
     },
     {
       "id": "dashboard",
@@ -593,7 +656,7 @@
       "summary": "我從前端到後端重建了公司官網，並加上內容管理系統，讓各部門自己更新負責的頁面。網站接上 Google Analytics，可以依實際瀏覽數據調整產品頁。",
       "metric": {
         "value": "+20%",
-        "label": "改版區塊的點擊率提升"
+        "label": "官網改版後，重新設計區塊的點擊率提升"
       },
       "points": [
         "重新設計頁面版型與導覽",

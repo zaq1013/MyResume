@@ -1,0 +1,93 @@
+---
+/**
+ * Before/after sketch for CAD Web: asking around vs. one form that routes the request.
+ * Two small SVG panels; the case's own before/after sentences sit under each one.
+ */
+import { t, type Locale } from '~/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  before: string;
+  after: string;
+}
+const { locale, before, after } = Astro.props;
+const ui = t(locale);
+const d = ui.report.routing;
+const line = 'var(--c-line)';
+const muted = 'var(--c-muted)';
+const signal = 'var(--c-signal)';
+const text = 'var(--c-text)';
+const box = (x: number, y: number, w: number, accent = false) => ({
+  x,
+  y,
+  width: w,
+  height: 28,
+  rx: 4,
+  fill: 'var(--c-surface)',
+  stroke: accent ? signal : line,
+  'stroke-width': accent ? 1.5 : 1,
+});
+---
+
+<figure class="r-routing m-0 grid gap-6 sm:grid-cols-2" aria-label={d.label}>
+  <div class="rounded-md border border-line p-4">
+    <p class="text-sm text-muted">{ui.how.before}</p>
+    <svg viewBox="0 0 360 130" class="mt-2 w-full" aria-hidden="true">
+      <circle cx="26" cy="40" r="13" fill="none" stroke={muted} />
+      <text x="26" y="70" text-anchor="middle" font-size="11" fill={muted}>
+        {d.asker}
+      </text>
+      <path d="M40 40 H151 M181 40 H299" fill="none" stroke={muted} stroke-dasharray="3 4" />
+      <path d="M147 36 l4 4 l-4 4 M295 36 l4 4 l-4 4" fill="none" stroke={muted} />
+      <text x="96" y="30" text-anchor="middle" font-size="10" fill={muted}>
+        {d.teams}
+      </text>
+      <text x="240" y="30" text-anchor="middle" font-size="10" fill={muted}>
+        {d.transfer}
+      </text>
+      <circle cx="166" cy="40" r="13" fill="none" stroke={text} />
+      <text x="166" y="70" text-anchor="middle" font-size="11" fill={text}>
+        {d.colleague}
+      </text>
+      <circle cx="314" cy="40" r="13" fill="none" stroke={muted} stroke-dasharray="3 3" />
+      <text x="314" y="70" text-anchor="middle" font-size="11" fill={muted}>
+        {d.expert}
+      </text>
+      <path d="M166 76 V92" fill="none" stroke={muted} />
+      <rect {...box(66, 92, 200)} />
+      <text x="166" y="110" text-anchor="middle" font-size="11" fill={text}>
+        {d.jiraLog}
+      </text>
+    </svg>
+    <p class="mt-3 text-sm">{before}</p>
+  </div>
+
+  <div class="rounded-md border border-signal/50 p-4">
+    <p class="text-sm text-signal">{ui.how.after}</p>
+    <svg viewBox="0 0 360 130" class="mt-2 w-full" aria-hidden="true">
+      <circle cx="26" cy="40" r="13" fill="none" stroke={text} />
+      <text x="26" y="70" text-anchor="middle" font-size="11" fill={muted}>
+        {d.asker}
+      </text>
+      <path d="M40 40 H60 M144 40 H160 M244 40 H260" stroke={signal} stroke-width="1.5" />
+      <path d="M56 36 l4 4 l-4 4 M156 36 l4 4 l-4 4 M256 36 l4 4 l-4 4" fill="none" stroke={signal} />
+      <rect {...box(62, 26, 82)} />
+      <text x="103" y="44" text-anchor="middle" font-size="11" fill={text}>
+        {d.form}
+      </text>
+      <rect {...box(162, 26, 82)} />
+      <text x="203" y="44" text-anchor="middle" font-size="11" fill={text}>
+        {d.rules}
+      </text>
+      <rect {...box(262, 26, 92, true)} />
+      <text x="308" y="44" text-anchor="middle" font-size="11" font-weight="600" fill={text}>
+        {d.owner}
+      </text>
+      <path d="M62 78 v8 H354 v-8" fill="none" stroke={line} />
+      <text x="208" y="106" text-anchor="middle" font-size="11" fill={signal}>
+        {d.record}
+      </text>
+    </svg>
+    <p class="mt-3 text-sm">{after}</p>
+  </div>
+</figure>

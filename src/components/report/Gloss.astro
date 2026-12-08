@@ -1,11 +1,12 @@
 ---
 /**
- * Text with a small "?" after the first use on the page of each glossary term.
- * The note shows on hover or keyboard focus (tap on touch screens). CSS only.
+ * Text where the first use on the page of each glossary term gets a dotted underline.
+ * The term is a button: the note shows on hover, keyboard focus or tap. CSS only.
+ * The note is display:none until shown, so copying the sentence copies only the text.
  */
 import Ph from '~/components/ui/Ph.astro';
 import { glossSegments } from '~/lib/glossary';
-import { t, type Locale } from '~/lib/i18n';
+import type { Locale } from '~/lib/i18n';
 import type { GlossaryEntry } from '~/lib/schema';
 
 interface Props {
@@ -17,7 +18,6 @@ const { text, glossary, locale } = Astro.props;
 const state = Astro.locals as { glossSeen?: Set<string>; glossId?: number };
 state.glossSeen ??= new Set();
 const segments = glossSegments(text, glossary, state.glossSeen);
-const ui = t(locale);
 const nextId = () => `gl-${(state.glossId = (state.glossId ?? 0) + 1)}`;
 const parts = segments.map((s) => (typeof s === 'string' ? s : { ...s, id: nextId() }));
 ---
@@ -27,9 +27,8 @@ const parts = segments.map((s) => (typeof s === 'string' ? s : { ...s, id: nextI
     <Ph text={p} locale={locale} />
   ) : (
     <span class="gl">
-      {p.text}
-      <button type="button" class="gl-q" aria-label={ui.report.whatIs(p.entry.term)} aria-describedby={p.id}>
-        ?
+      <button type="button" class="gl-term" aria-describedby={p.id}>
+        {p.text}
       </button>
       <span class="gl-tip" role="tooltip" id={p.id}>
         {p.entry.full && <strong lang="en">{p.entry.full}</strong>}

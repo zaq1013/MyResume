@@ -45,15 +45,24 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
     {cjkFont && <link rel="preload" href={cjkFont} as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
     <script is:inline>
-      // Apply saved theme before first paint (no flash).
+      // Apply the theme before first paint (no flash). Follow the system setting
+      // until the visitor switches by hand; each layout remembers its own choice.
       (() => {
-        try {
-          const root = document.documentElement;
-          // Both layouts start dark; each remembers its own choice.
-          const report = root.dataset.edition === 'report';
-          const saved = localStorage.getItem(report ? 'theme-r' : 'theme');
-          if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-        } catch {}
+        const root = document.documentElement;
+        const key = root.dataset.edition === 'report' ? 'theme-r' : 'theme';
+        const light = matchMedia('(prefers-color-scheme: light)');
+        const saved = () => {
+          try {
+            const v = localStorage.getItem(key);
+            return v === 'light' || v === 'dark' ? v : null;
+          } catch {
+            return null;
+          }
+        };
+        root.dataset.theme = saved() ?? (light.matches ? 'light' : 'dark');
+        light.addEventListener('change', (e) => {
+          if (!saved()) root.dataset.theme = e.matches ? 'light' : 'dark';
+        });
       })();
     </script>
   </head>

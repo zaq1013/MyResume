@@ -22,6 +22,11 @@ const years = totalYears(resume.work);
  * inline-block spans so it still renders.
  */
 const clauses = (text: string) => text.split(/(?<=[，、。；,.;])(\s*)/);
+/** "15–60 min" → ["15–60", "min"]: the unit is set smaller than the number. */
+const unit = (value: string) => {
+  const m = /^(.*\d[+%]?)\s+(\D+)$/.exec(value);
+  return m ? [m[1]!, m[2]!] : [value];
+};
 const languages = resume.languages.map((l) => l.language).join(locale === 'en' ? ', ' : '、');
 ---
 
@@ -73,7 +78,18 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
             {current.industry && <span class="text-muted">{` · ${current.industry}`}</span>}
             {current.ticker && (
               <span class="mt-1 block">
-                <span class="r-ticker">{current.ticker}</span>
+                {current.tickerUrl ? (
+                  <a
+                    class="r-ticker hover:text-signal"
+                    href={current.tickerUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {current.ticker} ↗
+                  </a>
+                ) : (
+                  <span class="r-ticker">{current.ticker}</span>
+                )}
               </span>
             )}
           </dd>
@@ -109,14 +125,18 @@ const languages = resume.languages.map((l) => l.language).join(locale === 'en' ?
 
   <dl
     class:list={[
-      'mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-6',
-      resume.stats.length === 3 ? 'md:grid-cols-3' : 'lg:grid-cols-4',
+      'mt-16 grid gap-x-6 gap-y-10',
+      resume.stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4',
     ]}
   >
     {resume.stats.map((s) => (
-      <div class="flex flex-col-reverse gap-1">
-        <dt class="text-sm text-muted">{s.label}</dt>
-        <dd class="text-xl font-semibold whitespace-nowrap tabular-nums md:text-2xl">{s.value}</dd>
+      <div class="flex flex-col gap-2 border-t-2 border-signal/70 pt-4">
+        <dt class="max-w-[15rem] text-sm leading-snug text-muted">{s.label}</dt>
+        <dd class="order-first text-3xl leading-none font-semibold whitespace-nowrap tabular-nums md:text-4xl">
+          {unit(s.value).map((part, i) =>
+            i === 0 ? part : <span class="ml-1 text-base font-normal text-muted md:text-lg">{part}</span>,
+          )}
+        </dd>
       </div>
     ))}
   </dl>

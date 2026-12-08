@@ -27,6 +27,48 @@
     "photo": "/images/profile-portrait.png"
   },
   "summary": "手間のかかる業務を Web アプリと自動化ツールに。まず利用者のデータの扱い方を把握し、自動化で効率を高めます。",
+  "principles": {
+    "lead": "部署のダッシュボード、Web ツール、自動化、データ処理の開発は、現在わたしが中心になって進めています。",
+    "contrast": {
+      "from": "AI だけで書いたプログラム",
+      "fromPoints": ["動きはする", "依頼の文面どおりに作る", "使う人が合わせるしかない"],
+      "via": "＋ 使う人の仕事の理解と、システム設計の経験",
+      "to": "わたしが作るシステム",
+      "toPoints": [
+        "実際の業務に合っている",
+        "使いやすく、見やすい",
+        "必要に応じてカスタマイズできる",
+        "本当に時間が減る"
+      ]
+    },
+    "note": "AI も毎日使っています。実装を速め、浮いた時間を要件と設計に回しています。",
+    "items": [
+      {
+        "title": "使う人のニーズに寄り添う",
+        "body": "今どうデータを扱い、どこで詰まっているかを見てから、画面と流れを決めます。",
+        "example": "プロジェクト一覧：毎週回していた Excel を置き換え",
+        "href": "case-projects"
+      },
+      {
+        "title": "使いやすく、見やすく",
+        "body": "検索、絞り込み、タグ、推移グラフ。開けばすぐ要点がわかるように。",
+        "example": "設計収束ダッシュボード：テキストのレポートを検索・絞り込みできるページに",
+        "href": "case-dashboard"
+      },
+      {
+        "title": "柔軟にカスタマイズ",
+        "body": "ルール、項目、流れを部署ごとに調整でき、要件が変わっても設定を変えるだけで、作り直しは不要です。",
+        "example": "CAD Web：分類とプロジェクトのルールで担当者を自動割り当て",
+        "href": "case-cadweb"
+      },
+      {
+        "title": "効率が本当に上がる",
+        "body": "納品後も使われ方を見て調整し、以前のやり方より確実に速くなるまで続けます。",
+        "example": "ライブラリ整理：RD が正しいバージョンを探す時間を毎回 15–30 分短縮",
+        "href": "case-library"
+      }
+    ]
+  },
   "pillars": [
     {
       "id": "build",
@@ -47,15 +89,19 @@
   "stats": [
     {
       "value": "100+",
-      "label": "名の全社ユーザー（CAD Web）"
+      "label": "人の社内ユーザーが、私の設計したシステムを利用"
     },
     {
-      "value": "15–60 min",
-      "label": "IP バージョンの確認・検索 1 回あたりの短縮時間"
+      "value": "30–60 min",
+      "label": "RD が私の設計したシステムを使うたびに短縮できる時間"
+    },
+    {
+      "value": "10+",
+      "label": "件の業務効率化のためのシステム・ツール"
     },
     {
       "value": "+20%",
-      "label": "リニューアルしたコーポレートサイトのクリック率向上"
+      "label": "Pai Lung のサイト改修後、リデザインしたセクションのクリック率"
     }
   ],
   "work": [
@@ -110,8 +156,9 @@
         "自動化",
         "Claude Code"
       ],
-      "industry": "IC 設計",
-      "ticker": "NASDAQ: SIMO"
+      "industry": "IC 設計業界",
+      "ticker": "NASDAQ: SIMO",
+      "tickerUrl": "https://www.nasdaq.com/market-activity/stocks/simo"
     },
     {
       "company": "Pai Lung Machinery",
@@ -137,6 +184,16 @@
           "name": "コーポレートサイト",
           "url": "https://www.pailung.com.tw/",
           "anchor": "コーポレートサイト"
+        },
+        {
+          "name": "GitHub: ComponentQueryBill",
+          "url": "https://github.com/zaq1013/ComponentQueryBill",
+          "anchor": "部品の見積もり・検索システム"
+        },
+        {
+          "name": "GitHub: ComponentDataAnalysis",
+          "url": "https://github.com/zaq1013/ComponentDataAnalysis",
+          "anchor": "機械・部品データベース"
         }
       ]
     },
@@ -173,7 +230,7 @@
       "description": "個人の時間に作ったプロジェクト：好きな曲を選ぶと、シェアできる画像を作れます。開発、公開、日本語での告知まで一人で行いました。",
       "tags": ["Web App", "Cloudflare Pages", "Share image generation", "Japanese UX", "Growth"],
       "traffic": {
-        "source": "Cloudflare Web Analytics, bots excluded",
+        "source": "Cloudflare Web Analytics（ボットを除く）",
         "period": {
           "start": "2026-11-09",
           "end": "2026-11-12",
@@ -215,11 +272,11 @@
           ]
         },
         "xPosts": {
-          "total": 1784,
-          "peak": 672,
-          "peakDate": "2026-11-09",
-          "days": 30,
-          "asOf": "2026-12-07",
+          "total": 1639,
+          "peak": 671,
+          "peakDate": "2026-11-10",
+          "days": 7,
+          "asOf": "2026-12-08",
           "source": "Yahoo! JAPAN リアルタイム検索",
           "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
         },
@@ -235,7 +292,13 @@
       "featured": true,
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript。このレポート版と、自作の WebGL シェーダーを使ったクラシック版の 2 つのレイアウト。3 言語対応、Playwright と Lighthouse による CI。",
-      "tags": ["Astro", "OGL", "GSAP", "CI"]
+      "tags": ["Astro", "OGL", "GSAP", "CI"],
+      "links": [
+        {
+          "name": "GitHub リポジトリ",
+          "url": "https://github.com/zaq1013/MyResume"
+        }
+      ]
     }
   ],
   "skills": [
@@ -251,7 +314,7 @@
     },
     {
       "category": "フロントエンド",
-      "items": ["TypeScript", "JavaScript", "HTML / CSS", "Astro", "WebGL (OGL)", "GSAP"]
+      "items": ["TypeScript", "JavaScript", "HTML / CSS"]
     },
     {
       "category": "自動化と連携",
@@ -262,8 +325,12 @@
       "items": ["Claude Code", "Cursor"]
     },
     {
-      "category": "業務領域",
-      "items": ["半導体設計環境のデータと IP の管理"]
+      "category": "IC 設計環境の管理",
+      "items": [
+        "ファウンドリ・IP ベンダーの IP と EDA ツールのリリース",
+        "RD が自分で実行できる設計フロースクリプト",
+        "IP とセルライブラリのバージョン管理"
+      ]
     }
   ],
   "education": [
@@ -359,8 +426,8 @@
         "すべての課題が同じ項目を持つため、蓄積した記録を後で分析したり、AI の参考資料として使ったりしやすい",
         "その後、同じプラットフォームにベンダーアカウント管理とプロジェクト一覧を追加"
       ],
-      "before": "チャットで知っている人に連絡し、担当違いで取り次ぎが発生。対応した人が後から記録していた",
-      "after": "フォームから適切な担当者に自動で割り当て、経緯と解決策を記録",
+      "before": "RD は知り合いの CAD 担当に Teams で直接連絡。専門外ならさらに別の人へ回し、対応した人はやり取りの経緯を後から JIRA に手で書き、業務記録にしていた",
+      "after": "フォーム 1 つで正しい担当者に自動で割り当て。やり取りは自動で記録され JIRA にも同期、手書きの記録は不要に",
       "figures": [
         {
           "image": "cadweb-list.png",
@@ -414,7 +481,8 @@
         ["issue", "search"],
         ["issue", "data"]
       ],
-      "feedback": []
+      "feedback": [],
+      "diagram": "routing"
     },
     {
       "id": "dashboard",
@@ -595,7 +663,7 @@
       "summary": "会社の公式サイトをフロントエンドからバックエンドまで作り直し、各部署が自分でページを更新できる CMS を加えました。Google Analytics で閲覧状況を把握し、実データをもとに製品ページを改善できるようにしました。",
       "metric": {
         "value": "+20%",
-        "label": "リニューアルした区画のクリック率"
+        "label": "コーポレートサイト改修後、リデザインしたセクションのクリック率が向上"
       },
       "points": [
         "ページのレイアウトとナビゲーションを再設計",

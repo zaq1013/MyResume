@@ -32,6 +32,33 @@ export const Pillar = z.strictObject({
 
 export const Stat = z.strictObject({ value: z.string(), label: z.string() });
 
+/** "How I work": a fact line, a two-box contrast and four principles, each pointing at proof on the page. */
+export const Principles = z.strictObject({
+  /** One factual line under the heading. */
+  lead: z.string(),
+  contrast: z.strictObject({
+    from: z.string(),
+    fromPoints: z.array(z.string()).min(1),
+    /** What turns the one into the other, written on the arrow. */
+    via: z.string(),
+    to: z.string(),
+    toPoints: z.array(z.string()).min(1),
+  }),
+  /** A short line under the diagram. */
+  note: z.string(),
+  items: z
+    .array(
+      z.strictObject({
+        title: z.string(),
+        body: z.string(),
+        example: z.string(),
+        /** Id of the element on the page that shows the example. */
+        href: z.string(),
+      }),
+    )
+    .min(2),
+});
+
 export const WorkGroup = z.strictObject({
   title: z.string().nullable(),
   highlights: z.array(z.string()).min(1),
@@ -46,6 +73,8 @@ export const Work = z.strictObject({
   industry: z.string().optional(),
   /** Stock listing, e.g. "NASDAQ: SIMO", shown as a small badge. */
   ticker: z.string().optional(),
+  /** Public quote page for the listing. */
+  tickerUrl: Url.optional(),
   location: z.string(),
   start: YearMonth,
   end: YearMonth.nullable(),
@@ -96,6 +125,8 @@ export const Case = z
     tree: z.array(z.string()).optional(),
     /** One headline number for the case. */
     metric: Stat.optional(),
+    /** A small before/after sketch drawn next to the summary. */
+    diagram: z.enum(['routing']).optional(),
     ...flowShape,
   })
   .refine(edgesResolve, edgeError);
@@ -147,6 +178,8 @@ export const Project = z.strictObject({
   early: z.boolean().optional(),
   url: Url.optional(),
   items: z.array(ProjectLink).optional(),
+  /** Extra links shown after the description, e.g. the source repo. */
+  links: z.array(ProjectLink).optional(),
   description: z.string(),
   tags: z.array(z.string()),
   traffic: Traffic.optional(),
@@ -203,6 +236,7 @@ export const Resume = z.strictObject({
   }),
   basics: Basics,
   summary: z.string(),
+  principles: Principles.optional(),
   pillars: z.array(Pillar).length(3),
   stats: z.array(Stat).min(1),
   work: z.array(Work).min(1),

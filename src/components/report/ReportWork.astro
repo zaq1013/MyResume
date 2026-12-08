@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Gloss from './Gloss.astro';
 import LibraryDiagram from './LibraryDiagram.astro';
+import RoutingDiagram from './RoutingDiagram.astro';
 import { resolvePhoto } from '~/lib/photo';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
@@ -38,6 +39,11 @@ const cases = resume.cases.map((c) => ({
           <p class="mt-4 max-w-[46rem] text-lg">
             <Gloss text={c.summary} glossary={resume.glossary} locale={locale} />
           </p>
+          {c.diagram === 'routing' && (
+            <div class="mt-8">
+              <RoutingDiagram locale={locale} before={c.before} after={c.after} />
+            </div>
+          )}
           {c.metric && (
             <p class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span class="text-3xl font-semibold whitespace-nowrap text-signal tabular-nums md:text-4xl">
@@ -48,30 +54,42 @@ const cases = resume.cases.map((c) => ({
           )}
 
           {c.figs.length > 0 && (
-            <div class:list={['mt-8 grid gap-x-6 gap-y-8', { 'md:grid-cols-2': c.figs.length > 1 }]}>
-              {c.figs.map((f, i) => (
-                <figure class:list={['r-figure m-0', { 'md:col-span-2': i === 0 && c.figs.length !== 2 }]}>
-                  <a href={f.img.src} target="_blank" rel="noopener" title={ui.report.openFull}>
-                    <Picture
-                      src={f.img}
-                      formats={['avif', 'webp']}
-                      widths={[640, 1100, 1600]}
-                      sizes={
-                        i === 0 && c.figs.length !== 2
-                          ? '(min-width: 900px) 58rem, 100vw'
-                          : '(min-width: 900px) 29rem, 100vw'
-                      }
-                      alt={f.caption}
-                      loading="lazy"
-                    />
-                  </a>
-                  <figcaption>
-                    <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
-                    {f.caption}
-                    {f.masked !== false && <span class="mt-0.5 block">{ui.report.masked}</span>}
-                  </figcaption>
-                </figure>
-              ))}
+            <div class="mt-8 space-y-8">
+              {(c.figs.length === 2 ? [c.figs] : [c.figs.slice(0, 1), c.figs.slice(1)])
+                .filter((row) => row.length > 0)
+                .map((row) => (
+                  // Side-by-side figures share one height: each gets width in proportion to its aspect ratio.
+                  <div class="flex flex-col gap-x-6 gap-y-8 md:flex-row md:items-start">
+                    {row.map((f) => (
+                      <figure
+                        class="r-figure m-0 min-w-0"
+                        style={
+                          row.length > 1 ? `flex: ${(f.img.width / f.img.height).toFixed(3)} 1 0%` : undefined
+                        }
+                      >
+                        <a href={f.img.src} target="_blank" rel="noopener" title={ui.report.openFull}>
+                          <Picture
+                            src={f.img}
+                            formats={['avif', 'webp']}
+                            widths={[640, 1100, 1600]}
+                            sizes={
+                              row.length > 1
+                                ? '(min-width: 900px) 29rem, 100vw'
+                                : '(min-width: 900px) 58rem, 100vw'
+                            }
+                            alt={f.caption}
+                            loading="lazy"
+                          />
+                        </a>
+                        <figcaption>
+                          <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
+                          {f.caption}
+                          {f.masked !== false && <span class="mt-0.5 block">{ui.report.masked}</span>}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ))}
             </div>
           )}
 
@@ -89,7 +107,12 @@ const cases = resume.cases.map((c) => ({
             </div>
           )}
 
-          <div class="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div
+            class:list={[
+              'mt-8 grid gap-x-12 gap-y-8',
+              { 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': !c.diagram },
+            ]}
+          >
             <ul class="r-list">
               {c.points.map((p) => (
                 <li>
@@ -97,16 +120,18 @@ const cases = resume.cases.map((c) => ({
                 </li>
               ))}
             </ul>
-            <dl class="space-y-4 border-l border-line pl-5 text-sm">
-              <div>
-                <dt class="text-muted">{ui.how.before}</dt>
-                <dd class="mt-1">{c.before}</dd>
-              </div>
-              <div>
-                <dt class="text-signal">{ui.how.after}</dt>
-                <dd class="mt-1">{c.after}</dd>
-              </div>
-            </dl>
+            {!c.diagram && (
+              <dl class="space-y-4 border-l border-line pl-5 text-sm">
+                <div>
+                  <dt class="text-muted">{ui.how.before}</dt>
+                  <dd class="mt-1">{c.before}</dd>
+                </div>
+                <div>
+                  <dt class="text-signal">{ui.how.after}</dt>
+                  <dd class="mt-1">{c.after}</dd>
+                </div>
+              </dl>
+            )}
           </div>
         </article>
       ))}

@@ -150,13 +150,16 @@ const others = resume.projects.slice(1);
         )}
       </div>
 
-      <div class="mt-14">
-        <HourlyChart hourly={traffic.hourly} locale={locale} />
-      </div>
-      <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
-        <HBarChart title={ui.traffic.bySource} rows={traffic.bySource} total={total} locale={locale} />
-        <HBarChart title={r.topCountries} rows={countries} total={total} locale={locale} />
-      </div>
+      <details class="r-school mt-14 border-t border-line pt-6">
+        <summary class="cursor-pointer font-semibold">{r.trafficDetail}</summary>
+        <div class="mt-8">
+          <HourlyChart hourly={traffic.hourly} locale={locale} />
+        </div>
+        <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+          <HBarChart title={ui.traffic.bySource} rows={traffic.bySource} total={total} locale={locale} />
+          <HBarChart title={r.topCountries} rows={countries} total={total} locale={locale} />
+        </div>
+      </details>
 
       <ul class="mt-16 space-y-6 border-t border-line pt-8">
         {others.map((p) => (
@@ -173,6 +176,11 @@ const others = resume.projects.slice(1);
             <p class="text-muted">
               {p.description}
               <span class="ml-2 text-sm">({p.tags.join(', ')})</span>
+              {(p.links ?? []).map((l) => (
+                <a class="r-link ml-3 text-sm whitespace-nowrap" href={l.url} target="_blank" rel="noopener">
+                  {`${l.name} ↗`}
+                </a>
+              ))}
             </p>
           </li>
         ))}

@@ -9,7 +9,7 @@ const LANGS = [
 ];
 const C = 'classic/';
 const EDITIONS = [
-  { name: 'report', sub: '', sections: 6, themeKey: 'theme-r' },
+  { name: 'report', sub: '', sections: 7, themeKey: 'theme-r' },
   { name: 'classic', sub: C, sections: 7, themeKey: 'theme' },
 ];
 const PAGES = EDITIONS.flatMap((e) => LANGS.map((l) => ({ ...e, ...l, path: `${l.prefix}${e.sub}` })));
@@ -86,6 +86,27 @@ test('theme switch persists across reloads', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test.describe('with a light system setting', () => {
+  test.use({ colorScheme: 'light' });
+  test('starts light, then keeps the manual choice', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.locator('[data-theme-toggle]').first().click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+});
+
+test('glossary terms copy without extra marks', async ({ page }) => {
+  await page.goto('');
+  const term = page.locator('.gl').first();
+  await expect(term.locator('.gl-term')).toBeVisible();
+  expect(await term.evaluate((el) => (el as HTMLElement).innerText)).toBe(
+    await term.locator('.gl-term').innerText(),
+  );
 });
 
 test('workflow diagram and case tabs', async ({ page }) => {

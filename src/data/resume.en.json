@@ -26,6 +26,48 @@
     "photo": "/images/profile-portrait.png"
   },
   "summary": "I turn tedious processes into web apps and automation: first I learn how people handle their data, then I automate it.",
+  "principles": {
+    "lead": "In my department, I lead development of the dashboards, web tools, automation and data-processing systems.",
+    "contrast": {
+      "from": "A program written with AI alone",
+      "fromPoints": ["It runs", "Does what the request literally says", "Users adapt to it"],
+      "via": "+ knowing how users work, and system-design experience",
+      "to": "The systems I build",
+      "toPoints": [
+        "Fit how people actually work",
+        "Easy to use and easy to read",
+        "Customizable to each need",
+        "Actually save time"
+      ]
+    },
+    "note": "I use AI every day too: it speeds up the coding, and the time saved goes into requirements and design.",
+    "items": [
+      {
+        "title": "Close to what users need",
+        "body": "See how people handle the data today and where they get stuck, then decide the screens and flow.",
+        "example": "Project list platform: replaced the Excel file passed around every week",
+        "href": "case-projects"
+      },
+      {
+        "title": "Easy to use, easy to read",
+        "body": "Search, filters, tags and trend charts, so the point is there when the page opens.",
+        "example": "Design-closure dashboards: text reports turned into searchable, filterable pages",
+        "href": "case-dashboard"
+      },
+      {
+        "title": "Highly customizable",
+        "body": "Rules, fields and steps can be adjusted per team; when needs change, change the settings instead of rewriting.",
+        "example": "CAD Web: owners assigned by rules on category and project",
+        "href": "case-cadweb"
+      },
+      {
+        "title": "Real efficiency gains",
+        "body": "After delivery, watch how people use it and keep adjusting until it is clearly faster than before.",
+        "example": "Library cleanup: RD save 15–30 minutes each time they look for the right version",
+        "href": "case-library"
+      }
+    ]
+  },
   "pillars": [
     {
       "id": "build",
@@ -46,15 +88,19 @@
   "stats": [
     {
       "value": "100+",
-      "label": "users across the company on CAD Web"
+      "label": "internal users across the company use systems I designed"
     },
     {
-      "value": "15–60 min",
-      "label": "saved each time an engineer checks or looks up an IP version"
+      "value": "30–60 min",
+      "label": "saved each time RD uses the systems I designed"
+    },
+    {
+      "value": "10+",
+      "label": "systems and tools designed for enhanced efficiency"
     },
     {
       "value": "+20%",
-      "label": "click-through on the redesigned sections of a corporate website I rebuilt"
+      "label": "click-through on the redesigned sections of the Pai Lung website"
     }
   ],
   "work": [
@@ -111,8 +157,9 @@
         "Automation",
         "Claude Code"
       ],
-      "industry": "IC design",
-      "ticker": "NASDAQ: SIMO"
+      "industry": "IC design industry",
+      "ticker": "NASDAQ: SIMO",
+      "tickerUrl": "https://www.nasdaq.com/market-activity/stocks/simo"
     },
     {
       "company": "Pai Lung Machinery",
@@ -138,6 +185,16 @@
           "name": "Corporate website",
           "url": "https://www.pailung.com.tw/",
           "anchor": "corporate website"
+        },
+        {
+          "name": "GitHub: ComponentQueryBill",
+          "url": "https://github.com/zaq1013/ComponentQueryBill",
+          "anchor": "parts quotation and lookup system"
+        },
+        {
+          "name": "GitHub: ComponentDataAnalysis",
+          "url": "https://github.com/zaq1013/ComponentDataAnalysis",
+          "anchor": "machine and parts databases"
         }
       ]
     },
@@ -217,11 +274,11 @@
           ]
         },
         "xPosts": {
-          "total": 1784,
-          "peak": 672,
-          "peakDate": "2026-11-09",
-          "days": 30,
-          "asOf": "2026-12-07",
+          "total": 1639,
+          "peak": 671,
+          "peakDate": "2026-11-10",
+          "days": 7,
+          "asOf": "2026-12-08",
           "source": "Yahoo! JAPAN リアルタイム検索",
           "url": "https://search.yahoo.co.jp/realtime/search?p=%23%E5%AD%A6%E3%83%9E%E3%82%B9%E6%9B%B216%E9%81%B8"
         },
@@ -237,7 +294,13 @@
       "featured": true,
       "url": "https://zaq1013.github.io/MyResume/",
       "description": "Astro + TypeScript with two layouts: this report layout and a classic one with a custom WebGL shader. Three languages, CI with Playwright and Lighthouse.",
-      "tags": ["Astro", "OGL", "GSAP", "CI"]
+      "tags": ["Astro", "OGL", "GSAP", "CI"],
+      "links": [
+        {
+          "name": "GitHub repo",
+          "url": "https://github.com/zaq1013/MyResume"
+        }
+      ]
     }
   ],
   "skills": [
@@ -253,7 +316,7 @@
     },
     {
       "category": "Frontend",
-      "items": ["TypeScript", "JavaScript", "HTML / CSS", "Astro", "WebGL (OGL)", "GSAP"]
+      "items": ["TypeScript", "JavaScript", "HTML / CSS"]
     },
     {
       "category": "Automation & integration",
@@ -264,8 +327,12 @@
       "items": ["Claude Code", "Cursor"]
     },
     {
-      "category": "Domain",
-      "items": ["Data and IP management for chip design environments"]
+      "category": "IC design environment management",
+      "items": [
+        "Releasing IP and EDA tools from foundries and vendors",
+        "Design-flow scripts RD can launch themselves",
+        "Version control for IP and cell libraries"
+      ]
     }
   ],
   "education": [
@@ -361,8 +428,8 @@
         "Every issue has the same fields, so the records can be analyzed later or used as reference material for AI",
         "Later added vendor account management and the project list to the same platform"
       ],
-      "before": "People messaged whoever they knew, often the wrong person, and the one who helped had to log it afterwards",
-      "after": "One form goes straight to the right owner, with the process and solution on record",
+      "before": "RD messaged a CAD colleague they happened to know on Teams; if it was outside that person’s area, it got passed on again, and afterwards the colleague wrote up the whole back-and-forth in JIRA by hand as a work record",
+      "after": "One form goes straight to the right owner; the back-and-forth is recorded and synced to JIRA, with nothing to write up by hand",
       "figures": [
         {
           "image": "cadweb-list.png",
@@ -416,7 +483,8 @@
         ["issue", "search"],
         ["issue", "data"]
       ],
-      "feedback": []
+      "feedback": [],
+      "diagram": "routing"
     },
     {
       "id": "dashboard",
@@ -597,7 +665,7 @@
       "summary": "I rebuilt the company’s public website from front end to back end and added a CMS so each department can update its own pages. Google Analytics shows what visitors look at, so product pages can be tuned from real data.",
       "metric": {
         "value": "+20%",
-        "label": "click-through on the redesigned sections"
+        "label": "increase in click-through on the redesigned sections of the corporate website"
       },
       "points": [
         "Reworked page layouts and navigation",

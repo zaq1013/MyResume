@@ -124,29 +124,39 @@
   text-decoration-color: currentColor;
 }
 
-/* Glossary: a small "?" after a term; the note opens on hover, focus or tap. */
+/* Glossary: a dotted underline on the term; the note opens on hover, focus or tap. */
 .gl {
   position: relative;
   white-space: nowrap;
 }
-.gl-q {
-  display: inline-grid;
-  place-items: center;
-  width: 1.05em;
-  height: 1.05em;
-  margin-left: 0.15em;
-  vertical-align: 0.35em;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
-  font-size: 0.62em;
-  line-height: 1;
-  color: var(--c-muted);
+.gl-term {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklab, var(--c-signal) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
   cursor: help;
 }
-.gl-q:hover,
-.gl-q:focus-visible {
+/* At least a 44px tap target without changing the line height. */
+.gl-term::after {
+  content: '';
+  position: absolute;
+  left: -0.25rem;
+  right: -0.25rem;
+  top: 50%;
+  height: 44px;
+  min-width: 44px;
+  transform: translateY(-50%);
+}
+.gl-term:hover,
+.gl-term:focus-visible {
   color: var(--c-signal);
-  border-color: var(--c-signal);
+  text-decoration-color: currentColor;
 }
 .gl-tip {
   display: none;
@@ -166,6 +176,7 @@
   line-height: 1.5;
   white-space: normal;
   color: var(--c-text);
+  user-select: none;
 }
 .gl-tip strong {
   display: block;
@@ -193,4 +204,9 @@
   line-height: 1.4;
   color: var(--c-muted);
   white-space: nowrap;
+}
+
+/* Links from "How I work" land on a case title below the sticky header. */
+[id^='case-'] {
+  scroll-margin-top: 5rem;
 }

@@ -67,7 +67,19 @@ const sep = locale === 'en' ? ', ' : '、';
                       {job.en.company}
                     </span>
                   )}
-                  {job.ticker && <span class="r-ticker ml-2 align-middle">{job.ticker}</span>}
+                  {job.ticker &&
+                    (job.tickerUrl ? (
+                      <a
+                        class="r-ticker ml-2 align-middle hover:text-signal"
+                        href={job.tickerUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        {job.ticker} ↗
+                      </a>
+                    ) : (
+                      <span class="r-ticker ml-2 align-middle">{job.ticker}</span>
+                    ))}
                 </p>
               </div>
             </div>

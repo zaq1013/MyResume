@@ -21,6 +21,13 @@ const ui = t(locale);
       {r.basics.profiles.map((p) => [' | ', <a href={p.url}>{p.network}</a>])}
     </p>
     <p>{r.summary}</p>
+    {r.principles && (
+      <>
+        <h2>{ui.sections.method}</h2>
+        <p>{r.principles.lead}</p>
+        <p>{r.principles.items.map((i) => i.title).join(' · ')}</p>
+      </>
+    )}
     <h2>{ui.sections.experience}</h2>
     {r.work.map((w) => (
       <section>
