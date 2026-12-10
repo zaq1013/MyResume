@@ -14,7 +14,7 @@ export const Basics = z.strictObject({
   headline: z.string(),
   /** Quieter second line under the headline in the report hero. */
   subhead: z.string().optional(),
-  /** Fields of work he is interested in (not a job-seeking line). */
+  /** Areas of expertise shown in the hero (not a job-seeking line). */
   interests: z.array(z.string()).optional(),
   shortHeadline: z.string(),
   location: z.string(),
@@ -61,6 +61,8 @@ export const Principles = z.strictObject({
 
 export const WorkGroup = z.strictObject({
   title: z.string().nullable(),
+  /** One line shown on phones in place of the full list, which opens on tap. */
+  brief: z.string().optional(),
   highlights: z.array(z.string()).min(1),
 });
 
@@ -102,6 +104,8 @@ export const Case = z
   .strictObject({
     id: z.string(),
     title: z.string(),
+    /** One line shown on phones; the summary and details open on tap. */
+    brief: z.string().optional(),
     summary: z.string(),
     points: z.array(z.string()).min(1),
     before: z.string(),

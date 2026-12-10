@@ -100,8 +100,25 @@ test.describe('with a light system setting', () => {
   });
 });
 
+test('phone folds: brief first, full text on tap; wide screens show everything', async ({ page }) => {
+  await page.goto('');
+  const fold = page.locator('#experience details[data-fold]').first();
+  const summary = fold.locator('> summary');
+  const list = fold.locator('ul');
+  if ((page.viewportSize()?.width ?? 0) < 768) {
+    await expect(list).toBeHidden();
+    await summary.click();
+    await expect(list).toBeVisible();
+  } else {
+    await expect(summary).toBeHidden();
+    await expect(list).toBeVisible();
+  }
+});
+
 test('glossary terms copy without extra marks', async ({ page }) => {
   await page.goto('');
+  const fold = page.locator('#experience details[data-fold] > summary').first();
+  if (await fold.isVisible()) await fold.click();
   const term = page.locator('.gl').first();
   await expect(term.locator('.gl-term')).toBeVisible();
   expect(await term.evaluate((el) => (el as HTMLElement).innerText)).toBe(

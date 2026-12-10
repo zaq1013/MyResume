@@ -94,7 +94,7 @@ const ui = {
     classic: 'Classic',
     report: 'Report',
     facts: {
-      interests: 'Interested in',
+      interests: 'Expertise',
       location: 'Based in',
       now: 'Now at',
       languages: 'Languages',
@@ -150,6 +150,7 @@ const ui = {
     },
     xSource: (src: string, asOf: string) => `Source: ${src}, as of ${asOf}`,
     trafficDetail: 'Visits per hour, sources and countries',
+    details: 'Details',
     school: 'School projects',
     schoolNote: 'Small projects and reports from university, kept as a learning record.',
     visitSite: 'Visit the site',

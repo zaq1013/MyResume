@@ -37,6 +37,16 @@ const p = { locale, resume };
     <ReportProjects {...p} />
     <ReportContact {...p} />
   </main>
+  <script is:inline>
+    // Phone folds (details[data-fold]) start closed; wide screens and print show everything.
+    (() => {
+      const wide = matchMedia('(min-width: 768px)');
+      const set = (open) => document.querySelectorAll('details[data-fold]').forEach((d) => (d.open = open));
+      set(wide.matches);
+      wide.addEventListener('change', (e) => set(e.matches));
+      addEventListener('beforeprint', () => set(true));
+    })();
+  </script>
   <footer class="border-t border-line py-8 text-sm text-muted">
     <div class="r-shell flex flex-wrap items-center justify-between gap-4">
       <p class="tabular-nums">{`${ui.report.updated} ${resume.meta.updated}`}</p>

@@ -92,7 +92,7 @@ const ui: typeof en = {
     classic: '經典版',
     report: '報告版',
     facts: {
-      interests: '感興趣的方向',
+      interests: '專長',
       location: '所在地',
       now: '現職',
       languages: '語言',
@@ -146,6 +146,7 @@ const ui: typeof en = {
     },
     xSource: (src: string, asOf: string) => `資料來源：${src}，${asOf} 查詢`,
     trafficDetail: '每小時流量、來源與國家',
+    details: '看細節',
     school: '學生時期專案',
     schoolNote: '大學時期的小專案與報告，留作學習紀錄。',
     visitSite: '前往網站',

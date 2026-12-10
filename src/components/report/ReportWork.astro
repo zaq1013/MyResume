@@ -18,6 +18,8 @@ let fig = 0;
 const cases = resume.cases.map((c) => ({
   ...c,
   figs: (c.figures ?? []).map((f) => ({ ...f, n: ++fig, img: resolvePhoto(f.image) })),
+  // With a brief, phones see only the brief and the metric; the rest opens on tap.
+  Fold: c.brief ? 'details' : 'div',
 }));
 ---
 
@@ -27,7 +29,7 @@ const cases = resume.cases.map((c) => ({
     <div>
       <p class="text-sm text-muted">{ui.report.figureNote}</p>
 
-      {cases.map((c) => (
+      {cases.map(({ Fold, ...c }) => (
         <article
           class="mt-14 border-t border-line pt-10 first-of-type:mt-10"
           aria-labelledby={`case-${c.id}`}
@@ -36,103 +38,131 @@ const cases = resume.cases.map((c) => ({
           <h3 id={`case-${c.id}`} class="text-xl md:text-2xl">
             {c.title}
           </h3>
-          <p class="mt-4 max-w-[46rem] text-lg">
-            <Gloss text={c.summary} glossary={resume.glossary} locale={locale} />
-          </p>
-          {c.diagram === 'routing' && (
-            <div class="mt-8">
-              <RoutingDiagram locale={locale} before={c.before} after={c.after} />
-            </div>
+          {c.brief && (
+            <>
+              <p class="mt-3 md:hidden">{c.brief}</p>
+              {c.metric && (
+                <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:hidden">
+                  <span class="text-3xl font-semibold whitespace-nowrap text-signal tabular-nums">
+                    {c.metric.value}
+                  </span>
+                  <span class="text-sm text-muted">{c.metric.label}</span>
+                </p>
+              )}
+            </>
           )}
-          {c.metric && (
-            <p class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span class="text-3xl font-semibold whitespace-nowrap text-signal tabular-nums md:text-4xl">
-                {c.metric.value}
-              </span>
-              <span class="text-muted">{c.metric.label}</span>
-            </p>
-          )}
-
-          {c.figs.length > 0 && (
-            <div class="mt-8 space-y-8">
-              {(c.figs.length === 2 ? [c.figs] : [c.figs.slice(0, 1), c.figs.slice(1)])
-                .filter((row) => row.length > 0)
-                .map((row) => (
-                  // Side-by-side figures share one height: each gets width in proportion to its aspect ratio.
-                  <div class="flex flex-col gap-x-6 gap-y-8 md:flex-row md:items-start">
-                    {row.map((f) => (
-                      <figure
-                        class="r-figure m-0 min-w-0"
-                        style={
-                          row.length > 1 ? `flex: ${(f.img.width / f.img.height).toFixed(3)} 1 0%` : undefined
-                        }
-                      >
-                        <a href={f.img.src} target="_blank" rel="noopener" title={ui.report.openFull}>
-                          <Picture
-                            src={f.img}
-                            formats={['avif', 'webp']}
-                            widths={[640, 1100, 1600]}
-                            sizes={
-                              row.length > 1
-                                ? '(min-width: 900px) 29rem, 100vw'
-                                : '(min-width: 900px) 58rem, 100vw'
-                            }
-                            alt={f.caption}
-                            loading="lazy"
-                          />
-                        </a>
-                        <figcaption>
-                          <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
-                          {f.caption}
-                          {f.masked !== false && <span class="mt-0.5 block">{ui.report.masked}</span>}
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                ))}
-            </div>
-          )}
-
-          {c.url && (
-            <p class="mt-4">
-              <a class="r-link" href={c.url} target="_blank" rel="noopener">
-                {`${ui.report.visitSite} ↗`}
-              </a>
-            </p>
-          )}
-
-          {c.tree && (
-            <div class="mt-8">
-              <LibraryDiagram locale={locale} label={c.title} tree={c.tree} />
-            </div>
-          )}
-
-          <div
-            class:list={[
-              'mt-8 grid gap-x-12 gap-y-8',
-              { 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': !c.diagram },
-            ]}
-          >
-            <ul class="r-list">
-              {c.points.map((p) => (
-                <li>
-                  <Gloss text={p} glossary={resume.glossary} locale={locale} />
-                </li>
-              ))}
-            </ul>
-            {!c.diagram && (
-              <dl class="space-y-4 border-l border-line pl-5 text-sm">
-                <div>
-                  <dt class="text-muted">{ui.how.before}</dt>
-                  <dd class="mt-1">{c.before}</dd>
-                </div>
-                <div>
-                  <dt class="text-signal">{ui.how.after}</dt>
-                  <dd class="mt-1">{c.after}</dd>
-                </div>
-              </dl>
+          <Fold class="r-more" data-fold={c.brief ? '' : undefined}>
+            {c.brief && (
+              <summary class="r-more-btn">
+                {ui.report.details}
+                <span class="r-more-icon" aria-hidden="true" />
+              </summary>
             )}
-          </div>
+            <p class="mt-4 max-w-[46rem] md:text-lg">
+              <Gloss text={c.summary} glossary={resume.glossary} locale={locale} />
+            </p>
+            {c.diagram === 'routing' && (
+              <div class="mt-8">
+                <RoutingDiagram locale={locale} before={c.before} after={c.after} />
+              </div>
+            )}
+            {c.metric && (
+              <p
+                class:list={[
+                  'mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1',
+                  { 'max-md:hidden': c.brief },
+                ]}
+              >
+                <span class="text-3xl font-semibold whitespace-nowrap text-signal tabular-nums md:text-4xl">
+                  {c.metric.value}
+                </span>
+                <span class="text-muted">{c.metric.label}</span>
+              </p>
+            )}
+
+            {c.figs.length > 0 && (
+              <div class="mt-8 space-y-8">
+                {(c.figs.length === 2 ? [c.figs] : [c.figs.slice(0, 1), c.figs.slice(1)])
+                  .filter((row) => row.length > 0)
+                  .map((row) => (
+                    // Side-by-side figures share one height: each gets width in proportion to its aspect ratio.
+                    <div class="flex flex-col gap-x-6 gap-y-8 md:flex-row md:items-start">
+                      {row.map((f) => (
+                        <figure
+                          class="r-figure m-0 min-w-0"
+                          style={
+                            row.length > 1
+                              ? `flex: ${(f.img.width / f.img.height).toFixed(3)} 1 0%`
+                              : undefined
+                          }
+                        >
+                          <a href={f.img.src} target="_blank" rel="noopener" title={ui.report.openFull}>
+                            <Picture
+                              src={f.img}
+                              formats={['avif', 'webp']}
+                              widths={[640, 1100, 1600]}
+                              sizes={
+                                row.length > 1
+                                  ? '(min-width: 900px) 29rem, 100vw'
+                                  : '(min-width: 900px) 58rem, 100vw'
+                              }
+                              alt={f.caption}
+                              loading="lazy"
+                            />
+                          </a>
+                          <figcaption>
+                            <span class="mr-2 text-text tabular-nums">{`${ui.report.figure} ${f.n}`}</span>
+                            {f.caption}
+                            {f.masked !== false && <span class="mt-0.5 block">{ui.report.masked}</span>}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {c.url && (
+              <p class="mt-4">
+                <a class="r-link" href={c.url} target="_blank" rel="noopener">
+                  {`${ui.report.visitSite} ↗`}
+                </a>
+              </p>
+            )}
+
+            {c.tree && (
+              <div class="mt-8">
+                <LibraryDiagram locale={locale} label={c.title} tree={c.tree} />
+              </div>
+            )}
+
+            <div
+              class:list={[
+                'mt-8 grid gap-x-12 gap-y-8',
+                { 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': !c.diagram },
+              ]}
+            >
+              <ul class="r-list">
+                {c.points.map((p) => (
+                  <li>
+                    <Gloss text={p} glossary={resume.glossary} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+              {!c.diagram && (
+                <dl class="space-y-4 border-l border-line pl-5 text-sm">
+                  <div>
+                    <dt class="text-muted">{ui.how.before}</dt>
+                    <dd class="mt-1">{c.before}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-signal">{ui.how.after}</dt>
+                    <dd class="mt-1">{c.after}</dd>
+                  </div>
+                </dl>
+              )}
+            </div>
+          </Fold>
         </article>
       ))}
     </div>

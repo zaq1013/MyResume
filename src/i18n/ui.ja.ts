@@ -96,7 +96,7 @@ const ui: typeof en = {
     classic: 'クラシック',
     report: 'レポート',
     facts: {
-      interests: '関心のある分野',
+      interests: '専門分野',
       location: '拠点',
       now: '現職',
       languages: '言語',
@@ -153,6 +153,7 @@ const ui: typeof en = {
     },
     xSource: (src: string, asOf: string) => `出典：${src}（${asOf} 時点）`,
     trafficDetail: '時間別アクセス・流入元・国と地域',
+    details: '詳細を見る',
     school: '学生時代のプロジェクト',
     schoolNote: '大学時代の小さなプロジェクトとレポート。学習の記録として残しています。',
     visitSite: 'サイトを見る',

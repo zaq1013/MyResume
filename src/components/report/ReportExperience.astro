@@ -86,13 +86,30 @@ const sep = locale === 'en' ? ', ' : '、';
             {job.groups.map((g) => (
               <div class="mt-6">
                 {g.title && <h4 class="mb-2 text-base">{g.title}</h4>}
-                <ul class="r-list">
-                  {g.highlights.map((h) => (
-                    <li>
-                      <Highlight text={h} links={job.links} locale={locale} glossary={resume.glossary} />
-                    </li>
-                  ))}
-                </ul>
+                {/* On phones the brief stands in for the list, which opens on tap; wide screens show the list. */}
+                {g.brief ? (
+                  <details class="r-more" data-fold>
+                    <summary class="r-more-line">
+                      <span>{g.brief}</span>
+                      <span class="r-more-icon" aria-hidden="true" />
+                    </summary>
+                    <ul class="r-list max-md:mt-3">
+                      {g.highlights.map((h) => (
+                        <li>
+                          <Highlight text={h} links={job.links} locale={locale} glossary={resume.glossary} />
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : (
+                  <ul class="r-list">
+                    {g.highlights.map((h) => (
+                      <li>
+                        <Highlight text={h} links={job.links} locale={locale} glossary={resume.glossary} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
             <p class="mt-6 text-sm text-muted">

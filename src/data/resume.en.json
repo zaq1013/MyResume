@@ -9,7 +9,7 @@
     "title": "Software Engineer · Systems & automation",
     "headline": "Turn tedious processes into systems. Hand repetitive work to automation.",
     "subhead": "Make tools people actually use, and give the hours back to them.",
-    "interests": ["Systems planning", "Software engineering", "Programming", "Data analysis"],
+    "interests": ["Systems planning", "Full-stack development", "Process automation", "Data analysis"],
     "shortHeadline": "Software Engineer, Design Platform & Automation (Digital CAD Team) @ Silicon Motion · Systems, automation, full-stack web",
     "location": "Keelung / Taipei, Taiwan",
     "email": "zaq6128@gmail.com",
@@ -115,6 +115,7 @@
       "groups": [
         {
           "title": "Platform development (full-stack)",
+          "brief": "CAD Web and other internal platforms, 100+ users: auto-routing and JIRA sync, replacing spreadsheets and weekly files",
           "highlights": [
             "CAD Web: the platform where anyone in the company files requests to the CAD team, with 100+ users. Each request is routed to the right owner by category and project, synced to JIRA and recorded from question to closure (Flask, MySQL, JIRA REST API).",
             "Added vendor account management and a project list to the same platform, replacing a spreadsheet and a weekly file; IT, department managers, PMs and admins now share one source."
@@ -122,12 +123,14 @@
         },
         {
           "title": "Data visualization",
+          "brief": "Two design-closure dashboards that turn text reports into searchable pages with trend charts",
           "highlights": [
             "Built two design-closure dashboards for several teams of 10–20: text reports became web pages people can search, filter, tag and read trends from."
           ]
         },
         {
           "title": "Automation",
+          "brief": "Automated IP version checks (30–60 min saved each time), plus document, mail and asset automation",
           "highlights": [
             "Automated IP version checks, replacing one-by-one manual comparison and saving 30–60 minutes per check.",
             "Automated documents, mail and assets: Confluence API page collection and export, Outlook mail handling (VBA + Python watchdog), an asset tracker in Google Apps Script, and SQL-generated mailing lists."
@@ -135,6 +138,7 @@
         },
         {
           "title": "Design environment & IP",
+          "brief": "Versions and releases for 20+ third-party IPs; cell libraries organized into one directory tree",
           "highlights": [
             "Manage versions, releases, licensing and compliance for 20+ third-party IPs, working with tool and IP vendors; help evaluate quality-check tools such as Siemens Solido and report issues back.",
             "Scripted the cell library into one four-level tree across many deliveries, with completeness checks and rollback, so the latest version is in one place."
@@ -142,6 +146,7 @@
         },
         {
           "title": "AI tool adoption",
+          "brief": "Brought Claude Code and Cursor to my department: usage rules and permissions",
           "highlights": [
             "Set up Claude Code and Cursor for my department: wrote the usage conventions and configured permissions."
           ]
@@ -171,6 +176,7 @@
       "groups": [
         {
           "title": null,
+          "brief": "A parts quotation system that cut quoting time by more than half; a website rebuild with +20% click-through on the redesigned sections",
           "highlights": [
             "Built a parts quotation and lookup system, cutting quote turnaround by 50%+.",
             "Rebuilt the corporate website full-stack: +20% click-through on redesigned sections, a CMS so other departments update their own content, and Google Analytics to improve product reach.",
@@ -418,6 +424,7 @@
     {
       "id": "cadweb",
       "title": "CAD Web issue tracking platform",
+      "brief": "Issue tracking, automated: each request is routed to its owner by its attributes, and every step is recorded",
       "summary": "The internal platform where anyone in the company files requests to the CAD team, with 100+ users. When designers hit a problem with tools, the design environment or IP, they file it here; the system assigns the right engineer, syncs to JIRA, and keeps a record from question to closure.",
       "points": [
         "The form shows different fields for each type of problem and fills in category and project on submit",
@@ -489,6 +496,7 @@
     {
       "id": "dashboard",
       "title": "Design-closure dashboards",
+      "brief": "Timing data scattered across text reports, turned into searchable pages with trend charts",
       "summary": "A chip design goes through timing analysis again and again until its numbers pass under every operating condition (a \"corner\"); this is called design closure. The numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of 10–20.",
       "points": [
         "Scripts read the reports and documents into consistent fields",
@@ -552,6 +560,7 @@
     {
       "id": "projects",
       "title": "Project list platform",
+      "brief": "Project data once passed around every week, now a web page on the server that managers maintain together",
       "summary": "The department's project information used to be a new file every week, with versions told apart by dated file names. I moved it to a page on CAD Web: 8 to 10 managers maintain it in one place, and PMs and admins in other departments can read it directly.",
       "points": [
         "Each project's schedule, progress, specs and owners on one page",
@@ -598,6 +607,7 @@
     {
       "id": "library",
       "title": "Cell library clean-up",
+      "brief": "Cell libraries from many deliveries organized into one directory tree, with clear attributes and version control",
       "summary": "Each vendor delivery arrived as a new folder, versions of one cell were spread over many batches, and names were inconsistent. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one four-level tree, with checks and rollback.",
       "points": [
         "The latest version sits in one folder; older ones stay reachable",
@@ -661,6 +671,7 @@
       "id": "pailung-web",
       "context": "Pai Lung Machinery · 2023–2024",
       "title": "Corporate website rebuild",
+      "brief": "Rebuilt the website front to back: static pages that needed an engineer for every change became blocks that marketing and other teams update themselves",
       "url": "https://www.pailung.com.tw/",
       "summary": "I rebuilt the company’s public website from front end to back end and added a CMS so each department can update its own pages. Google Analytics shows what visitors look at, so product pages can be tuned from real data.",
       "metric": {

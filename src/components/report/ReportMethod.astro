@@ -20,7 +20,7 @@ const p = resume.principles;
     <div class="r-shell r-grid">
       <h2 id="method-title">{ui.sections.method}</h2>
       <div>
-        <p class="max-w-[42rem] text-lg">{p.lead}</p>
+        <p class="max-w-[42rem] md:text-lg">{p.lead}</p>
 
         <div class="mt-8 grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)] md:gap-4">
           <div class="rounded-md border border-dashed border-line px-5 py-4">
@@ -61,7 +61,7 @@ const p = resume.principles;
           {p.items.map((i) => (
             <li class="border-t border-line pt-4">
               <h3 class="text-base font-semibold">{i.title}</h3>
-              <p class="mt-1.5 text-muted">{i.body}</p>
+              <p class="mt-1.5 text-muted max-md:hidden">{i.body}</p>
               <a class="r-link mt-3 inline-block text-sm" href={`#${i.href}`}>
                 {i.example}
                 <span aria-hidden="true"> ↓</span>
