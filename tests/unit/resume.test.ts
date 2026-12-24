@@ -58,6 +58,15 @@ describe('resume JSON', () => {
       expect(tb?.bySource.map((x) => x[1])).toEqual(ta?.bySource.map((x) => x[1]));
       expect(tb?.byDevice.map((x) => x[1])).toEqual(ta?.byDevice.map((x) => x[1]));
       expect(tb?.hashtagUrl).toBe(ta?.hashtagUrl);
+      expect(tb?.publicStats).toEqual(ta?.publicStats);
+      expect(tb?.evidence?.asOf).toBe(ta?.evidence?.asOf);
+      expect(tb?.evidence?.combinedBallots).toBe(ta?.evidence?.combinedBallots);
+      expect(tb?.evidence?.ballots.map((x) => [x.name, x.count, x.url])).toEqual(
+        ta?.evidence?.ballots.map((x) => [x.name, x.count, x.url]),
+      );
+      expect(tb?.evidence?.windows.map((x) => [x.id, x.visits, x.pageViews])).toEqual(
+        ta?.evidence?.windows.map((x) => [x.id, x.visits, x.pageViews]),
+      );
       expect(b.projects[0]?.items).toEqual(a.projects[0]?.items);
     });
     it('same contact details', () => {
@@ -77,6 +86,28 @@ describe('resume JSON', () => {
   it('published data names no process node or foundry', () => {
     for (const l of LOCALES)
       expect(JSON.stringify(raw[l])).not.toMatch(/\d\s?nm\b|FinFET|BCD|CyberArk|Root-of-Trust/i);
+  });
+
+  it('published data generalizes sensitive vendor, licensing and org-size details', () => {
+    const banned =
+      /Siemens|Solido|Synopsys|Cadence|TSMC|GlobalFoundries|\bUMC\b|foundry|晶圓廠|ファウンドリ|licensing and compliance|授權與合規|ライセンス、コンプライアンス|20\+ third-party|20 件以上|20件以上|8 to 10 managers|8 到 10 位主管|8〜10 名|teams of 10–20|10–20 人的團隊|10〜20 名規模/i;
+    for (const l of LOCALES) expect(JSON.stringify(raw[l])).not.toMatch(banned);
+  });
+
+  it('song16 evidence totals and windows are explicit', () => {
+    const t = parsed.en.projects[0]!.traffic!;
+    expect(t.evidence?.asOf).toBe('2026-12-24');
+    expect(t.evidence?.combinedBallots).toBe(35117);
+    expect(t.evidence?.ballots.reduce((sum, b) => sum + b.count, 0)).toBe(t.evidence?.combinedBallots);
+    expect(t.evidence?.windows.map((w) => [w.id, w.visits, w.pageViews])).toEqual([
+      ['gakumas-2026-11-08-14', 30430, 31420],
+      ['shiny-last-30-days', 26930, 35810],
+    ]);
+    expect(t.publicStats).toEqual({
+      url: 'https://gakumas-songrank.pages.dev/stats',
+      submissions: 28200,
+      asOf: '2026-12-24',
+    });
   });
 
   it('traffic totals are internally consistent', () => {

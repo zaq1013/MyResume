@@ -172,6 +172,32 @@ export const Traffic = z.strictObject({
     .optional(),
   /** Publicly checkable: the site's own stats page. */
   publicStats: z.strictObject({ url: Url, submissions: z.number().int(), asOf: z.iso.date() }),
+  /**
+   * Later, separately windowed evidence. Kept apart from the first-72-hours
+   * traffic above so different analytics windows are never mixed.
+   */
+  evidence: z
+    .strictObject({
+      asOf: z.iso.date(),
+      combinedBallots: z.number().int().positive(),
+      ballots: z
+        .array(z.strictObject({ name: z.string(), count: z.number().int().positive(), url: Url }))
+        .min(2),
+      windows: z
+        .array(
+          z.strictObject({
+            id: z.string(),
+            label: z.string(),
+            visits: z.number().int().positive(),
+            pageViews: z.number().int().positive(),
+            detail: z.string(),
+          }),
+        )
+        .min(2),
+      sourceNote: z.string(),
+      rightsNote: z.string(),
+    })
+    .optional(),
 });
 
 export const ProjectLink = z.strictObject({ name: z.string(), url: Url });

@@ -12,11 +12,21 @@ interface Props {
   /** Path under the locale root, e.g. "" for home. */
   path?: string;
   noindex?: boolean;
+  /** Locales that actually have this path; single-language pages pass only themselves. */
+  alternateLocales?: readonly Locale[];
   /** Two layouts share the content: the original 'classic' and the light 'report'. */
   edition?: 'classic' | 'report';
 }
 
-const { locale, title, description, path = '', noindex = false, edition = 'classic' } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  path = '',
+  noindex = false,
+  alternateLocales = LOCALES,
+  edition = 'classic',
+} = Astro.props;
 const site = Astro.site;
 const canonical = absoluteUrl(localePath(locale, path), site);
 const ui = t(locale);
@@ -32,10 +42,10 @@ const cjkFont = { en: undefined, zh: notoTc, ja: notoJp }[locale];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!noindex &&
-      LOCALES.map((l) => (
+      alternateLocales.map((l) => (
         <link rel="alternate" hreflang={HTML_LANG[l]} href={absoluteUrl(localePath(l, path), site)} />
       ))}
-    {!noindex && (
+    {!noindex && alternateLocales.includes('en') && (
       <link rel="alternate" hreflang="x-default" href={absoluteUrl(localePath('en', path), site)} />
     )}
     {noindex && <meta name="robots" content="noindex" />}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "en",
-    "updated": "2026-12-07",
+    "updated": "2026-12-24",
     "note": "Single source of truth. Strings containing [ ] are unfilled metrics: render them visibly as placeholders in dev; scripts/check-todo fails the production build while any remain."
   },
   "basics": {
@@ -118,14 +118,14 @@
           "brief": "CAD Web and other internal platforms, 100+ users: auto-routing and JIRA sync, replacing spreadsheets and weekly files",
           "highlights": [
             "CAD Web: the platform where anyone in the company files requests to the CAD team, with 100+ users. Each request is routed to the right owner by category and project, synced to JIRA and recorded from question to closure (Flask, MySQL, JIRA REST API).",
-            "Added vendor account management and a project list to the same platform, replacing a spreadsheet and a weekly file; IT, department managers, PMs and admins now share one source."
+            "Added external account management and a project list to the same platform, replacing a spreadsheet and a weekly file; IT, department managers, PMs and admins now share one source."
           ]
         },
         {
           "title": "Data visualization",
           "brief": "Two design-closure dashboards that turn text reports into searchable pages with trend charts",
           "highlights": [
-            "Built two design-closure dashboards for several teams of 10–20: text reports became web pages people can search, filter, tag and read trends from."
+            "Built two design-closure dashboards for several teams of XX+ people: text reports became web pages people can search, filter, tag and read trends from."
           ]
         },
         {
@@ -138,9 +138,9 @@
         },
         {
           "title": "Design environment & IP",
-          "brief": "Versions and releases for 20+ third-party IPs; cell libraries organized into one directory tree",
+          "brief": "Versions and releases for multiple third-party IP packages; cell libraries organized into one directory tree",
           "highlights": [
-            "Manage versions, releases, licensing and compliance for 20+ third-party IPs, working with tool and IP vendors; help evaluate quality-check tools such as Siemens Solido and report issues back.",
+            "Coordinate versions and releases for multiple third-party IP packages with external partners; help evaluate quality-check tools and report issues back.",
             "Scripted the cell library into one four-level tree across many deliveries, with completeness checks and rollback, so the latest version is in one place."
           ]
         },
@@ -290,8 +290,42 @@
         },
         "publicStats": {
           "url": "https://gakumas-songrank.pages.dev/stats",
-          "submissions": 26726,
-          "asOf": "2026-11-25"
+          "submissions": 28200,
+          "asOf": "2026-12-24"
+        },
+        "evidence": {
+          "asOf": "2026-12-24",
+          "combinedBallots": 35117,
+          "ballots": [
+            {
+              "name": "学マス曲16選",
+              "count": 28200,
+              "url": "https://gakumas-songrank.pages.dev/stats"
+            },
+            {
+              "name": "シャニマス曲16選",
+              "count": 6917,
+              "url": "https://shiny-songs-ranking.pages.dev/stats"
+            }
+          ],
+          "windows": [
+            {
+              "id": "gakumas-2026-11-08-14",
+              "label": "学マス曲16選, 8–14 Nov 2026 (GMT+8)",
+              "visits": 30430,
+              "pageViews": 31420,
+              "detail": "Displayed as 30.43k visits and 31.42k page views; 88.86% of visits arrived via t.co and 28.19k visits were from Japan."
+            },
+            {
+              "id": "shiny-last-30-days",
+              "label": "シャニマス曲16選, last 30 days to 24 Dec 2026",
+              "visits": 26930,
+              "pageViews": 35810,
+              "detail": "Displayed as 26.93k visits and 35.81k page views in Cloudflare Web Analytics."
+            }
+          ],
+          "sourceNote": "Ballots are the sites' public counters as of 24 Dec 2026. Traffic windows are Cloudflare Web Analytics estimates based on a 10% sample; visits are not unique visitors. The first-72-hours detail below is a separate, earlier window.",
+          "rightsNote": "Non-commercial fan projects. Album art belongs to its rights holders; the figures show product and community operation, not advertising performance."
         }
       }
     },
@@ -335,7 +369,7 @@
     {
       "category": "IC design environment management",
       "items": [
-        "Releasing IP and EDA tools from foundries and vendors",
+        "Releasing externally supplied IP and EDA tools",
         "Design-flow scripts RD can launch themselves",
         "Version control for IP and cell libraries"
       ]
@@ -365,7 +399,7 @@
       "language": "English",
       "fluency": "Business level",
       "level": 4,
-      "note": "Used regularly at work, e.g. with foundry contacts · TOEIC 885, Gold (2023)"
+      "note": "Used regularly at work, e.g. with external contacts · TOEIC 885, Gold (2023)"
     },
     {
       "language": "Japanese",
@@ -433,7 +467,7 @@
         "Email goes out automatically on creation, assignment, update and closure",
         "Advanced search, Excel export and statistics charts",
         "Every issue has the same fields, so the records can be analyzed later or used as reference material for AI",
-        "Later added vendor account management and the project list to the same platform"
+        "Later added external account management and the project list to the same platform"
       ],
       "before": "RD messaged a CAD colleague they happened to know on Teams; if it was outside that person’s area, it got passed on again, and afterwards the colleague wrote up the whole back-and-forth in JIRA by hand as a work record",
       "after": "One form goes straight to the right owner; the back-and-forth is recorded and synced to JIRA, with nothing to write up by hand",
@@ -497,7 +531,7 @@
       "id": "dashboard",
       "title": "Design-closure dashboards",
       "brief": "Timing data scattered across text reports, turned into searchable pages with trend charts",
-      "summary": "A chip design goes through timing analysis again and again until its numbers pass under every operating condition (a \"corner\"); this is called design closure. The numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of 10–20.",
+      "summary": "A chip design goes through timing analysis again and again until its numbers pass under every operating condition (a \"corner\"); this is called design closure. The numbers sat in a pile of text reports that people opened one by one in a text editor. I built two web dashboards that turn those reports into comparable data, now used by several teams of XX+ people.",
       "points": [
         "Scripts read the reports and documents into consistent fields",
         "Browse, search and filter on the web, and tag items that need follow-up",
@@ -561,14 +595,14 @@
       "id": "projects",
       "title": "Project list platform",
       "brief": "Project data once passed around every week, now a web page on the server that managers maintain together",
-      "summary": "The department's project information used to be a new file every week, with versions told apart by dated file names. I moved it to a page on CAD Web: 8 to 10 managers maintain it in one place, and PMs and admins in other departments can read it directly.",
+      "summary": "The department's project information used to be a new file every week, with versions told apart by dated file names. I moved it to a page on CAD Web: XX+ managers maintain it in one place, and PMs and admins in other departments can read it directly.",
       "points": [
         "Each project's schedule, progress, specs and owners on one page",
         "Managers update it on the web instead of passing files around",
         "Everyone sees the same, current data"
       ],
       "before": "A file every week, with versions told apart by dated file names",
-      "after": "8 to 10 managers maintain one web page that other departments can read",
+      "after": "XX+ managers maintain one web page that other departments can read",
       "nodes": [
         {
           "id": "excel",
@@ -608,7 +642,7 @@
       "id": "library",
       "title": "Cell library clean-up",
       "brief": "Cell libraries from many deliveries organized into one directory tree, with clear attributes and version control",
-      "summary": "Each vendor delivery arrived as a new folder, versions of one cell were spread over many batches, and names were inconsistent. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one four-level tree, with checks and rollback.",
+      "summary": "Each external delivery arrived as a new folder, versions of one cell were spread over many batches, and names were inconsistent. I wrote a set of scripts that leave the original data untouched and use links to organize every batch into one four-level tree, with checks and rollback.",
       "points": [
         "The latest version sits in one folder; older ones stay reachable",
         "Different spellings (case, plurals, aliases) are mapped back to the same cell",
@@ -725,7 +759,7 @@
     {
       "term": "IP",
       "full": "Intellectual Property",
-      "note": "Ready-made circuit blocks licensed from vendors and reused in chip designs."
+      "note": "Ready-made circuit blocks supplied under license and reused in chip designs."
     },
     {
       "term": "CAD",
@@ -746,7 +780,7 @@
     },
     {
       "term": "cell library",
-      "note": "The set of basic circuit building blocks used in chip design, delivered by vendors in batches and versions."
+      "note": "The set of basic circuit building blocks used in chip design, delivered externally in batches and versions."
     }
   ],
   "school": [

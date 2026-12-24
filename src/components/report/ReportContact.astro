@@ -2,6 +2,7 @@
 import PdfMenu from '~/components/ui/PdfMenu.astro';
 import { t, type Locale } from '~/lib/i18n';
 import type { Resume } from '~/lib/schema';
+import { withBase } from '~/lib/url';
 
 interface Props {
   locale: Locale;
@@ -17,6 +18,13 @@ const { email, profiles } = resume.basics;
     <h2 id="contact-title">{ui.sections.contact}</h2>
     <div>
       <p class="max-w-[38em] md:text-lg">{ui.contact.body}</p>
+      {locale === 'zh' && (
+        <p class="mt-4">
+          <a class="r-link" href={withBase('zh/for-business/')}>
+            {ui.report.businessLink}
+          </a>
+        </p>
+      )}
       <a
         class="r-link mt-6 inline-block text-[1.3rem] font-semibold break-all sm:text-2xl md:text-4xl"
         href={`mailto:${email}`}

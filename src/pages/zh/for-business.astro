@@ -1,0 +1,349 @@
+---
+import '~/styles/report.css';
+import Base from '~/layouts/Base.astro';
+import { getResume } from '~/lib/resume';
+import { absoluteUrl, withBase } from '~/lib/url';
+
+const resume = getResume('zh');
+const title = 'BOM／RFQ 前處理案例分享｜把混亂進件整理成可追溯工作簿 — Jimmy Hsieh';
+const description =
+  '流程案例分享：不換 ERP，先把格式不一的 BOM／RFQ 整理成可人工覆核、可追溯的報價工作簿。AI 做前處理，規則檢查守門，人只看例外。';
+const canonical = absoluteUrl('zh/for-business/', Astro.site);
+const image = absoluteUrl('og-zh.png', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'zh-TW',
+  author: { '@type': 'Person', name: resume.basics.name, url: absoluteUrl('zh/', Astro.site) },
+};
+
+const problems = [
+  '每份 BOM 格式都不一樣，欄名、單位、料號寫法各寫各的。',
+  '同一料號重複出現，用量要人工加總，price breaks 與 MOQ 要逐列比。',
+  '供應商報價散在 Excel、Email 與舊檔案，幣別與交期不一致。',
+  '最怕的不是慢，而是漏看停產、替代料、MOQ 或毛利過低，報出去才發現賠錢。',
+  'ERP 不是不好，而是進件太亂，還沒整理到能進 ERP 的程度。',
+];
+
+const steps = [
+  ['接收混亂進件', 'Excel／CSV BOM 與既有的供應商報價表，先保留來源列與原始值。'],
+  ['自動整理', '欄位對應、MPN 正規化、相同料號合併、用量計算。'],
+  ['比價與檢查', '供應商價格、MOQ、price breaks、交期、幣別換算與毛利門檻。'],
+  ['例外先攤開', '缺料號、未知料、DNP／DNI、自備料、目標價不一致與 lifecycle 風險全部進例外清單。'],
+  ['人只看例外', '輸出可人工覆核的工作簿、例外報告與處理紀錄；正式報價仍由人核准。'],
+];
+
+const deliverables = [
+  '報價工作簿：每一列的選用供應商、單價、用量、交期、毛利與狀態。',
+  '例外報告：不能自動決定的列、原因與建議下一步。',
+  '處理紀錄：來源列、合併方式、匯率與檢查結果，之後查得到。',
+  '完成通知：Email 或 LINE 提醒，不用一直開檔案確認。',
+];
+
+const syntheticRows = [
+  ['R-1001', 'ABC-123', '合併 2 列', 'MOQ 已檢查', '可覆核'],
+  ['R-1002', 'XYZ-9', '目標價不一致', '需人工確認', '例外'],
+  ['R-1003', '（缺料號）', '無法正規化', '不猜測補價', '例外'],
+  ['R-1004', 'CAP-0402', 'DNP', '排除報價', '已排除'],
+];
+
+const faqs = [
+  ['要換 ERP 嗎？', '不用。這套做法處理的是進 ERP 前的混亂進件；整理好的工作簿可以再由人匯入或覆核。'],
+  [
+    'AI 會不會自己亂報價？',
+    '不會把不確定列靜默通過。價格選擇受 MOQ、price breaks、匯率與毛利規則約束；不符合或不確定的列會標成例外。',
+  ],
+  ['替代料可以自動決定嗎？', '不可以。系統可以標出風險與候選，但工程與商業判斷仍由人核准。'],
+  [
+    'BOM 格式很亂，也可以嗎？',
+    '這正是要處理的情況。先用去識別化範例或流程描述確認欄位、料號與供應商報價格式，再判斷是否適合。',
+  ],
+  [
+    '資料安全怎麼處理？',
+    '交流時先不要寄真實成本、客戶或供應商資料。任何後續合作都要先講清楚資料保存、刪除、存取權限與去識別化方式。',
+  ],
+];
+---
+
+<Base
+  locale="zh"
+  title={title}
+  description={description}
+  path="for-business/"
+  alternateLocales={['zh']}
+  edition="report"
+>
+  <meta slot="head" property="og:type" content="article" />
+  <meta slot="head" property="og:title" content={title} />
+  <meta slot="head" property="og:description" content={description} />
+  <meta slot="head" property="og:url" content={canonical} />
+  <meta slot="head" property="og:image" content={image} />
+  <meta slot="head" property="og:image:width" content="1200" />
+  <meta slot="head" property="og:image:height" content="630" />
+  <meta slot="head" property="og:image:alt" content={title} />
+  <meta slot="head" property="og:locale" content="zh_TW" />
+  <meta slot="head" name="twitter:card" content="summary_large_image" />
+  <link slot="head" rel="sitemap" href={absoluteUrl('sitemap-index.xml', Astro.site)} />
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+  />
+  <header class="border-b border-line">
+    <div class="r-shell flex flex-wrap items-center justify-between gap-4 py-5">
+      <a class="font-semibold" href={withBase('zh/')}>
+        Jimmy Hsieh
+      </a>
+      <nav aria-label="頁面導覽" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a class="r-link" href="#problem">
+          問題
+        </a>
+        <a class="r-link" href="#process">
+          做法
+        </a>
+        <a class="r-link" href="#example">
+          合成範例
+        </a>
+        <a class="r-link" href="#boundaries">
+          資料邊界
+        </a>
+        <a class="r-link" href="#faq">
+          常見問題
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="r-section" aria-labelledby="business-title">
+      <div class="r-shell r-grid">
+        <h1 id="business-title" class="text-lg">
+          流程案例分享
+        </h1>
+        <div>
+          <p class="text-sm text-muted">BOM／RFQ 前處理 · 個人案例分享與交流</p>
+          <p class="mt-4 max-w-[46rem] text-3xl leading-tight font-semibold md:text-5xl">
+            把混亂的 BOM／RFQ，整理成能報價、能追溯的工作簿
+          </p>
+          <p class="mt-6 max-w-[44rem] text-lg">
+            不換 ERP，也不讓 AI
+            自己決定價格。系統先整理料號、用量、供應商報價、MOQ、交期與毛利風險；不確定或高風險的列全部攤開，正式報價仍由人核准。
+          </p>
+          <p class="mt-5 max-w-[44rem] text-muted">
+            適合交流的情境：電子零組件貿易、中小型 EMS／PCBA，或每週要處理多份 Excel BOM
+            的採購與業務團隊。這一頁是個人流程案例分享，不代表任何雇主，也不宣稱接案狀態、價格或成效保證。
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              class="btn btn-primary"
+              href={`mailto:${resume.basics.email}?subject=BOM%2FRFQ%20%E6%B5%81%E7%A8%8B%E4%BA%A4%E6%B5%81`}
+            >
+              來信聊聊流程
+            </a>
+            <a class="btn" href="#example">
+              看合成範例
+            </a>
+            <a class="btn" href={withBase('zh/')}>
+              回履歷首頁
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="r-section" aria-labelledby="problem-title">
+      <div class="r-shell r-grid">
+        <h2 id="problem-title">你可能正在遇到的問題</h2>
+        <div>
+          <ul class="r-list max-w-[44rem] text-lg">
+            {problems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="r-section" aria-labelledby="process-title">
+      <div class="r-shell r-grid">
+        <h2 id="process-title">我處理的是「報價前」這一段</h2>
+        <div>
+          <ol class="space-y-6">
+            {steps.map(([heading, body], index) => (
+              <li class="grid gap-2 border-t border-line pt-5 md:grid-cols-[4rem_1fr]">
+                <span class="font-mono text-sm text-muted">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="text-xl">{heading}</h3>
+                  <p class="mt-2 max-w-[42rem] text-muted">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-8 max-w-[44rem] text-lg font-semibold">
+            原則很簡單：AI 做前處理，規則檢查守門，人只判斷例外。
+          </p>
+          <h3 class="mt-12 text-xl">交付物長什麼樣</h3>
+          <ul class="r-list mt-4 max-w-[44rem]">
+            {deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="mt-5 max-w-[44rem] text-muted">
+            不包含 ERP 寫回、自動向供應商詢價、自動寄正式報價或替代料工程核准。這些決策保留給人。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="example" class="r-section" aria-labelledby="example-title">
+      <div class="r-shell r-grid">
+        <h2 id="example-title">合成範例</h2>
+        <div>
+          <p class="max-w-[44rem] text-muted">
+            以下料號、狀態與列號都是合成示意，用來說明例外如何被攤開；不是任何公司、客戶或供應商資料。
+          </p>
+          <div
+            class="mt-6 overflow-x-auto border border-line"
+            tabindex="0"
+            role="region"
+            aria-label="合成 BOM 前處理結果範例表格"
+          >
+            <table class="w-full min-w-[42rem] border-collapse text-left text-sm">
+              <caption class="sr-only">合成 BOM 前處理結果範例</caption>
+              <thead class="bg-surface">
+                <tr>
+                  <th class="border-b border-line px-4 py-3" scope="col">
+                    來源列
+                  </th>
+                  <th class="border-b border-line px-4 py-3" scope="col">
+                    料號
+                  </th>
+                  <th class="border-b border-line px-4 py-3" scope="col">
+                    整理結果
+                  </th>
+                  <th class="border-b border-line px-4 py-3" scope="col">
+                    檢查
+                  </th>
+                  <th class="border-b border-line px-4 py-3" scope="col">
+                    狀態
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {syntheticRows.map((row) => (
+                  <tr>
+                    {row.map((cell, index) =>
+                      index === 0 ? (
+                        <th class="border-b border-line px-4 py-3 font-mono font-normal" scope="row">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td class="border-b border-line px-4 py-3">{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm text-muted">
+            重點不是把所有列都自動決定，而是讓不能自動決定的列有原因、有紀錄、有人接手。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section" aria-labelledby="proof-title">
+      <div class="r-shell r-grid">
+        <h2 id="proof-title">為什麼可以相信這個做法</h2>
+        <div class="space-y-10">
+          <div>
+            <h3 class="text-xl">零件報價系統（公開案例）</h3>
+            <p class="mt-3 max-w-[44rem] text-muted">
+              我曾為機械零件業務建立報價與查詢系統，讓詢報價時間減少 50%
+              以上；同時重建企業官網，重新設計區塊的點擊率提升
+              20%。重點不是把畫面做漂亮，而是先看業務怎麼查、怎麼報，再把重複判斷交給系統。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl">流程系統經驗</h3>
+            <p class="mt-3 max-w-[44rem] text-muted">
+              過去幾年，我設計的流程系統處理的是指派、版本核對、報表與例外追蹤。這一頁不揭露雇主與內部細節；可公開的是方法：先看人怎麼工作，再決定欄位、規則與檢查。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl">產品與傳播能力（非商業粉絲專案）</h3>
+            <p class="mt-3 max-w-[44rem] text-muted">
+              我也獨立做了兩個日文歌曲排名網站，截至 2026-12-24 合計 35,117 張公開票數；其中学マス曲16選在
+              2026-11-08 至 11-14 有 30.43k visits、31.42k page
+              views。這是非商業粉絲專案，專輯圖屬權利方；它證明的是產品、工程與社群營運能力，不是商業廣告成效。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundaries" class="r-section" aria-labelledby="boundaries-title">
+      <div class="r-shell r-grid">
+        <h2 id="boundaries-title">資料安全邊界</h2>
+        <div>
+          <ul class="r-list max-w-[44rem] text-lg">
+            <li>交流時先用流程描述或去識別化範例，不要寄真實成本、客戶或供應商資料。</li>
+            <li>不把任何成本、客戶或供應商資料拿去訓練模型。</li>
+            <li>不確定的列不猜、不自動補價，全部進例外清單。</li>
+            <li>正式報價、替代料與供應商溝通，仍由人核准與寄出。</li>
+            <li>任何後續合作前，先講清楚資料保存、刪除、存取權限與去識別化方式。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="r-section" aria-labelledby="faq-title">
+      <div class="r-shell r-grid">
+        <h2 id="faq-title">常見問題</h2>
+        <div class="divide-y divide-line border-y border-line">
+          {faqs.map(([question, answer]) => (
+            <details class="py-5">
+              <summary class="cursor-pointer text-lg font-semibold">{question}</summary>
+              <p class="mt-3 max-w-[44rem] text-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section" aria-labelledby="contact-title">
+      <div class="r-shell r-grid">
+        <h2 id="contact-title">聊聊你的流程</h2>
+        <div>
+          <p class="max-w-[44rem] text-lg">
+            如果你也卡在 BOM／RFQ
+            前處理，歡迎來信聊聊：每週幾份、每份多少列、現在最花時間的是哪一步。先不寄真實成本資料，用去識別化範例或流程描述即可。
+          </p>
+          <a
+            class="r-link mt-6 inline-block text-2xl font-semibold break-all"
+            href={`mailto:${resume.basics.email}?subject=BOM%2FRFQ%20%E6%B5%81%E7%A8%8B%E4%BA%A4%E6%B5%81`}
+          >
+            {resume.basics.email}
+          </a>
+          <p class="mt-6 text-sm text-muted">
+            本頁為個人案例分享與交流，不代表任何雇主、合作廠商或客戶；不宣稱接案狀態、價格、名額或成效保證。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line py-8 text-sm text-muted">
+    <div class="r-shell flex flex-wrap items-center justify-between gap-4">
+      <p>Jimmy Hsieh · 流程案例分享</p>
+      <a class="r-link" href={withBase('zh/')}>
+        回履歷首頁
+      </a>
+    </div>
+  </footer>
+</Base>
