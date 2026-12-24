@@ -3,6 +3,7 @@ import SectionHeader from '~/components/ui/SectionHeader.astro';
 import { t, type Locale } from '~/lib/i18n';
 import PdfMenu from '~/components/ui/PdfMenu.astro';
 import type { Resume } from '~/lib/schema';
+import { withBase } from '~/lib/url';
 
 interface Props {
   locale: Locale;
@@ -16,6 +17,13 @@ const { email, profiles } = resume.basics;
 <section id="contact" aria-labelledby="contact-title" class="shell py-24 md:py-32">
   <SectionHeader id="contact" locale={locale} />
   <p class="prose-measure mb-8 text-lg">{ui.contact.body}</p>
+  {locale === 'zh' && (
+    <p class="mb-8">
+      <a class="link" href={withBase('zh/for-business/')}>
+        {ui.report.businessLink}
+      </a>
+    </p>
+  )}
   <a class="link font-cond text-xl font-medium break-all md:text-3xl" href={`mailto:${email}`}>
     {email}
   </a>

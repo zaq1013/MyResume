@@ -267,6 +267,58 @@ test('layout links switch editions and keep the language', async ({ page }) => {
   await expect(page).toHaveURL(/zh\/$/);
 });
 
+test('zh client entrance is case sharing, not solicitation', async ({ page, request, baseURL }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
+  });
+  await page.goto('zh/for-business/', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+  await expect(page).toHaveTitle(/BOM／RFQ 前處理案例分享/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/MyResume\/zh\/for-business\/$/,
+  );
+  await expect(page.locator('link[hreflang="zh-TW"]')).toHaveCount(1);
+  await expect(page.locator('link[hreflang="en"], link[hreflang="ja"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('流程案例分享');
+  await expect(page.locator('main')).toContainText('把混亂的 BOM／RFQ');
+  await expect(page.locator('main')).toContainText('合成範例');
+  await expect(page.locator('main')).toContainText('不代表任何雇主');
+  await expect(page.locator('main')).not.toContainText(/NT\$|立即下單|付費診斷|保證提升|限額優惠|優惠價/);
+  const overflow = await page.evaluate(() =>
+    [...document.querySelectorAll('main *')]
+      .filter(
+        (e) => !e.closest('svg,.sr-only,[role="region"]') && e.getBoundingClientRect().right > innerWidth + 1,
+      )
+      .map((e) => e.outerHTML.slice(0, 80)),
+  );
+  expect(overflow).toEqual([]);
+  expect(errors).toEqual([]);
+
+  const sitemap = await (await request.get(`${baseURL}sitemap-0.xml`)).text();
+  expect(sitemap).toContain('/MyResume/zh/for-business/');
+});
+
+test('zh client entrance has no axe violations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('zh/for-business/');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+});
+
+test('public resume JSON excludes hidden work entries', async ({ request, baseURL }) => {
+  for (const lang of ['en', 'zh', 'ja']) {
+    const res = await request.get(`${baseURL}resume-${lang}.json`);
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    expect(text).not.toContain('hideOnSite');
+    expect(text).not.toContain('EBSCO');
+    expect(text).toContain('"combinedBallots": 35117');
+  }
+});
+
 test('hero text keeps the spaces between clauses', async ({ page }) => {
   await page.goto('');
   const hero = page.locator('#top');

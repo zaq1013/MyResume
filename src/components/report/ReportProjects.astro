@@ -31,15 +31,31 @@ const day = (iso: string, year: boolean) =>
     timeZone: 'UTC',
   }).format(new Date(iso));
 const school = resume.school.map((p) => ({ ...p, imgs: p.images.map((i) => resolvePhoto(i)) }));
-const facts = [
-  { value: formatNumber(total, locale), label: r.visitsIn(trafficLabel(traffic.period, locale)) },
-  { value: formatNumber(traffic.publicStats.submissions, locale), label: r.submissions },
-  {
-    value: String(traffic.countries),
-    label: r.countries(formatPercent(top[1], total, locale), countryName(top[0], locale)),
-  },
-  { value: formatPercent(source[1], total, locale), label: r.fromSource(source[0]) },
-];
+const evidence = traffic.evidence;
+const facts = evidence
+  ? [
+      {
+        value: formatNumber(evidence.combinedBallots, locale),
+        label: `${r.combinedBallots} · ${r.ballotsAsOf(evidence.asOf)}`,
+      },
+      ...evidence.windows.map((w) => ({
+        value: r.visitsPageViews(formatNumber(w.visits, locale), formatNumber(w.pageViews, locale)),
+        label: w.label,
+      })),
+      {
+        value: formatPercent(source[1], total, locale),
+        label: `${r.fromSource(source[0])} · ${trafficLabel(traffic.period, locale)}`,
+      },
+    ]
+  : [
+      { value: formatNumber(total, locale), label: r.visitsIn(trafficLabel(traffic.period, locale)) },
+      { value: formatNumber(traffic.publicStats.submissions, locale), label: r.submissions },
+      {
+        value: String(traffic.countries),
+        label: r.countries(formatPercent(top[1], total, locale), countryName(top[0], locale)),
+      },
+      { value: formatPercent(source[1], total, locale), label: r.fromSource(source[0]) },
+    ];
 const countries = traffic.byCountry.map(([c, n]) => [countryName(c, locale), n] as [string, number]);
 const others = resume.projects.slice(1);
 ---
@@ -99,6 +115,31 @@ const others = resume.projects.slice(1);
               {ui.traffic.submissionsNote(traffic.publicStats.asOf)}
             </a>
           </p>
+          {evidence && (
+            <div class="mt-8 border-t border-line pt-5">
+              <h4 class="text-base">{r.evidenceTitle}</h4>
+              <ul class="mt-4 space-y-4">
+                {evidence.ballots.map((b) => (
+                  <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <a class="r-link" href={b.url} target="_blank" rel="noopener" lang="ja">
+                      {b.name}
+                    </a>
+                    <span class="font-semibold tabular-nums">{formatNumber(b.count, locale)}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul class="mt-5 space-y-4">
+                {evidence.windows.map((w) => (
+                  <li>
+                    <p class="font-semibold">{w.label}</p>
+                    <p class="mt-1 text-sm text-muted">{w.detail}</p>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-5 text-sm text-muted">{evidence.sourceNote}</p>
+              <p class="mt-2 text-sm text-muted">{evidence.rightsNote}</p>
+            </div>
+          )}
         </div>
       </div>
 
